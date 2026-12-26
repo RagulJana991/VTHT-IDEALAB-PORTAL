@@ -1,0 +1,344 @@
+/* ==========================================================================
+   COMPLETE ADMIN PORTAL LIGHT AURORA GLASSMORPHISM DESIGN SYSTEM
+   ========================================================================== */
+
+/* Design Tokens Scoped to Admin Portal */
+.admin-portal {
+  --admin-bg-base: #f8fafc;
+  --admin-surface-glass: rgba(255, 255, 255, 0.88);
+  --admin-surface-solid: #ffffff;
+  --admin-border-subtle: rgba(226, 232, 240, 0.85);
+  --admin-border-focus: #3b82f6;
+  --admin-primary-blue: #2563eb;
+  --admin-primary-gradient: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+  --admin-primary-hover: #1d4ed8;
+  --admin-text-dark: #0f172a;
+  --admin-text-muted: #64748b;
+  --admin-text-subtle: #94a3b8;
+  
+  --admin-radius-sm: 8px;
+  --admin-radius-md: 12px;
+  --admin-radius-lg: 16px;
+  --admin-radius-xl: 24px;
+  
+  --admin-shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.04);
+  --admin-shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.05), 0 8px 10px -6px rgba(15, 23, 42, 0.03);
+  --admin-shadow-lg: 0 20px 40px -10px rgba(15, 23, 42, 0.08);
+  --admin-shadow-glow: 0 8px 20px rgba(37, 99, 235, 0.25);
+  --admin-glass-blur: blur(14px);
+
+  min-height: 100vh;
+  background-color: var(--admin-bg-base);
+  color: var(--admin-text-dark);
+  font-family: var(--font-inter);
+  position: relative;
+}
+
+/* ==========================================================================
+   1. AMBIENT LIGHT AURORA BACKGROUND
+   ========================================================================== */
+.admin-aurora-bg {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.admin-aurora-blob-1 {
+  position: absolute;
+  top: -120px;
+  left: 5%;
+  width: 550px;
+  height: 550px;
+  background: radial-gradient(circle, rgba(59, 130, 246, 0.12) 0%, rgba(59, 130, 246, 0) 70%);
+  filter: blur(80px);
+}
+
+.admin-aurora-blob-2 {
+  position: absolute;
+  top: 150px;
+  right: 5%;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(99, 102, 241, 0.10) 0%, rgba(99, 102, 241, 0) 70%);
+  filter: blur(90px);
+}
+
+.admin-aurora-blob-3 {
+  position: absolute;
+  bottom: 50px;
+  left: 25%;
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(14, 165, 233, 0.09) 0%, rgba(14, 165, 233, 0) 70%);
+  filter: blur(75px);
+}
+
+/* Ensure main content is stacked above aurora blobs */
+.admin-portal-content {
+  position: relative;
+}
+
+/* ==========================================================================
+   2. ADMIN TOP HEADER (Light Aurora Translucent Glass)
+   ========================================================================== */
+.admin-portal header,
+header.admin-header-glass {
+  background: rgba(255, 255, 255, 0.85) !important;
+  backdrop-filter: blur(16px) !important;
+  -webkit-backdrop-filter: blur(16px) !important;
+  border-bottom: 1px solid rgba(226, 232, 240, 0.85) !important;
+  color: #0f172a !important;
+  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.03) !important;
+}
+
+.admin-portal header .header-title {
+  color: #0f172a !important;
+  font-family: var(--font-manrope) !important;
+}
+
+.admin-portal header button {
+  color: #334155 !important;
+  border-color: #cbd5e1 !important;
+}
+
+/* ==========================================================================
+   3. ADMIN SIDEBAR (Light Panel & Blue Active Accent)
+   ========================================================================== */
+.admin-portal .admin-sidebar {
+  background: rgba(255, 255, 255, 0.88) !important;
+  backdrop-filter: blur(16px) !important;
+  -webkit-backdrop-filter: blur(16px) !important;
+  border-right: 1px solid rgba(226, 232, 240, 0.85) !important;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.03) !important;
+}
+
+.admin-portal .sidebar-header {
+  background: transparent !important;
+  border-bottom: 1px solid rgba(226, 232, 240, 0.7) !important;
+}
+
+.admin-portal .sidebar-title {
+  color: #0f172a !important;
+  font-family: var(--font-manrope) !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.5px !important;
+}
+
+.admin-portal .sidebar-link {
+  color: #475569 !important;
+  border-radius: 10px !important;
+  font-weight: 500 !important;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+.admin-portal .sidebar-link:hover {
+  background: rgba(59, 130, 246, 0.08) !important;
+  color: #1d4ed8 !important;
+  transform: translateX(2px) !important;
+}
+
+.admin-portal .sidebar-link.active {
+  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%) !important;
+  color: #ffffff !important;
+  font-weight: 600 !important;
+  border-radius: 10px !important;
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.3) !important;
+}
+
+.admin-portal .sidebar-link.active .sidebar-icon {
+  color: #ffffff !important;
+}
+
+/* ==========================================================================
+   4. UNIFIED GLASS CARDS SYSTEM
+   ========================================================================== */
+.admin-portal .card,
+.admin-portal .admin-card,
+.admin-portal .kpi-card,
+.admin-portal .insta-stat-card,
+.admin-portal .glass-card {
+  background: rgba(255, 255, 255, 0.88) !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+  border: 1px solid rgba(226, 232, 240, 0.9) !important;
+  border-radius: 16px !important;
+  box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.04), 0 8px 10px -6px rgba(15, 23, 42, 0.02) !important;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+.admin-portal .card:hover,
+.admin-portal .admin-card:hover,
+.admin-portal .kpi-card:hover,
+.admin-portal .insta-stat-card:hover,
+.admin-portal .glass-card:hover {
+  transform: translateY(-3px) !important;
+  box-shadow: 0 15px 30px -5px rgba(37, 99, 235, 0.12), 0 10px 15px -6px rgba(37, 99, 235, 0.06) !important;
+  border-color: rgba(191, 219, 254, 0.9) !important;
+}
+
+/* Card titles */
+.admin-portal .card h3,
+.admin-portal .card-title,
+.admin-portal h2 {
+  color: #0f172a !important;
+}
+
+/* ==========================================================================
+   5. KPI CARDS SYSTEM & METRICS
+   ========================================================================== */
+.admin-portal .kpi-value,
+.admin-portal .stat-number {
+  font-family: var(--font-space-grotesk) !important;
+  font-weight: 700 !important;
+  color: #0f172a !important;
+  letter-spacing: -0.02em !important;
+}
+
+.admin-portal .kpi-label {
+  font-family: var(--font-inter) !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.04em !important;
+  color: #64748b !important;
+}
+
+/* ==========================================================================
+   6. ENTERPRISE TABLES SYSTEM
+   ========================================================================== */
+.admin-portal table {
+  width: 100% !important;
+  border-collapse: separate !important;
+  border-spacing: 0 !important;
+  background: rgba(255, 255, 255, 0.95) !important;
+  border-radius: 14px !important;
+  overflow: hidden !important;
+  border: 1px solid rgba(226, 232, 240, 0.9) !important;
+}
+
+.admin-portal table thead tr,
+.admin-portal th {
+  background: #f8fafc !important;
+  color: #475569 !important;
+  font-family: var(--font-inter) !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.04em !important;
+  padding: 12px 16px !important;
+  border-bottom: 1.5px solid #e2e8f0 !important;
+}
+
+.admin-portal table tbody tr {
+  border-bottom: 1px solid #f1f5f9 !important;
+  transition: background-color 0.2s ease !important;
+}
+
+.admin-portal table tbody tr:hover {
+  background-color: rgba(241, 245, 249, 0.8) !important;
+}
+
+.admin-portal table td {
+  padding: 14px 16px !important;
+  color: #1e293b !important;
+  font-size: 14px !important;
+  border-bottom: 1px solid #f1f5f9 !important;
+}
+
+/* ==========================================================================
+   7. FORM INPUTS, SELECTS & BUTTONS
+   ========================================================================== */
+.admin-portal input:not([type="checkbox"]):not([type="radio"]),
+.admin-portal select,
+.admin-portal textarea {
+  background: rgba(255, 255, 255, 0.95) !important;
+  border: 1.5px solid #cbd5e1 !important;
+  border-radius: 10px !important;
+  padding: 10px 14px !important;
+  color: #0f172a !important;
+  font-size: 14px !important;
+  font-family: var(--font-inter) !important;
+  transition: all 0.2s ease !important;
+}
+
+.admin-portal input:focus,
+.admin-portal select:focus,
+.admin-portal textarea:focus {
+  border-color: #3b82f6 !important;
+  box-shadow: 0 0 0 3.5px rgba(59, 130, 246, 0.15) !important;
+  outline: none !important;
+}
+
+.admin-portal input::placeholder,
+.admin-portal textarea::placeholder {
+  color: #94a3b8 !important;
+  font-weight: 400 !important;
+  opacity: 1 !important;
+}
+
+.admin-portal select option {
+  background: #ffffff !important;
+  color: #0f172a !important;
+}
+
+.admin-portal label {
+  color: #475569 !important;
+  font-weight: 600 !important;
+  font-size: 13px !important;
+}
+
+/* Primary Button Styling */
+.admin-portal button.btn-primary,
+.admin-portal button[type="submit"]:not(.btn-insta-gradient) {
+  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%) !important;
+  color: #ffffff !important;
+  border: none !important;
+  border-radius: 10px !important;
+  padding: 10px 18px !important;
+  font-weight: 600 !important;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25) !important;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  cursor: pointer !important;
+}
+
+.admin-portal button.btn-primary:hover,
+.admin-portal button[type="submit"]:not(.btn-insta-gradient):hover {
+  transform: translateY(-1px) !important;
+  box-shadow: 0 6px 18px rgba(37, 99, 235, 0.35) !important;
+  background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%) !important;
+}
+
+/* ==========================================================================
+   8. MODALS & POPUPS
+   ========================================================================== */
+.admin-portal .modal-overlay {
+  background: rgba(15, 23, 42, 0.6) !important;
+  backdrop-filter: blur(10px) !important;
+}
+
+.admin-portal .modal-content {
+  background: rgba(255, 255, 255, 0.95) !important;
+  backdrop-filter: blur(16px) !important;
+  border-radius: 20px !important;
+  border: 1px solid rgba(226, 232, 240, 0.9) !important;
+  box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.25) !important;
+}
+
+/* ==========================================================================
+   9. ACCESSIBILITY & SCROLLBAR
+   ========================================================================== */
+.admin-portal ::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.admin-portal ::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 10px;
+}
+
+.admin-portal ::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}

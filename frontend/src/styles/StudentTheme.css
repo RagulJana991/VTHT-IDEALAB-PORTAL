@@ -1,0 +1,507 @@
+/* ==========================================================================
+   COMPLETE STUDENT PORTAL SOFT AURORA GLASSMORPHISM DESIGN SYSTEM
+   ========================================================================== */
+
+/* Design Tokens Scoped to Student Portal */
+.student-portal {
+  --student-bg-base: #f8fafc;
+  --student-surface-glass: rgba(255, 255, 255, 0.88);
+  --student-surface-solid: #ffffff;
+  --student-border-subtle: rgba(226, 232, 240, 0.85);
+  --student-border-focus: #3b82f6;
+  --student-primary-blue: #2563eb;
+  --student-primary-gradient: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+  --student-primary-hover: #1d4ed8;
+  --student-text-dark: #0f172a;
+  --student-text-muted: #64748b;
+  --student-text-subtle: #94a3b8;
+  
+  --student-radius-sm: 8px;
+  --student-radius-md: 12px;
+  --student-radius-lg: 16px;
+  --student-radius-xl: 20px;
+  
+  --student-shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.04);
+  --student-shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.05), 0 8px 10px -6px rgba(15, 23, 42, 0.03);
+  --student-shadow-lg: 0 20px 40px -10px rgba(15, 23, 42, 0.08);
+  --student-shadow-glow: 0 8px 20px rgba(37, 99, 235, 0.25);
+  --student-glass-blur: blur(14px);
+
+  min-height: 100vh;
+  background-color: var(--student-bg-base);
+  color: var(--student-text-dark);
+  font-family: var(--font-inter);
+  position: relative;
+}
+
+/* ==========================================================================
+   1. OVERRIDE HARDCODED DARK CONTAINERS IN STUDENT PAGES
+   ========================================================================== */
+.student-portal div[style*="backgroundColor: rgb(8, 18, 36)"],
+.student-portal div[style*="background-color: #081224"],
+.student-portal div[style*="backgroundColor: #081224"],
+.student-portal div[style*="background-color: #101B31"],
+.student-portal div[style*="backgroundColor: #101B31"],
+.student-portal div[style*="background-color: #142445"],
+.student-portal div[style*="backgroundColor: #142445"],
+.student-portal div[style*="background-color: rgb(8, 18, 36)"],
+.student-portal div[style*="background-color: #0f172a"],
+.student-portal div[style*="background-color: #1e293b"],
+.student-portal main {
+  background-color: transparent !important;
+  color: #0f172a !important;
+}
+
+/* ==========================================================================
+   2. STUDENT TOP HEADER (Light Aurora Glass Header)
+   ========================================================================== */
+.student-portal header {
+  background: rgba(255, 255, 255, 0.88) !important;
+  backdrop-filter: blur(16px) !important;
+  -webkit-backdrop-filter: blur(16px) !important;
+  border-bottom: 1px solid rgba(226, 232, 240, 0.85) !important;
+  color: #0f172a !important;
+  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.03) !important;
+}
+
+.student-portal header .header-title {
+  color: #0f172a !important;
+  font-family: var(--font-manrope) !important;
+}
+
+.student-portal header button {
+  color: #334155 !important;
+  border-color: #cbd5e1 !important;
+}
+
+/* ==========================================================================
+   3. STUDENT SIDEBAR (Light Glass Panel & Blue Active Accent)
+   ========================================================================== */
+.student-portal .student-sidebar {
+  background: rgba(255, 255, 255, 0.88) !important;
+  backdrop-filter: blur(16px) !important;
+  -webkit-backdrop-filter: blur(16px) !important;
+  border-right: 1px solid rgba(226, 232, 240, 0.85) !important;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.03) !important;
+}
+
+.student-portal .student-sidebar-header {
+  background: transparent !important;
+  border-bottom: 1px solid rgba(226, 232, 240, 0.8) !important;
+}
+
+.student-portal .brand-subtitle {
+  color: #64748b !important;
+}
+
+.student-portal .student-sidebar-link {
+  color: #475569 !important;
+  border-radius: 12px !important;
+  font-weight: 500 !important;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+.student-portal .student-sidebar-link:hover {
+  background: rgba(59, 130, 246, 0.08) !important;
+  color: #1d4ed8 !important;
+  border-color: rgba(191, 219, 254, 0.5) !important;
+}
+
+.student-portal .student-sidebar-link:hover .sidebar-icon-wrapper {
+  background: rgba(37, 99, 235, 0.1) !important;
+  color: #1d4ed8 !important;
+  border-color: rgba(191, 219, 254, 0.6) !important;
+}
+
+.student-portal .student-sidebar-link.active {
+  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%) !important;
+  color: #ffffff !important;
+  font-weight: 600 !important;
+  border-radius: 12px !important;
+  box-shadow: 0 4px 15px rgba(37, 99, 235, 0.3) !important;
+}
+
+.student-portal .student-sidebar-link.active .sidebar-icon-wrapper {
+  background: rgba(255, 255, 255, 0.2) !important;
+  color: #ffffff !important;
+  border-color: rgba(255, 255, 255, 0.3) !important;
+}
+
+.student-portal .student-sidebar-link.active .student-sidebar-label,
+.student-portal .student-sidebar-link.active .chevron {
+  color: #ffffff !important;
+}
+
+.student-portal .sidebar-icon-wrapper {
+  background: rgba(241, 245, 249, 0.8) !important;
+  border: 1px solid #e2e8f0 !important;
+  color: #64748b !important;
+}
+
+/* ==========================================================================
+   4. UNIFIED GLASS CARDS SYSTEM ACROSS ALL STUDENT PAGES
+   ========================================================================== */
+.student-portal .card:not(.lab-workspace-premium *),
+.student-portal [class$="-card"]:not(.lab-workspace-premium *):not(.glass-card):not(.glass-card-header):not(.kpi-card):not(.features-gradient-card):not(.benefits-gradient-card):not(.objective-gradient-card):not(.insights-card):not(.dark-card):not(.empty-vault-card):not([class*="-header"]):not([class*="-title"]):not([class*="-event"]):not([class*="-meta"]):not([class*="-row"]):not([class*="-body"]):not([class*="-footer"]):not([class*="insights"]):not([class*="glass"]):not([class*="kpi"]),
+.student-portal [style*="background-color: rgb(8, 18, 36)"] > div,
+.student-card,
+.student-glass-card {
+  background: rgba(255, 255, 255, 0.88) !important;
+  backdrop-filter: blur(14px) !important;
+  -webkit-backdrop-filter: blur(14px) !important;
+  border: 1px solid rgba(226, 232, 240, 0.9) !important;
+  border-radius: 20px !important;
+  box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.04), 0 8px 10px -6px rgba(15, 23, 42, 0.02) !important;
+  color: #0f172a !important;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+/* Reset card sub-elements from inheriting container box styling */
+.student-portal [class*="card-header"],
+.student-portal [class*="card-title"],
+.student-portal [class*="card-event"],
+.student-portal [class*="card-meta"],
+.student-portal [class*="card-status-row"],
+.student-portal [class*="card-body"],
+.student-portal [class*="card-footer"] {
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  padding: 0 !important;
+}
+
+.student-portal .card:hover,
+.student-portal .student-card:hover,
+.student-portal .student-glass-card:hover {
+  transform: translateY(-3px) !important;
+  box-shadow: 0 15px 30px -5px rgba(37, 99, 235, 0.12), 0 10px 15px -6px rgba(37, 99, 235, 0.06) !important;
+  border-color: rgba(191, 219, 254, 0.9) !important;
+}
+
+/* Text visibility inside cards */
+.student-portal .card h1,
+.student-portal .card h2,
+.student-portal .card h3,
+.student-portal .card h4,
+.student-portal .card .title {
+  color: #0f172a;
+}
+
+.student-portal .card p,
+.student-portal .card span:not(.badge):not(.tag),
+.student-portal .card label {
+  color: #334155;
+}
+
+.student-portal .text-muted,
+.student-portal .subtitle,
+.student-portal .subtext {
+  color: #64748b;
+}
+
+/* Preserve high contrast text inside dark containers, insights cards & hero banners */
+.student-portal .cert-hero,
+.student-portal .cert-hero-inner,
+.student-portal [class*="hero"],
+.student-portal [style*="#101B31"],
+.student-portal [style*="#081224"],
+.student-portal [style*="#112240"],
+.student-portal .dark-card {
+  color: #ffffff;
+}
+
+.student-portal .cert-hero h1,
+.student-portal .cert-hero .hero-title,
+.student-portal [class*="hero"] h1,
+.student-portal [class*="hero"] .hero-title,
+.student-portal [style*="#101B31"] h1,
+.student-portal [style*="#101B31"] .hero-title {
+  color: #ffffff !important;
+}
+
+.student-portal .cert-hero h2,
+.student-portal .cert-hero p,
+.student-portal .cert-hero .hero-subtitle,
+.student-portal [class*="hero"] h2,
+.student-portal [class*="hero"] p,
+.student-portal [class*="hero"] .hero-subtitle,
+.student-portal [style*="#101B31"] h2,
+.student-portal [style*="#101B31"] p {
+  color: #cbd5e1 !important;
+}
+
+/* Quick Insights Card Overrides */
+.student-portal .insights-card,
+.student-portal [class*="insights-card"] {
+  background: linear-gradient(135deg, #090e1a 0%, #161737 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  color: #ffffff !important;
+  border-radius: 16px !important;
+}
+
+.student-portal .insights-card .insights-title,
+.student-portal .insights-card .insight-heading,
+.student-portal .insights-card h1,
+.student-portal .insights-card h2,
+.student-portal .insights-card h3,
+.student-portal .insights-card h4 {
+  color: #ffffff !important;
+}
+
+.student-portal .insights-card .insight-desc {
+  color: #94a3b8 !important;
+}
+
+.student-portal .insights-card .insights-quote-block {
+  color: #cbd5e1 !important;
+}
+
+/* ==========================================================================
+   LAB WORKSPACE PREMIUM DARK THEME PROTECTIONS
+   ========================================================================== */
+.lab-workspace-premium {
+  --bg-main: #0B132B !important;
+  --bg-surface: #101B31 !important;
+  --border-light: rgba(255, 255, 255, 0.08) !important;
+  --text-primary: #FFFFFF !important;
+  --text-secondary: #94A3B8 !important;
+}
+
+.lab-workspace-premium .workspace-title {
+  color: #FFFFFF !important;
+}
+
+.lab-workspace-premium .workspace-subtitle {
+  color: #CBD5E1 !important;
+}
+
+.lab-workspace-premium .glass-card,
+.lab-workspace-premium .glass-panel {
+  background: #101B31 !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.2) !important;
+  border-radius: 20px !important;
+}
+
+.lab-workspace-premium .glass-card-header {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  margin-bottom: 24px !important;
+}
+
+.lab-workspace-premium .glass-card-header h2 {
+  color: #FFFFFF !important;
+}
+
+.lab-workspace-premium .kpi-card {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+}
+
+.lab-workspace-premium .workspace-kpi-strip {
+  background: #101B31 !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  border-radius: 16px !important;
+  padding: 12px 24px !important;
+}
+
+.lab-workspace-premium .kpi-label {
+  color: #94A3B8 !important;
+}
+
+.lab-workspace-premium .kpi-val {
+  color: #FFFFFF !important;
+}
+
+.lab-workspace-premium .detail-item {
+  background: rgba(255, 255, 255, 0.03) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  border-radius: 14px !important;
+}
+
+.lab-workspace-premium .detail-lbl {
+  color: #94A3B8 !important;
+}
+
+.lab-workspace-premium .detail-val {
+  color: #FFFFFF !important;
+}
+
+.lab-workspace-premium .form-group-premium label,
+.lab-workspace-premium label {
+  color: #CBD5E1 !important;
+}
+
+.lab-workspace-premium .glass-input,
+.lab-workspace-premium .glass-textarea,
+.lab-workspace-premium .glass-select,
+.lab-workspace-premium .dept-selector-glass {
+  background: rgba(0, 0, 0, 0.25) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  color: #FFFFFF !important;
+  border-radius: 12px !important;
+}
+
+.lab-workspace-premium .glass-input::placeholder,
+.lab-workspace-premium .glass-textarea::placeholder {
+  color: #64748B !important;
+}
+
+/* ==========================================================================
+   5. STUDENT FORM INPUTS, SELECTS, TEXTAREAS & BUTTONS
+   ========================================================================== */
+.student-portal input:not([type="checkbox"]):not([type="radio"]),
+.student-portal select,
+.student-portal textarea {
+  background: #ffffff;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 12px;
+  padding: 10px 14px;
+  color: #0f172a;
+  font-size: 14px;
+  font-family: var(--font-inter);
+  transition: all 0.2s ease;
+}
+
+.student-portal input:focus,
+.student-portal select:focus,
+.student-portal textarea:focus {
+  border-color: #2563eb !important;
+  box-shadow: 0 0 0 3.5px rgba(37, 99, 235, 0.15) !important;
+  outline: none !important;
+}
+
+.student-portal input::placeholder,
+.student-portal textarea::placeholder {
+  color: #94a3b8 !important;
+  font-weight: 400 !important;
+  opacity: 1 !important;
+}
+
+.student-portal select option {
+  background: #ffffff !important;
+  color: #0f172a !important;
+}
+
+/* Primary Student Buttons */
+.student-portal button.btn-primary,
+.student-portal button[type="submit"]:not(.btn-insta-gradient) {
+  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%) !important;
+  color: #ffffff !important;
+  border: none !important;
+  border-radius: 12px !important;
+  padding: 10px 20px !important;
+  font-weight: 600 !important;
+  box-shadow: 0 4px 15px rgba(37, 99, 235, 0.3) !important;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  cursor: pointer !important;
+}
+
+.student-portal button.btn-primary:hover,
+.student-portal button[type="submit"]:not(.btn-insta-gradient):hover {
+  transform: translateY(-1px) !important;
+  box-shadow: 0 6px 20px rgba(37, 99, 235, 0.4) !important;
+  background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%) !important;
+}
+
+/* Secondary Buttons */
+.student-portal button.btn-secondary {
+  background: #ffffff !important;
+  border: 1.5px solid #cbd5e1 !important;
+  color: #334155 !important;
+  border-radius: 12px !important;
+  padding: 10px 18px !important;
+  font-weight: 600 !important;
+  transition: all 0.2s ease !important;
+}
+
+.student-portal button.btn-secondary:hover {
+  background: #f8fafc !important;
+  border-color: #94a3b8 !important;
+  color: #0f172a !important;
+}
+
+/* ==========================================================================
+   6. ENTERPRISE TABLES SYSTEM IN STUDENT PORTAL
+   ========================================================================== */
+.student-portal table {
+  width: 100% !important;
+  border-collapse: separate !important;
+  border-spacing: 0 !important;
+  background: rgba(255, 255, 255, 0.95) !important;
+  border-radius: 14px !important;
+  overflow: hidden !important;
+  border: 1px solid rgba(226, 232, 240, 0.9) !important;
+}
+
+.student-portal table thead tr,
+.student-portal th {
+  background: #f8fafc !important;
+  color: #475569 !important;
+  font-family: var(--font-inter) !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.04em !important;
+  padding: 12px 16px !important;
+  border-bottom: 1.5px solid #e2e8f0 !important;
+}
+
+.student-portal table tbody tr {
+  border-bottom: 1px solid #f1f5f9 !important;
+  transition: background-color 0.2s ease !important;
+}
+
+.student-portal table tbody tr:hover {
+  background-color: rgba(241, 245, 249, 0.8) !important;
+}
+
+.student-portal table td {
+  padding: 14px 16px !important;
+  color: #1e293b !important;
+  font-size: 14px !important;
+  border-bottom: 1px solid #f1f5f9 !important;
+}
+
+/* ==========================================================================
+   7. MODALS & DIALOGS
+   ========================================================================== */
+.student-portal .modal-overlay {
+  background: rgba(15, 23, 42, 0.5) !important;
+  backdrop-filter: blur(10px) !important;
+}
+
+.student-portal .modal-content {
+  background: rgba(255, 255, 255, 0.95) !important;
+  backdrop-filter: blur(16px) !important;
+  border-radius: 20px !important;
+  border: 1px solid rgba(226, 232, 240, 0.9) !important;
+  box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.25) !important;
+  color: #0f172a !important;
+}
+
+/* ==========================================================================
+   8. SCROLLBAR
+   ========================================================================== */
+.student-portal ::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.student-portal ::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 10px;
+}
+
+.student-portal ::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}

@@ -1,0 +1,327 @@
+.tech-gurus-wrapper {
+  font-family: 'Inter', 'Outfit', sans-serif;
+  background-color: #F8FAFC; /* Light gray background for whole section */
+  width: 100%;
+  min-height: 100vh;
+  padding-bottom: 80px;
+  flex-shrink: 0;
+}
+
+/* HERO SECTION */
+.tech-gurus-hero {
+  background-color: #0F172A;
+  background-image: 
+    linear-gradient(rgba(15, 23, 42, 0.85), rgba(15, 23, 42, 0.95)),
+    radial-gradient(circle at 15% 50%, rgba(30, 58, 138, 0.5) 0%, transparent 50%),
+    radial-gradient(circle at 85% 50%, rgba(212, 175, 55, 0.15) 0%, transparent 50%);
+  padding: 40px 20px 40px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  border-radius: 24px;
+  margin: 20px;
+}
+
+.tech-gurus-hero::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-image: url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGNpcmNsZSBjeD0iMiIgY3k9IjIiIHI9IjEiIGZpbGw9InJnYmEoMjU1LDI1NSwyNTUsMC4wNykiLz48L3N2Zz4=');
+  z-index: 1;
+}
+
+.tech-gurus-hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.tech-gurus-title {
+  font-size: 3rem;
+  font-weight: 800;
+  letter-spacing: 2px;
+  margin-bottom: 20px;
+  text-transform: uppercase;
+  margin-top: 0;
+  background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+  background-size: 200% 200%;
+  color: transparent;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: instagramGradient 4s ease infinite;
+}
+
+@keyframes instagramGradient {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.tech-gurus-subtitle {
+  color: #D4AF37;
+  font-size: 1.25rem;
+  font-weight: 400;
+  line-height: 1.6;
+  margin: 0;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.tech-gurus-gold-divider {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 6px;
+  background: linear-gradient(90deg, #D4AF37, #FDE08B, #D4AF37);
+  z-index: 2;
+}
+
+/* CONTAINER */
+.tech-gurus-container {
+  max-width: 1400px;
+  margin: 40px auto 0;
+  padding: 0 20px;
+}
+
+/* CONTROLS (Search & Filter) */
+.tech-gurus-controls {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  margin-bottom: 50px;
+  flex-wrap: wrap;
+}
+
+.search-box, .filter-box {
+  display: flex;
+  align-items: center;
+  background: #FFFFFF;
+  border: 1px solid rgba(15,23,42,0.1);
+  border-radius: 12px;
+  padding: 0 15px;
+  box-shadow: 0 4px 15px rgba(15,23,42,0.05);
+  transition: box-shadow 0.3s ease;
+}
+
+.search-box:focus-within, .filter-box:focus-within {
+  box-shadow: 0 4px 20px rgba(212,175,55,0.2);
+  border-color: #D4AF37;
+}
+
+.control-icon {
+  color: #1E3A8A;
+  margin-right: 10px;
+}
+
+.search-box input {
+  border: none;
+  outline: none;
+  padding: 15px 0;
+  width: 300px;
+  font-size: 1rem;
+  color: #0F172A;
+  background: transparent;
+}
+
+.filter-box select {
+  border: none;
+  outline: none;
+  padding: 15px 0;
+  width: 250px;
+  font-size: 1rem;
+  color: #0F172A;
+  background: transparent;
+  cursor: pointer;
+  appearance: none;
+}
+
+/* GRID */
+.premium-gurus-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+/* CARD */
+.premium-guru-card {
+  background: #FFFFFF;
+  border-radius: 24px;
+  border: 1px solid rgba(15,23,42,0.08);
+  box-shadow: 0 10px 30px rgba(15,23,42,0.08);
+  overflow: hidden;
+  transition: all 0.3s ease;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+.premium-guru-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px rgba(15,23,42,0.15);
+  border-color: rgba(212,175,55,0.5); /* Gold glow */
+}
+
+/* CARD HEADER (Portrait) */
+.pg-card-header {
+  padding: 40px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  flex: 0 0 280px;
+  background: linear-gradient(135deg, #F8FAFC 0%, #E2E8F0 100%);
+  border-right: 1px solid rgba(15,23,42,0.05);
+}
+
+.pg-image-frame {
+  position: relative;
+  z-index: 1;
+  width: 180px;
+  height: 180px;
+  background: #0F172A;
+  border-radius: 12px;
+  padding: 6px;
+  box-shadow: 0 8px 20px rgba(15,23,42,0.15);
+  transition: transform 0.3s ease;
+}
+
+.premium-guru-card:hover .pg-image-frame {
+  transform: scale(1.05);
+}
+
+.pg-photo {
+  width: 100%;
+  height: 100%;
+  border-radius: 8px;
+  object-fit: cover;
+  object-position: center top;
+  border: 2px solid #D4AF37;
+}
+
+.pg-photo-placeholder {
+  width: 100%;
+  height: 100%;
+  border-radius: 8px;
+  background: #CBD5E1;
+  border: 2px solid #D4AF37;
+}
+
+/* CARD BODY */
+.pg-card-body {
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  text-align: left;
+}
+
+.pg-name {
+  color: #0F172A;
+  font-size: 1.6rem;
+  font-weight: 700;
+  margin: 0 0 6px 0;
+}
+
+.pg-role {
+  color: #D4AF37;
+  font-size: 1.1rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin: 0 0 20px 0;
+}
+
+.pg-details {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+  margin-bottom: 25px;
+  flex: 1;
+  text-align: left;
+}
+
+.pg-detail-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  color: #64748B;
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+
+.pg-detail-item svg {
+  color: #1E3A8A;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+/* TAGS */
+.pg-expertise {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: flex-start;
+  border-top: 1px solid rgba(15,23,42,0.05);
+  padding-top: 20px;
+}
+
+.pg-tag {
+  background: #EFF6FF; /* Light navy/blue */
+  color: #1E3A8A;
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 6px 16px;
+  border-radius: 20px;
+  border: 1px solid rgba(212,175,55,0.4); /* Gold border */
+  transition: all 0.2s ease;
+}
+
+.pg-tag:hover {
+  background: #1E3A8A;
+  color: #FFFFFF;
+  border-color: #1E3A8A;
+}
+
+.no-results {
+  text-align: center;
+  padding: 50px;
+  color: #64748B;
+  font-size: 1.1rem;
+  background: #FFFFFF;
+  border-radius: 12px;
+  border: 1px dashed #CBD5E1;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .tech-gurus-title { font-size: 2.5rem; }
+  .pg-details { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 768px) {
+  .premium-guru-card {
+    flex-direction: column;
+  }
+  .pg-card-header {
+    flex: 0 0 auto;
+    width: 100%;
+    border-right: none;
+    border-bottom: 1px solid rgba(15,23,42,0.05);
+    padding: 30px;
+  }
+  .pg-card-body {
+    padding: 30px;
+  }
+  .pg-expertise {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 600px) {
+  .search-box input, .filter-box select { width: 100%; }
+  .search-box, .filter-box { width: 100%; }
+}

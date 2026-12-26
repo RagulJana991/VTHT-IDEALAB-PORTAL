@@ -1,0 +1,374 @@
+/* Coordinators.css */
+
+.leadership-section-wrapper {
+  font-family: 'Inter', 'Outfit', sans-serif;
+  background-color: #F8FAFC; /* Light Gray */
+  width: 100%;
+  padding-bottom: 80px;
+}
+
+/* SECTION 1: Hero Banner */
+.leadership-hero {
+  background-color: #0F172A; /* Navy */
+  background-image: 
+    linear-gradient(rgba(15, 23, 42, 0.9), rgba(15, 23, 42, 0.95)),
+    radial-gradient(circle at 20% 50%, rgba(30, 58, 138, 0.4) 0%, transparent 50%), /* Royal Blue subtle glow */
+    radial-gradient(circle at 80% 50%, rgba(212, 175, 55, 0.1) 0%, transparent 50%); /* Gold subtle glow */
+  padding: 40px 20px 40px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  border-radius: 24px;
+  margin: 20px;
+}
+
+.leadership-hero::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-image: url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGNpcmNsZSBjeD0iMiIgY3k9IjIiIHI9IjEiIGZpbGw9InJnYmEoMjU1LDI1NSwyNTUsMC4wNSkiLz48L3N2Zz4=');
+  z-index: 1;
+}
+
+.leadership-hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.leadership-hero-title {
+  font-size: 2.5rem;
+  font-weight: 800;
+  letter-spacing: 2px;
+  margin-bottom: 16px;
+  text-transform: uppercase;
+  margin-top: 0;
+  background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+  background-size: 200% 200%;
+  color: transparent;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: instagramGradient 4s ease infinite;
+}
+
+@keyframes instagramGradient {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.leadership-hero-subtitle {
+  color: #D4AF37; /* Gold */
+  font-size: 1.2rem;
+  font-weight: 500;
+  letter-spacing: 1px;
+  margin: 0;
+}
+
+.leadership-gold-divider {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 6px;
+  background: linear-gradient(90deg, #D4AF37, #FDE08B, #D4AF37); /* Gold gradient */
+  z-index: 2;
+}
+
+/* Container for sections 2 & 3 */
+.leadership-content-container {
+  max-width: 1200px;
+  margin: 40px auto 0;
+  padding: 0 20px;
+  position: relative;
+  z-index: 3;
+}
+
+/* SECTION 2: Featured Leadership Profile */
+.leadership-featured-card {
+  display: flex;
+  background: #FFFFFF;
+  border-radius: 12px;
+  box-shadow: 0 20px 40px rgba(15, 23, 42, 0.08);
+  overflow: hidden;
+  margin-bottom: 80px;
+  border: 1px solid rgba(212, 175, 55, 0.2);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.leadership-featured-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 25px 50px rgba(15, 23, 42, 0.12);
+}
+
+.leadership-featured-card.card-reverse {
+  flex-direction: row-reverse;
+}
+
+.featured-image-wrapper {
+  flex: 0 0 350px;
+  position: relative;
+  background: #0F172A; /* Navy frame */
+  padding: 15px; /* Creates the navy frame effect */
+  box-sizing: border-box;
+}
+
+.featured-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  border: 2px solid #D4AF37; /* Thin gold border */
+  border-radius: 4px;
+}
+
+.featured-info {
+  padding: 50px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: left;
+}
+
+.featured-header {
+  margin-bottom: 30px;
+  border-bottom: 2px solid rgba(212, 175, 55, 0.3);
+  padding-bottom: 20px;
+}
+
+.featured-name {
+  color: #0F172A;
+  font-size: 2.2rem;
+  font-weight: 700;
+  margin: 0 0 8px 0;
+}
+
+.featured-role {
+  color: #1E3A8A; /* Royal Blue */
+  font-size: 1.3rem;
+  font-weight: 600;
+  margin: 0 0 4px 0;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.featured-designation {
+  color: #64748B;
+  font-size: 1.1rem;
+  font-weight: 500;
+  margin: 0;
+}
+
+.featured-details {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.featured-statement {
+  position: relative;
+  padding-left: 40px;
+  color: #334155;
+  font-size: 1.1rem;
+  line-height: 1.7;
+  font-style: italic;
+  margin: 0;
+}
+
+.statement-icon {
+  position: absolute;
+  top: -10px;
+  left: 0;
+  font-size: 3rem;
+  color: rgba(212, 175, 55, 0.3);
+  font-family: Georgia, serif;
+}
+
+.featured-highlights {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  color: #475569;
+  line-height: 1.6;
+}
+
+.featured-highlights li {
+  position: relative;
+  padding-left: 24px;
+  margin-bottom: 12px;
+}
+
+.featured-highlights li::before {
+  content: '✦';
+  position: absolute;
+  left: 0;
+  color: #D4AF37;
+  font-size: 1.2rem;
+  top: -2px;
+}
+
+.featured-highlights strong {
+  color: #0F172A;
+}
+
+/* SECTION 3: Leadership Coordination Team */
+.leadership-coord-section {
+  text-align: center;
+}
+
+.coord-section-title {
+  font-size: 1.8rem;
+  font-weight: 700;
+  margin: 0 0 40px 0;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  position: relative;
+  display: inline-block;
+  background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+  background-size: 200% 200%;
+  color: transparent;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: instagramGradient 4s ease infinite;
+}
+
+.coord-section-title::after {
+  content: '';
+  position: absolute;
+  bottom: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 3px;
+  background: #D4AF37;
+}
+
+.coord-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 40px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.executive-card {
+  background: #FFFFFF;
+  border-radius: 12px;
+  box-shadow: 0 15px 35px rgba(15, 23, 42, 0.06);
+  border: 1px solid rgba(15, 23, 42, 0.05);
+  overflow: hidden;
+  transition: all 0.3s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.executive-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 45px rgba(15, 23, 42, 0.1);
+  border-color: rgba(212, 175, 55, 0.4);
+}
+
+.executive-image-wrapper {
+  width: 100%;
+  background: #0F172A; /* Navy frame */
+  padding: 20px; /* Creates the navy frame effect */
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-sizing: border-box;
+}
+
+.executive-image {
+  width: 100%;
+  max-width: 300px;
+  aspect-ratio: 3/4;
+  object-fit: cover;
+  object-position: center top;
+  border: 2px solid #D4AF37; /* Thin gold border */
+  border-radius: 4px;
+}
+
+.executive-info {
+  padding: 30px 20px;
+  background: #FFFFFF;
+  position: relative;
+}
+
+.executive-info::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 4px;
+  background: #D4AF37;
+  transition: width 0.3s ease;
+}
+
+.executive-card:hover .executive-info::before {
+  width: 100%;
+}
+
+.executive-name {
+  color: #0F172A;
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin: 0 0 8px 0;
+}
+
+.executive-role {
+  color: #1E3A8A;
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin: 0 0 12px 0;
+  text-transform: uppercase;
+}
+
+.executive-gold-line {
+  width: 40px;
+  height: 2px;
+  background: #D4AF37;
+  margin: 0 auto 12px;
+}
+
+.executive-designation {
+  color: #64748B;
+  font-size: 1rem;
+  font-weight: 500;
+  margin: 0;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .leadership-featured-card,
+  .leadership-featured-card.card-reverse {
+    flex-direction: column;
+  }
+  
+  .featured-image-wrapper {
+    flex: 0 0 400px;
+    padding: 10px;
+  }
+
+  .featured-info {
+    padding: 30px;
+  }
+}
+
+@media (max-width: 768px) {
+  .coord-cards-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .leadership-hero-title {
+    font-size: 2rem;
+  }
+  
+  .featured-name {
+    font-size: 1.8rem;
+  }
+}

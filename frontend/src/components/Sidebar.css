@@ -1,0 +1,294 @@
+/* Admin Sidebar Container */
+.admin-sidebar {
+    width: 260px;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-right: 1px solid rgba(226, 232, 240, 0.85);
+    display: flex;
+    flex-direction: column;
+    transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.03);
+    overflow-y: auto;
+    position: relative;
+    z-index: 10;
+}
+
+.admin-sidebar.collapsed {
+    width: 64px;
+}
+
+/* Sidebar Header */
+.sidebar-header {
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 54px;
+    background: transparent;
+    border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+}
+
+.collapsed .sidebar-header {
+    justify-content: center;
+    padding: 12px 0;
+}
+
+.sidebar-title {
+    font-size: 0.85rem;
+    font-weight: 800;
+    color: #0f172a;
+    margin: 0;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    white-space: nowrap;
+    font-family: var(--font-manrope);
+}
+
+.collapsed .sidebar-title {
+    display: none;
+}
+
+/* Sidebar Navigation */
+.sidebar-nav {
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    flex: 1;
+}
+
+/* Sidebar Links */
+.sidebar-link {
+    display: flex;
+    align-items: center;
+    padding: 10px 14px;
+    border-radius: 10px;
+    text-decoration: none;
+    color: #475569;
+    font-size: 0.875rem;
+    font-weight: 500;
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    white-space: nowrap;
+}
+
+.sidebar-icon {
+    margin-right: 12px;
+    flex-shrink: 0;
+    transition: color 0.2s ease;
+}
+
+.sidebar-link:hover {
+    background: rgba(59, 130, 246, 0.08);
+    color: #1d4ed8;
+    transform: translateX(2px);
+}
+
+.sidebar-link:hover .sidebar-icon {
+    color: #1d4ed8;
+}
+
+.sidebar-link.active {
+    background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+    color: #ffffff;
+    font-weight: 600;
+    border-radius: 10px;
+    box-shadow: 0 4px 14px rgba(37, 99, 235, 0.3);
+}
+
+.sidebar-link.active .sidebar-icon {
+    color: #ffffff;
+}
+
+/* Sidebar Dropdown Section (General Certificate) */
+.sidebar-group-item {
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar-dropdown-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: transparent;
+    border: none;
+    color: #475569;
+    font-size: 0.875rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    white-space: nowrap;
+    font-family: inherit;
+    text-align: left;
+}
+
+.sidebar-dropdown-left {
+    display: flex;
+    align-items: center;
+}
+
+.sidebar-dropdown-toggle:hover {
+    background: rgba(59, 130, 246, 0.08);
+    color: #1d4ed8;
+    transform: translateX(2px);
+}
+
+.sidebar-dropdown-toggle:hover .sidebar-icon,
+.sidebar-dropdown-toggle:hover .sidebar-chevron {
+    color: #1d4ed8;
+}
+
+.sidebar-dropdown-toggle.has-active-child {
+    background: rgba(37, 99, 235, 0.08);
+    color: #1d4ed8;
+    font-weight: 600;
+}
+
+.sidebar-dropdown-toggle.has-active-child .sidebar-icon {
+    color: #1d4ed8;
+}
+
+.sidebar-chevron {
+    display: flex;
+    align-items: center;
+    color: #94a3b8;
+    transition: transform 0.2s ease, color 0.2s ease;
+}
+
+/* Submenu Styles */
+.sidebar-submenu {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding-left: 10px;
+    margin-left: 20px;
+    margin-top: 4px;
+    margin-bottom: 6px;
+    border-left: 2px solid rgba(226, 232, 240, 0.95);
+    position: relative;
+}
+
+.sidebar-sublink {
+    display: flex;
+    align-items: center;
+    padding: 8px 12px;
+    border-radius: 8px;
+    text-decoration: none;
+    color: #64748b;
+    font-size: 0.82rem;
+    font-weight: 500;
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    white-space: nowrap;
+}
+
+.sidebar-subicon {
+    margin-right: 10px;
+    flex-shrink: 0;
+    transition: color 0.2s ease;
+}
+
+.sidebar-sublink:hover {
+    background: rgba(59, 130, 246, 0.08);
+    color: #1d4ed8;
+    transform: translateX(2px);
+}
+
+.sidebar-sublink:hover .sidebar-subicon {
+    color: #1d4ed8;
+}
+
+.sidebar-sublink.active {
+    background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+    color: #ffffff;
+    font-weight: 600;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28);
+}
+
+.sidebar-sublink.active .sidebar-subicon {
+    color: #ffffff;
+}
+
+/* Collapsed State Handling */
+.collapsed .sidebar-link {
+    justify-content: center;
+    padding: 12px 0;
+    width: 100%;
+}
+
+.collapsed .sidebar-label {
+    display: none;
+}
+
+.collapsed .sidebar-icon {
+    margin-right: 0;
+}
+
+.collapsed .sidebar-dropdown-toggle {
+    justify-content: center;
+    padding: 12px 0;
+    width: 100%;
+}
+
+.collapsed .sidebar-dropdown-left {
+    justify-content: center;
+}
+
+.collapsed .sidebar-dropdown-toggle .sidebar-label,
+.collapsed .sidebar-dropdown-toggle .sidebar-chevron {
+    display: none;
+}
+
+.collapsed .sidebar-dropdown-toggle .sidebar-icon {
+    margin-right: 0;
+}
+
+.collapsed .sidebar-submenu {
+    display: none;
+}
+
+/* Back/Toggle Button Styling */
+.collapse-btn {
+    background: #f3f4f6;
+    border: none;
+    color: #111827 !important;
+    cursor: pointer;
+    padding: 8px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.collapse-btn:hover {
+    background-color: rgba(31, 47, 86, 0.08);
+    transform: scale(1.1);
+}
+
+.collapsed .collapse-btn {
+    transform: rotate(180deg);
+}
+
+.collapsed .collapse-btn:hover {
+    transform: rotate(180deg) scale(1.1);
+}
+
+@media (max-width: 1024px) {
+    .collapse-btn {
+        display: none;
+    }
+}
+
+/* Scrollbar */
+.admin-sidebar::-webkit-scrollbar {
+    width: 4px;
+}
+
+.admin-sidebar::-webkit-scrollbar-thumb {
+    background: #d1d5db;
+    border-radius: 10px;
+}

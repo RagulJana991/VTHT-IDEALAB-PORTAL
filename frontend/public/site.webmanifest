@@ -1,0 +1,85 @@
+{
+    "name": "AICTE IDEA Labs - Event Management System",
+    "short_name": "AICTE Labs",
+    "description": "Comprehensive event management system for AICTE IDEA Labs with registration, attendance, certificates, and analytics",
+    "start_url": ".",
+    "display": "standalone",
+    "background_color": "#ffffff",
+    "theme_color": "#3b82f6",
+    "orientation": "portrait-primary",
+    "scope": ".",
+    "icons": [
+        {
+            "src": "icons/icon-72x72.png",
+            "sizes": "72x72",
+            "type": "image/png",
+            "purpose": "any maskable"
+        },
+        {
+            "src": "icons/icon-144x144.png",
+            "sizes": "144x144",
+            "type": "image/png",
+            "purpose": "any maskable"
+        },
+        {
+            "src": "icons/icon-192x192.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "any maskable"
+        },
+        {
+            "src": "icons/icon-512x512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "any maskable"
+        }
+    ],
+    "screenshots": [],
+    "categories": [
+        "education",
+        "productivity",
+        "business"
+    ],
+    "shortcuts": [
+        {
+            "name": "Admin Dashboard",
+            "short_name": "Dashboard",
+            "description": "Access admin dashboard",
+            "url": "admin/dashboard",
+            "icons": [
+                {
+                    "src": "icons/icon-192x192.png",
+                    "sizes": "192x192"
+                }
+            ]
+        },
+        {
+            "name": "Events",
+            "short_name": "Events",
+            "description": "Manage events",
+            "url": "admin/events",
+            "icons": [
+                {
+                    "src": "icons/icon-192x192.png",
+                    "sizes": "192x192"
+                }
+            ]
+        },
+        {
+            "name": "Student Portal",
+            "short_name": "Student",
+            "description": "Student dashboard",
+            "url": "student/dashboard",
+            "icons": [
+                {
+                    "src": "icons/icon-192x192.png",
+                    "sizes": "192x192"
+                }
+            ]
+        }
+    ],
+    "related_applications": [],
+    "prefer_related_applications": false,
+    "lang": "en-US",
+    "dir": "ltr"
+}

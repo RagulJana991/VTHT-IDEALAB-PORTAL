@@ -1,0 +1,9 @@
+{
+    "require": {
+        "dompdf/dompdf": "^2.0",
+        "setasign/fpdf": "^1.8"
+    },
+    "config": {
+        "platform-check": false
+    }
+}

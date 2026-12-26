@@ -1,0 +1,58 @@
+# Credentials & Configuration
+backend/config/mail.php
+backend/config/db.php
+.env
+.env.local
+.env.production
+
+# Build Output
+frontend/dist/
+frontend/build/
+
+# Dependencies
+node_modules/
+vendor/
+
+# Logs
+backend/logs/*.log
+*.log
+
+# Uploads (optional - uncomment if you don't want to track uploads)
+backend/uploads/*
+!backend/uploads/.gitkeep
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Temporary files
+*.tmp
+*.temp
+*.cache
+
+# Backup files
+*.bak
+*.backup
+*.old
+
+# Large archives / runtime artifacts
+frontend/dist.zip
+backend/services.zip
+backend/logs/*.json
+uploads/
+
+
+# Large archives / runtime artifacts
+frontend/dist.zip
+backend/services.zip
+backend/logs/*.json
+uploads/
+

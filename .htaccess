@@ -1,0 +1,104 @@
+# AICTE IDEA Labs - Production .htaccess Configuration
+
+# Enable RewriteEngine
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    
+    # Hosted at root of https://aicteidealab.velhightech.com/
+    RewriteBase /
+
+    # Backward-compatible 301 redirect for old /AICTE-VG/ URLs and QR certificates
+    RewriteRule ^AICTE-VG/?(.*)$ /$1 [L,R=301]
+
+    # 1. Static Assets (Vite build)
+    RewriteRule ^assets/(.*)$ frontend/dist/assets/$1 [L]
+    RewriteRule ^labs/(.*)$ frontend/dist/labs/$1 [L]
+    RewriteRule ^bg/(.*)$ frontend/dist/bg/$1 [L]
+    RewriteRule ^icons/(.*)$ frontend/dist/icons/$1 [L]
+    RewriteRule ^logos/(.*)$ frontend/dist/logos/$1 [L]
+    RewriteRule ^screenshots/(.*)$ frontend/dist/screenshots/$1 [L]
+    
+    # 2. Handle manifest/svg/js/css/SEO files correctly from the build folder
+    RewriteCond %{REQUEST_URI} (site\.webmanifest|manifest\.json|service-worker\.js|webmanifest|vite\.svg|robots\.txt|sitemap\.xml)$ [NC]
+    RewriteRule (?:.*/)?([^/]+\.(json|js|webmanifest|svg|txt|xml))$ frontend/dist/$1 [L]
+
+    # 3. Backend and Real Files Bypass
+    # Allow real files and directories to be served directly
+    RewriteCond %{REQUEST_FILENAME} -f [OR]
+    RewriteCond %{REQUEST_FILENAME} -d
+    RewriteRule ^ - [L]
+
+    # 4. SPA Routing
+    # Route everything else to index.php (but ignore /backend/ for safety)
+    RewriteCond %{REQUEST_URI} !/backend/
+    RewriteRule ^(.*)$ index.php [L,QSA]
+</IfModule>
+
+# Security Headers
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "SAMEORIGIN"
+    Header set X-XSS-Protection "1; mode=block"
+    Header set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+# Disable directory browsing
+<IfModule mod_autoindex.c>
+    Options -Indexes
+</IfModule>
+
+# Safe Security Rules
+<FilesMatch "^\.">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+# Protect configuration files and source code
+<FilesMatch "\.(lock|md|sql|jsx|vue|ts|php_bak)$|^package\.json$|^composer\.json$|^\.env">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+# EXPLICIT PERMISSIONS FOR PWA FILES
+<IfModule mod_mime.c>
+    AddType application/manifest+json .json
+    AddType application/manifest+json .webmanifest
+    AddType application/javascript .js
+</IfModule>
+
+<FilesMatch "(manifest\.json|site\.webmanifest|service-worker\.js|webmanifest|vite\.svg|robots\.txt|sitemap\.xml|icons/.*)$">
+    <IfModule mod_authz_core.c>
+        Require all granted
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Allow from all
+    </IfModule>
+</FilesMatch>
+
+# Cache static assets
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType image/jpeg "access plus 1 year"
+    ExpiresByType image/png "access plus 1 year"
+    ExpiresByType image/gif "access plus 1 year"
+    ExpiresByType image/svg+xml "access plus 1 year"
+    ExpiresByType image/x-icon "access plus 1 year"
+    ExpiresByType text/css "access plus 1 year"
+    ExpiresByType application/javascript "access plus 1 year"
+    ExpiresByType text/html "access plus 0 seconds"
+</IfModule>
+
+# Compression
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css text/javascript application/javascript application/json application/manifest+json
+</IfModule>

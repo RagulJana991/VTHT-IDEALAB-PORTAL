@@ -1,0 +1,41 @@
+<?php
+/**
+ * Database Configuration - Production Template
+ * 
+ * IMPORTANT: Copy this file to db.php and update with your production credentials
+ * DO NOT commit db.php with actual credentials to version control
+ */
+
+// Database connection parameters
+$host = "localhost";           // Database host (usually 'localhost' in production)
+$port = "3306";               // MySQL port (default: 3306)
+$db   = "aicte";              // Database name
+$user = "root";               // Database username
+$pass = "";                   // Database password - CHANGE THIS IN PRODUCTION!
+
+try {
+    // Create PDO connection with security best practices
+    $pdo = new PDO(
+        "mysql:host=$host;port=$port;dbname=$db;charset=utf8mb4",
+        $user,
+        $pass,
+        [
+            PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+            PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+            PDO::ATTR_EMULATE_PREPARES => false
+        ]
+    );
+} catch (PDOException $e) {
+    // Log error securely without exposing credentials
+    error_log("Database connection failed: " . $e->getMessage());
+    
+    // Return user-friendly error in production
+    header('Content-Type: application/json');
+    http_response_code(500);
+    echo json_encode([
+        "status" => "error",
+        "message" => "Database connection failed. Please contact the system administrator."
+    ]);
+    exit;
+}
+?>

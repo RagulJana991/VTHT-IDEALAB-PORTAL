@@ -1,0 +1,301 @@
+/* Common Styles for Public Header and Footer */
+
+/* Header Container */
+.header-container {
+    position: relative;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.75rem clamp(0.75rem, 2vw, 2rem);
+    background: #1F2F56;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    min-height: 90px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    flex: 0 0 auto;
+}
+
+.header-logo {
+    height: clamp(50px, 7vh, 75px);
+    width: auto;
+    border-radius: 8px;
+    background: white;
+    padding: 3px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    object-fit: contain;
+}
+
+.header-logo.raw {
+    background: transparent;
+    padding: 0;
+    border-radius: 0;
+    box-shadow: none;
+    height: clamp(80px, 10vh, 110px);
+    margin-left: 0;
+}
+
+.college-info {
+    position: absolute;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    top: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    pointer-events: none;
+    z-index: 1;
+    width: auto;
+}
+
+.college-brand {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+}
+
+.college-text-group {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.header-desktop-only {
+    display: block;
+}
+
+.header-mobile-only {
+    display: none;
+}
+
+.college-name {
+    color: rgb(247, 243, 243);
+    font-size: clamp(1.2rem, 1.6vw, 1.5rem);
+    font-weight: 700;
+    text-align: center;
+    margin: 0;
+    letter-spacing: 0.015em;
+    line-height: 1.3;
+    white-space: nowrap;
+}
+
+.college-details {
+    color: rgba(255, 255, 255, 0.933);
+    font-size: clamp(0.75rem, 1.2vw, 0.85rem);
+    font-weight: 500;
+    text-align: center;
+    margin: 0;
+    line-height: 1.3;
+    align-self: center;
+}
+
+.college-autonomous {
+    color: rgb(194, 175, 34);
+    font-size: clamp(0.75rem, 1.2vw, 0.85rem);
+    font-weight: 500;
+    text-align: center;
+    margin: 0;
+    line-height: 1.3;
+    align-self: center;
+}
+
+.college-address {
+    color: #FFFFFF;
+    font-size: clamp(0.7rem, 1vw, 0.85rem);
+    font-weight: 400;
+    text-align: center;
+    margin: 0;
+    line-height: 1.3;
+    align-self: center;
+}
+
+.header-right {
+    flex: 0 0 auto;
+    display: flex;
+    justify-content: flex-end;
+}
+
+/* Admin Login Button (Original Glassy Style) */
+.admin-login-button {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.75rem 1.5rem;
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1.5px solid rgba(255, 255, 255, 0.25);
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.admin-login-button:hover {
+    background: rgba(255, 255, 255, 0.15);
+    transform: translateY(-2px);
+}
+
+/* Get Started Header Button (Animated Red-to-Purple Gradient Pill) */
+.get-started-btn-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.8rem 2rem;
+    background: linear-gradient(90deg, #ff5757 0%, #8c52ff 50%, #ff5757 100%);
+    background-size: 200% auto;
+    animation: btnGradientFlow 4s ease infinite;
+    border: none;
+    border-radius: 50px;
+    /* Pill shape */
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+    box-shadow: 0 4px 15px rgba(140, 82, 255, 0.3);
+}
+
+.get-started-btn-pill:hover {
+    transform: translateY(-2px) scale(1.05);
+    box-shadow: 0 8px 25px rgba(140, 82, 255, 0.5);
+}
+
+@keyframes btnGradientFlow {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+.admin-button-text {
+    color: white;
+    /* Default white for Admin Login glassy button */
+    font-size: 0.95rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Specific text color for Blue Gradient Button */
+.get-started-btn-pill .admin-button-text {
+    color: #ffffff;
+    /* White for contrast on Blue */
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
+}
+
+/* Footer Section */
+.login-footer {
+    background: #1F2F56;
+    color: white;
+    padding: 0.8rem 1.5rem;
+    width: 100%;
+    box-sizing: border-box;
+    margin-top: auto;
+}
+
+.login-footer p {
+    margin: 0;
+    line-height: 1.4;
+}
+
+.footer-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.social-links {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.social-links a {
+    color: rgba(255, 255, 255, 0.8);
+    transition: color 0.3s;
+}
+
+.social-links a:hover {
+    color: #FF5F1F;
+}
+
+.copyright {
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.7);
+    margin-top: 0.35rem;
+    margin-bottom: 0.25rem;
+}
+
+.developed-by {
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.developed-by span {
+    color: #64ffda;
+    font-weight: 600;
+}
+
+@media (max-width: 850px) {
+    .header-container {
+        flex-direction: column;
+        padding-block: 1.5rem;
+        height: auto;
+        gap: 1.25rem;
+    }
+
+    .header-left {
+        width: 100%;
+        justify-content: flex-start;
+    }
+
+    .header-logo.raw {
+        height: clamp(90px, 12vh, 110px);
+    }
+
+    .college-info {
+        position: relative;
+        left: auto;
+        top: auto;
+        transform: none;
+        align-items: center;
+        text-align: center;
+        padding: 0;
+        margin-right: 0;
+        pointer-events: auto;
+    }
+
+    .college-brand {
+        flex-direction: column;
+        gap: 0.75rem;
+    }
+
+    .college-name {
+        white-space: normal;
+        font-size: 1.1rem;
+    }
+
+    .header-right {
+        width: 100%;
+        justify-content: center;
+    }
+}

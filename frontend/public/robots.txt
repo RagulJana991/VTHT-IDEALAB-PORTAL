@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /backend/
+Disallow: /admin/
+Disallow: /student/
+Disallow: /attendance-portal
+Disallow: /reviewer
+
+Sitemap: https://aicteidealab.velhightech.com/sitemap.xml

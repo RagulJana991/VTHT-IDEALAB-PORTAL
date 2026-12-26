@@ -1,0 +1,2474 @@
+-- phpMyAdmin SQL Dump
+-- version 5.1.1
+-- https://www.phpmyadmin.net/
+--
+-- Host: localhost
+-- Generation Time: Oct 01, 2026 at 06:11 AM
+-- Server version: 10.5.29-MariaDB
+-- PHP Version: 7.4.33
+
+SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
+START TRANSACTION;
+SET time_zone = "+00:00";
+
+
+/*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
+/*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
+/*!40101 SET @OLD_COLLATION_CONNECTION=@@COLLATION_CONNECTION */;
+/*!40101 SET NAMES utf8mb4 */;
+
+--
+-- Database: `velhight_idealab`
+--
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `academic_yearsil`
+--
+
+CREATE TABLE `academic_yearsil` (
+  `id` int(11) NOT NULL,
+  `label` varchar(50) NOT NULL,
+  `is_current` tinyint(1) DEFAULT 0
+) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
+
+--
+-- Dumping data for table `academic_yearsil`
+--
+
+INSERT INTO `academic_yearsil` (`id`, `label`, `is_current`) VALUES
+(1, '1 year', 1),
+(2, '2 year', 1),
+(3, '3 year', 1),
+(4, '4 year', 1);
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `admins`
+--
+
+CREATE TABLE `admins` (
+  `id` int(11) NOT NULL,
+  `hts_id` varchar(50) NOT NULL,
+  `email` varchar(100) NOT NULL,
+  `password` varchar(255) NOT NULL,
+  `is_first_login` tinyint(1) DEFAULT 1,
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
+
+--
+-- Dumping data for table `admins`
+--
+
+INSERT INTO `admins` (`id`, `hts_id`, `email`, `password`, `is_first_login`, `created_at`) VALUES
+(1, '13872', 'janaragul566@gmail.com', '$2y$10$Rg1IN7Kku2L5/dI8GpbfIOgq8n.ryzOt/UKpuSEN6WOLhQk9FlFqW', 0, '2026-03-16 09:54:37');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `attendanceil`
+--
+
+CREATE TABLE `attendanceil` (
+  `id` int(11) NOT NULL,
+  `event_id` int(11) DEFAULT 0,
+  `student_id` bigint(20) NOT NULL,
+  `user_type` enum('INSTITUTIONAL','SCHOOL') DEFAULT 'INSTITUTIONAL',
+  `session_date` date NOT NULL,
+  `session_type` enum('FN','AN') NOT NULL,
+  `status` enum('Present','Absent') DEFAULT 'Present',
+  `remarks` varchar(255) DEFAULT NULL,
+  `marked_at` timestamp NOT NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
+
+--
+-- Dumping data for table `attendanceil`
+--
+
+INSERT INTO `attendanceil` (`id`, `event_id`, `student_id`, `user_type`, `session_date`, `session_type`, `status`, `remarks`, `marked_at`) VALUES
+(18, 5, 151, 'INSTITUTIONAL', '2026-03-24', 'FN', 'Present', NULL, '2026-03-24 09:49:46'),
+(19, 5, 141, 'INSTITUTIONAL', '2026-03-24', 'FN', 'Present', NULL, '2026-03-24 09:49:58'),
+(20, 5, 164, 'INSTITUTIONAL', '2026-03-24', 'FN', 'Present', NULL, '2026-03-24 09:50:06'),
+(21, 5, 158, 'INSTITUTIONAL', '2026-03-24', 'FN', 'Present', NULL, '2026-03-24 09:50:19'),
+(22, 5, 143, 'INSTITUTIONAL', '2026-03-24', 'FN', 'Present', NULL, '2026-03-24 09:50:19'),
+(23, 5, 154, 'INSTITUTIONAL', '2026-03-24', 'FN', 'Present', NULL, '2026-03-24 09:50:25'),
+(24, 5, 137, 'INSTITUTIONAL', '2026-03-24', 'FN', 'Present', NULL, '2026-03-24 09:50:27'),
+(25, 5, 145, 'INSTITUTIONAL', '2026-03-24', 'FN', 'Present', NULL, '2026-03-24 09:50:32'),
+(26, 5, 148, 'INSTITUTIONAL', '2026-03-24', 'FN', 'Present', NULL, '2026-03-24 09:50:33'),
+(27, 5, 140, 'INSTITUTIONAL', '2026-03-24', 'FN', 'Present', NULL, '2026-03-24 09:50:36'),
+(28, 5, 159, 'INSTITUTIONAL', '2026-03-24', 'FN', 'Present', NULL, '2026-03-24 09:50:37'),
+(29, 5, 157, 'INSTITUTIONAL', '2026-03-24', 'FN', 'Present', NULL, '2026-03-24 09:50:37'),
+(30, 5, 138, 'INSTITUTIONAL', '2026-03-24', 'FN', 'Present', NULL, '2026-03-24 09:50:38'),
+(31, 5, 163, 'INSTITUTIONAL', '2026-03-24', 'FN', 'Present', NULL, '2026-03-24 09:50:39'),
+(32, 5, 142, 'INSTITUTIONAL', '2026-03-24', 'FN', 'Present', NULL, '2026-03-24 09:50:39'),
+(33, 5, 166, 'INSTITUTIONAL', '2026-03-24', 'FN', 'Present', NULL, '2026-03-24 09:50:41'),
+(34, 5, 149, 'INSTITUTIONAL', '2026-03-24', 'FN', 'Present', NULL, '2026-03-24 09:50:43'),
+(35, 5, 153, 'INSTITUTIONAL', '2026-03-24', 'FN', 'Present', NULL, '2026-03-24 09:50:44'),
+(36, 5, 160, 'INSTITUTIONAL', '2026-03-24', 'FN', 'Present', NULL, '2026-03-24 09:50:47'),
+(37, 5, 156, 'INSTITUTIONAL', '2026-03-24', 'FN', 'Present', NULL, '2026-03-24 09:50:50'),
+(38, 5, 144, 'INSTITUTIONAL', '2026-03-24', 'FN', 'Present', NULL, '2026-03-24 09:50:52'),
+(39, 5, 161, 'INSTITUTIONAL', '2026-03-24', 'FN', 'Present', NULL, '2026-03-24 09:51:10'),
+(40, 5, 165, 'INSTITUTIONAL', '2026-03-24', 'FN', 'Present', NULL, '2026-03-24 09:51:32'),
+(41, 5, 150, 'INSTITUTIONAL', '2026-03-24', 'FN', 'Present', NULL, '2026-03-24 09:52:28'),
+(42, 5, 152, 'INSTITUTIONAL', '2026-03-24', 'FN', 'Present', NULL, '2026-03-24 09:53:13'),
+(43, 5, 155, 'INSTITUTIONAL', '2026-03-24', 'FN', 'Present', NULL, '2026-03-24 09:53:15'),
+(44, 5, 159, 'INSTITUTIONAL', '2026-03-24', 'AN', 'Present', NULL, '2026-03-24 09:54:32'),
+(45, 5, 158, 'INSTITUTIONAL', '2026-03-24', 'AN', 'Present', NULL, '2026-03-24 09:54:36'),
+(46, 5, 152, 'INSTITUTIONAL', '2026-03-24', 'AN', 'Present', NULL, '2026-03-24 09:54:38'),
+(47, 5, 142, 'INSTITUTIONAL', '2026-03-24', 'AN', 'Present', NULL, '2026-03-24 09:54:39'),
+(48, 5, 151, 'INSTITUTIONAL', '2026-03-24', 'AN', 'Present', NULL, '2026-03-24 09:54:39'),
+(49, 5, 145, 'INSTITUTIONAL', '2026-03-24', 'AN', 'Present', NULL, '2026-03-24 09:54:39'),
+(50, 5, 138, 'INSTITUTIONAL', '2026-03-24', 'AN', 'Present', NULL, '2026-03-24 09:54:41'),
+(51, 5, 154, 'INSTITUTIONAL', '2026-03-24', 'AN', 'Present', NULL, '2026-03-24 09:54:45'),
+(52, 5, 164, 'INSTITUTIONAL', '2026-03-24', 'AN', 'Present', NULL, '2026-03-24 09:54:50'),
+(53, 5, 157, 'INSTITUTIONAL', '2026-03-24', 'AN', 'Present', NULL, '2026-03-24 09:54:51'),
+(54, 5, 155, 'INSTITUTIONAL', '2026-03-24', 'AN', 'Present', NULL, '2026-03-24 09:54:52'),
+(55, 5, 166, 'INSTITUTIONAL', '2026-03-24', 'AN', 'Present', NULL, '2026-03-24 09:54:52'),
+(56, 5, 149, 'INSTITUTIONAL', '2026-03-24', 'AN', 'Present', NULL, '2026-03-24 09:54:53'),
+(57, 5, 153, 'INSTITUTIONAL', '2026-03-24', 'AN', 'Present', NULL, '2026-03-24 09:54:53'),
+(58, 5, 137, 'INSTITUTIONAL', '2026-03-24', 'AN', 'Present', NULL, '2026-03-24 09:54:59'),
+(59, 5, 141, 'INSTITUTIONAL', '2026-03-24', 'AN', 'Present', NULL, '2026-03-24 09:54:59'),
+(60, 5, 163, 'INSTITUTIONAL', '2026-03-24', 'AN', 'Present', NULL, '2026-03-24 09:55:00'),
+(61, 5, 140, 'INSTITUTIONAL', '2026-03-24', 'AN', 'Present', NULL, '2026-03-24 09:55:00'),
+(62, 5, 160, 'INSTITUTIONAL', '2026-03-24', 'AN', 'Present', NULL, '2026-03-24 09:55:01'),
+(63, 5, 150, 'INSTITUTIONAL', '2026-03-24', 'AN', 'Present', NULL, '2026-03-24 09:55:03'),
+(64, 5, 148, 'INSTITUTIONAL', '2026-03-24', 'AN', 'Present', NULL, '2026-03-24 09:55:08'),
+(65, 5, 161, 'INSTITUTIONAL', '2026-03-24', 'AN', 'Present', NULL, '2026-03-24 09:55:14'),
+(66, 5, 165, 'INSTITUTIONAL', '2026-03-24', 'AN', 'Present', NULL, '2026-03-24 09:55:17'),
+(67, 5, 144, 'INSTITUTIONAL', '2026-03-24', 'AN', 'Present', NULL, '2026-03-24 09:55:26'),
+(68, 5, 156, 'INSTITUTIONAL', '2026-03-24', 'AN', 'Present', NULL, '2026-03-24 09:55:27'),
+(69, 5, 143, 'INSTITUTIONAL', '2026-03-24', 'AN', 'Present', NULL, '2026-03-24 09:55:49'),
+(74, 5, 158, 'INSTITUTIONAL', '2026-03-25', 'FN', 'Present', NULL, '2026-03-30 04:58:23'),
+(75, 5, 141, 'INSTITUTIONAL', '2026-03-25', 'FN', 'Present', NULL, '2026-03-30 05:06:54'),
+(76, 5, 143, 'INSTITUTIONAL', '2026-03-25', 'FN', 'Present', NULL, '2026-03-30 05:07:01'),
+(77, 5, 138, 'INSTITUTIONAL', '2026-03-25', 'FN', 'Present', NULL, '2026-03-30 05:07:22'),
+(78, 5, 142, 'INSTITUTIONAL', '2026-03-25', 'FN', 'Present', NULL, '2026-03-30 05:07:36'),
+(79, 5, 166, 'INSTITUTIONAL', '2026-03-25', 'FN', 'Present', NULL, '2026-03-30 05:07:57'),
+(80, 5, 156, 'INSTITUTIONAL', '2026-03-25', 'FN', 'Present', NULL, '2026-03-30 05:07:59'),
+(81, 5, 148, 'INSTITUTIONAL', '2026-03-25', 'FN', 'Present', NULL, '2026-03-30 05:08:03'),
+(82, 5, 151, 'INSTITUTIONAL', '2026-03-25', 'FN', 'Present', NULL, '2026-03-30 05:08:08'),
+(83, 5, 137, 'INSTITUTIONAL', '2026-03-25', 'FN', 'Present', NULL, '2026-03-30 05:08:10'),
+(84, 5, 149, 'INSTITUTIONAL', '2026-03-25', 'FN', 'Present', NULL, '2026-03-30 05:08:14'),
+(85, 5, 153, 'INSTITUTIONAL', '2026-03-25', 'FN', 'Present', NULL, '2026-03-30 05:08:14'),
+(86, 5, 145, 'INSTITUTIONAL', '2026-03-25', 'FN', 'Present', NULL, '2026-03-30 05:08:17'),
+(87, 5, 140, 'INSTITUTIONAL', '2026-03-25', 'FN', 'Present', NULL, '2026-03-30 05:08:28'),
+(88, 5, 144, 'INSTITUTIONAL', '2026-03-25', 'FN', 'Present', NULL, '2026-03-30 05:08:31'),
+(89, 5, 154, 'INSTITUTIONAL', '2026-03-25', 'FN', 'Present', NULL, '2026-03-30 05:08:33'),
+(90, 5, 164, 'INSTITUTIONAL', '2026-03-25', 'FN', 'Present', NULL, '2026-03-30 05:08:35'),
+(91, 5, 157, 'INSTITUTIONAL', '2026-03-25', 'FN', 'Present', NULL, '2026-03-30 05:08:44'),
+(92, 5, 165, 'INSTITUTIONAL', '2026-03-25', 'FN', 'Present', NULL, '2026-03-30 05:08:51'),
+(93, 5, 163, 'INSTITUTIONAL', '2026-03-25', 'FN', 'Present', NULL, '2026-03-30 05:09:38'),
+(94, 5, 161, 'INSTITUTIONAL', '2026-03-25', 'FN', 'Present', NULL, '2026-03-30 05:09:44'),
+(95, 5, 152, 'INSTITUTIONAL', '2026-03-25', 'FN', 'Present', NULL, '2026-03-30 05:09:48'),
+(96, 5, 150, 'INSTITUTIONAL', '2026-03-25', 'FN', 'Present', NULL, '2026-03-30 05:10:28'),
+(97, 5, 158, 'INSTITUTIONAL', '2026-03-25', 'AN', 'Present', NULL, '2026-03-30 09:19:28'),
+(98, 5, 164, 'INSTITUTIONAL', '2026-03-25', 'AN', 'Present', NULL, '2026-03-30 09:19:28'),
+(99, 5, 137, 'INSTITUTIONAL', '2026-03-25', 'AN', 'Present', NULL, '2026-03-30 09:19:28'),
+(100, 5, 151, 'INSTITUTIONAL', '2026-03-25', 'AN', 'Present', NULL, '2026-03-30 09:19:38'),
+(101, 5, 144, 'INSTITUTIONAL', '2026-03-25', 'AN', 'Present', NULL, '2026-03-30 09:19:52'),
+(102, 5, 149, 'INSTITUTIONAL', '2026-03-25', 'AN', 'Present', NULL, '2026-03-30 09:20:09'),
+(103, 5, 142, 'INSTITUTIONAL', '2026-03-25', 'AN', 'Present', NULL, '2026-03-30 09:20:27'),
+(104, 5, 153, 'INSTITUTIONAL', '2026-03-25', 'AN', 'Present', NULL, '2026-03-30 09:20:37'),
+(105, 5, 166, 'INSTITUTIONAL', '2026-03-25', 'AN', 'Present', NULL, '2026-03-30 09:20:49'),
+(106, 5, 165, 'INSTITUTIONAL', '2026-03-25', 'AN', 'Present', NULL, '2026-03-30 09:20:50'),
+(107, 5, 156, 'INSTITUTIONAL', '2026-03-25', 'AN', 'Present', NULL, '2026-03-30 09:21:00'),
+(108, 5, 148, 'INSTITUTIONAL', '2026-03-25', 'AN', 'Present', NULL, '2026-03-30 09:21:00'),
+(109, 5, 157, 'INSTITUTIONAL', '2026-03-25', 'AN', 'Present', NULL, '2026-03-30 09:21:07'),
+(110, 5, 143, 'INSTITUTIONAL', '2026-03-25', 'AN', 'Present', NULL, '2026-03-30 09:21:12'),
+(111, 5, 154, 'INSTITUTIONAL', '2026-03-25', 'AN', 'Present', NULL, '2026-03-30 09:21:17'),
+(112, 5, 141, 'INSTITUTIONAL', '2026-03-25', 'AN', 'Present', NULL, '2026-03-30 09:21:25'),
+(113, 5, 140, 'INSTITUTIONAL', '2026-03-25', 'AN', 'Present', NULL, '2026-03-30 09:21:47'),
+(114, 5, 161, 'INSTITUTIONAL', '2026-03-25', 'AN', 'Present', NULL, '2026-03-30 09:22:28'),
+(115, 5, 150, 'INSTITUTIONAL', '2026-03-25', 'AN', 'Present', NULL, '2026-03-30 09:22:33'),
+(116, 5, 152, 'INSTITUTIONAL', '2026-03-25', 'AN', 'Present', NULL, '2026-03-30 09:23:37'),
+(117, 5, 138, 'INSTITUTIONAL', '2026-03-25', 'AN', 'Present', NULL, '2026-03-30 09:33:36'),
+(118, 5, 163, 'INSTITUTIONAL', '2026-03-25', 'AN', 'Present', NULL, '2026-03-30 09:34:32'),
+(119, 8, 173, 'INSTITUTIONAL', '2026-04-01', 'FN', 'Present', NULL, '2026-04-01 05:14:02'),
+(120, 8, 185, 'INSTITUTIONAL', '2026-04-01', 'FN', 'Present', NULL, '2026-04-01 05:14:14'),
+(121, 8, 190, 'INSTITUTIONAL', '2026-04-01', 'FN', 'Present', NULL, '2026-04-01 05:14:14'),
+(122, 8, 184, 'INSTITUTIONAL', '2026-04-01', 'FN', 'Present', NULL, '2026-04-01 05:14:19'),
+(123, 8, 188, 'INSTITUTIONAL', '2026-04-01', 'FN', 'Present', NULL, '2026-04-01 05:14:25'),
+(124, 8, 172, 'INSTITUTIONAL', '2026-04-01', 'FN', 'Present', NULL, '2026-04-01 05:14:37'),
+(125, 8, 169, 'INSTITUTIONAL', '2026-04-01', 'FN', 'Present', NULL, '2026-04-01 05:14:28'),
+(126, 8, 168, 'INSTITUTIONAL', '2026-04-01', 'FN', 'Present', NULL, '2026-04-01 05:14:35'),
+(128, 8, 179, 'INSTITUTIONAL', '2026-04-01', 'FN', 'Present', NULL, '2026-04-01 05:14:43'),
+(129, 8, 174, 'INSTITUTIONAL', '2026-04-01', 'FN', 'Present', NULL, '2026-04-01 05:14:46'),
+(130, 8, 181, 'INSTITUTIONAL', '2026-04-01', 'FN', 'Present', NULL, '2026-04-01 05:14:53'),
+(131, 8, 189, 'INSTITUTIONAL', '2026-04-01', 'FN', 'Present', NULL, '2026-04-01 05:14:55'),
+(132, 8, 170, 'INSTITUTIONAL', '2026-04-01', 'FN', 'Present', NULL, '2026-04-01 05:14:56'),
+(133, 8, 176, 'INSTITUTIONAL', '2026-04-01', 'FN', 'Present', NULL, '2026-04-01 05:14:56'),
+(134, 8, 177, 'INSTITUTIONAL', '2026-04-01', 'FN', 'Present', NULL, '2026-04-01 05:15:16'),
+(135, 8, 171, 'INSTITUTIONAL', '2026-04-01', 'FN', 'Present', NULL, '2026-04-01 05:15:16'),
+(136, 8, 195, 'INSTITUTIONAL', '2026-04-01', 'FN', 'Present', NULL, '2026-04-01 05:15:20'),
+(137, 8, 194, 'INSTITUTIONAL', '2026-04-01', 'FN', 'Present', NULL, '2026-04-01 05:15:22'),
+(138, 8, 192, 'INSTITUTIONAL', '2026-04-01', 'FN', 'Present', NULL, '2026-04-01 05:15:26'),
+(139, 8, 178, 'INSTITUTIONAL', '2026-04-01', 'FN', 'Present', NULL, '2026-04-01 05:15:34'),
+(140, 8, 180, 'INSTITUTIONAL', '2026-04-01', 'FN', 'Present', NULL, '2026-04-01 05:15:34'),
+(141, 8, 197, 'INSTITUTIONAL', '2026-04-01', 'FN', 'Present', NULL, '2026-04-01 05:15:43'),
+(142, 8, 183, 'INSTITUTIONAL', '2026-04-01', 'FN', 'Present', NULL, '2026-04-01 05:15:52'),
+(143, 8, 186, 'INSTITUTIONAL', '2026-04-01', 'FN', 'Present', NULL, '2026-04-01 05:15:52'),
+(144, 8, 182, 'INSTITUTIONAL', '2026-04-01', 'FN', 'Present', NULL, '2026-04-01 05:15:55'),
+(145, 8, 196, 'INSTITUTIONAL', '2026-04-01', 'FN', 'Present', NULL, '2026-04-01 05:15:57'),
+(146, 8, 175, 'INSTITUTIONAL', '2026-04-01', 'FN', 'Present', NULL, '2026-04-01 05:16:14'),
+(147, 8, 193, 'INSTITUTIONAL', '2026-04-01', 'FN', 'Present', NULL, '2026-04-01 05:16:19'),
+(148, 8, 187, 'INSTITUTIONAL', '2026-04-01', 'FN', 'Present', NULL, '2026-04-01 05:16:55'),
+(149, 8, 189, 'INSTITUTIONAL', '2026-04-01', 'AN', 'Present', NULL, '2026-04-01 09:00:18'),
+(150, 8, 184, 'INSTITUTIONAL', '2026-04-01', 'AN', 'Present', NULL, '2026-04-01 09:00:23'),
+(151, 8, 173, 'INSTITUTIONAL', '2026-04-01', 'AN', 'Present', NULL, '2026-04-01 09:00:29'),
+(152, 8, 180, 'INSTITUTIONAL', '2026-04-01', 'AN', 'Present', NULL, '2026-04-01 09:00:31'),
+(153, 8, 194, 'INSTITUTIONAL', '2026-04-01', 'AN', 'Present', NULL, '2026-04-01 09:00:31'),
+(154, 8, 171, 'INSTITUTIONAL', '2026-04-01', 'AN', 'Present', NULL, '2026-04-01 09:00:40'),
+(155, 8, 172, 'INSTITUTIONAL', '2026-04-01', 'AN', 'Present', NULL, '2026-04-01 09:00:41'),
+(156, 8, 174, 'INSTITUTIONAL', '2026-04-01', 'AN', 'Present', NULL, '2026-04-01 09:00:45'),
+(157, 8, 187, 'INSTITUTIONAL', '2026-04-01', 'AN', 'Present', NULL, '2026-04-01 09:00:46'),
+(158, 8, 169, 'INSTITUTIONAL', '2026-04-01', 'AN', 'Present', NULL, '2026-04-01 09:00:51'),
+(159, 8, 195, 'INSTITUTIONAL', '2026-04-01', 'AN', 'Present', NULL, '2026-04-01 09:02:04'),
+(160, 8, 176, 'INSTITUTIONAL', '2026-04-01', 'AN', 'Present', NULL, '2026-04-01 09:00:56'),
+(161, 8, 190, 'INSTITUTIONAL', '2026-04-01', 'AN', 'Present', NULL, '2026-04-01 09:01:01'),
+(162, 8, 178, 'INSTITUTIONAL', '2026-04-01', 'AN', 'Present', NULL, '2026-04-01 09:01:02'),
+(163, 8, 188, 'INSTITUTIONAL', '2026-04-01', 'AN', 'Present', NULL, '2026-04-01 09:01:07'),
+(164, 8, 192, 'INSTITUTIONAL', '2026-04-01', 'AN', 'Present', NULL, '2026-04-01 09:01:09'),
+(165, 8, 168, 'INSTITUTIONAL', '2026-04-01', 'AN', 'Present', NULL, '2026-04-01 09:01:09'),
+(166, 8, 182, 'INSTITUTIONAL', '2026-04-01', 'AN', 'Present', NULL, '2026-04-01 09:01:23'),
+(167, 8, 186, 'INSTITUTIONAL', '2026-04-01', 'AN', 'Present', NULL, '2026-04-01 09:01:26'),
+(168, 8, 183, 'INSTITUTIONAL', '2026-04-01', 'AN', 'Present', NULL, '2026-04-01 09:01:40'),
+(169, 8, 179, 'INSTITUTIONAL', '2026-04-01', 'AN', 'Present', NULL, '2026-04-01 09:01:54'),
+(171, 8, 175, 'INSTITUTIONAL', '2026-04-01', 'AN', 'Present', NULL, '2026-04-01 09:02:06'),
+(172, 8, 181, 'INSTITUTIONAL', '2026-04-01', 'AN', 'Present', NULL, '2026-04-01 09:02:09'),
+(173, 8, 193, 'INSTITUTIONAL', '2026-04-01', 'AN', 'Present', NULL, '2026-04-01 09:02:11'),
+(174, 8, 177, 'INSTITUTIONAL', '2026-04-01', 'AN', 'Present', NULL, '2026-04-01 09:02:28'),
+(175, 8, 197, 'INSTITUTIONAL', '2026-04-01', 'AN', 'Present', NULL, '2026-04-01 09:02:37'),
+(176, 8, 185, 'INSTITUTIONAL', '2026-04-01', 'AN', 'Present', NULL, '2026-04-01 09:02:50'),
+(177, 8, 196, 'INSTITUTIONAL', '2026-04-01', 'AN', 'Present', NULL, '2026-04-01 09:03:26'),
+(178, 8, 170, 'INSTITUTIONAL', '2026-04-01', 'AN', 'Present', NULL, '2026-04-01 09:03:54'),
+(181, 8, 173, 'INSTITUTIONAL', '2026-04-02', 'FN', 'Present', NULL, '2026-04-02 04:49:46'),
+(182, 8, 184, 'INSTITUTIONAL', '2026-04-02', 'FN', 'Present', NULL, '2026-04-02 04:50:07'),
+(183, 8, 190, 'INSTITUTIONAL', '2026-04-02', 'FN', 'Present', NULL, '2026-04-02 04:50:07'),
+(184, 8, 188, 'INSTITUTIONAL', '2026-04-02', 'FN', 'Present', NULL, '2026-04-02 04:50:09'),
+(185, 8, 168, 'INSTITUTIONAL', '2026-04-02', 'FN', 'Present', NULL, '2026-04-02 04:50:16'),
+(186, 8, 169, 'INSTITUTIONAL', '2026-04-02', 'FN', 'Present', NULL, '2026-04-02 04:50:24'),
+(187, 8, 194, 'INSTITUTIONAL', '2026-04-02', 'FN', 'Present', NULL, '2026-04-02 04:50:26'),
+(188, 8, 195, 'INSTITUTIONAL', '2026-04-02', 'FN', 'Present', NULL, '2026-04-02 04:50:33'),
+(189, 8, 172, 'INSTITUTIONAL', '2026-04-02', 'FN', 'Present', NULL, '2026-04-02 04:50:36'),
+(190, 8, 192, 'INSTITUTIONAL', '2026-04-02', 'FN', 'Present', NULL, '2026-04-02 04:50:44'),
+(191, 8, 189, 'INSTITUTIONAL', '2026-04-02', 'FN', 'Present', NULL, '2026-04-02 04:50:44'),
+(192, 8, 176, 'INSTITUTIONAL', '2026-04-02', 'FN', 'Present', NULL, '2026-04-02 04:50:53'),
+(193, 8, 185, 'INSTITUTIONAL', '2026-04-02', 'FN', 'Present', NULL, '2026-04-02 04:50:57'),
+(194, 8, 187, 'INSTITUTIONAL', '2026-04-02', 'FN', 'Present', NULL, '2026-04-02 04:51:00'),
+(195, 8, 180, 'INSTITUTIONAL', '2026-04-02', 'FN', 'Present', NULL, '2026-04-02 04:51:01'),
+(196, 8, 171, 'INSTITUTIONAL', '2026-04-02', 'FN', 'Present', NULL, '2026-04-02 04:51:03'),
+(197, 8, 174, 'INSTITUTIONAL', '2026-04-02', 'FN', 'Present', NULL, '2026-04-02 04:51:11'),
+(198, 8, 170, 'INSTITUTIONAL', '2026-04-02', 'FN', 'Present', NULL, '2026-04-02 04:51:16'),
+(199, 8, 186, 'INSTITUTIONAL', '2026-04-02', 'FN', 'Present', NULL, '2026-04-02 04:51:33'),
+(200, 8, 178, 'INSTITUTIONAL', '2026-04-02', 'FN', 'Present', NULL, '2026-04-02 04:51:34'),
+(201, 8, 177, 'INSTITUTIONAL', '2026-04-02', 'FN', 'Present', NULL, '2026-04-02 04:51:55'),
+(202, 8, 175, 'INSTITUTIONAL', '2026-04-02', 'FN', 'Present', NULL, '2026-04-02 04:51:56'),
+(203, 8, 183, 'INSTITUTIONAL', '2026-04-02', 'FN', 'Present', NULL, '2026-04-02 04:52:35'),
+(204, 8, 181, 'INSTITUTIONAL', '2026-04-02', 'FN', 'Present', NULL, '2026-04-02 04:53:16'),
+(205, 8, 197, 'INSTITUTIONAL', '2026-04-02', 'FN', 'Present', NULL, '2026-04-02 04:53:17'),
+(206, 8, 193, 'INSTITUTIONAL', '2026-04-02', 'FN', 'Present', NULL, '2026-04-02 04:53:27'),
+(207, 8, 182, 'INSTITUTIONAL', '2026-04-02', 'FN', 'Present', NULL, '2026-04-02 04:54:27'),
+(208, 5, 159, 'INSTITUTIONAL', '2026-03-25', 'FN', 'Present', NULL, '2026-04-02 04:55:23'),
+(209, 5, 159, 'INSTITUTIONAL', '2026-03-25', 'AN', 'Present', NULL, '2026-04-02 04:55:58'),
+(210, 8, 179, 'INSTITUTIONAL', '2026-04-02', 'FN', 'Present', NULL, '2026-04-02 04:56:45'),
+(211, 8, 196, 'INSTITUTIONAL', '2026-04-02', 'FN', 'Present', NULL, '2026-04-02 04:57:36'),
+(212, 8, 173, 'INSTITUTIONAL', '2026-04-02', 'AN', 'Present', NULL, '2026-04-02 07:53:22'),
+(213, 8, 190, 'INSTITUTIONAL', '2026-04-02', 'AN', 'Present', NULL, '2026-04-02 07:53:27'),
+(214, 8, 184, 'INSTITUTIONAL', '2026-04-02', 'AN', 'Present', NULL, '2026-04-02 07:53:48'),
+(215, 8, 192, 'INSTITUTIONAL', '2026-04-02', 'AN', 'Present', NULL, '2026-04-02 07:53:48'),
+(216, 8, 187, 'INSTITUTIONAL', '2026-04-02', 'AN', 'Present', NULL, '2026-04-02 07:53:51'),
+(217, 8, 178, 'INSTITUTIONAL', '2026-04-02', 'AN', 'Present', NULL, '2026-04-02 07:53:54'),
+(218, 8, 195, 'INSTITUTIONAL', '2026-04-02', 'AN', 'Present', NULL, '2026-04-02 07:53:57'),
+(219, 8, 188, 'INSTITUTIONAL', '2026-04-02', 'AN', 'Present', NULL, '2026-04-02 07:54:06'),
+(220, 8, 176, 'INSTITUTIONAL', '2026-04-02', 'AN', 'Present', NULL, '2026-04-02 07:54:10'),
+(221, 8, 168, 'INSTITUTIONAL', '2026-04-02', 'AN', 'Present', NULL, '2026-04-02 07:54:13'),
+(222, 8, 177, 'INSTITUTIONAL', '2026-04-02', 'AN', 'Present', NULL, '2026-04-02 07:54:24'),
+(223, 8, 180, 'INSTITUTIONAL', '2026-04-02', 'AN', 'Present', NULL, '2026-04-02 07:54:31'),
+(224, 8, 170, 'INSTITUTIONAL', '2026-04-02', 'AN', 'Present', NULL, '2026-04-02 07:54:34'),
+(225, 8, 189, 'INSTITUTIONAL', '2026-04-02', 'AN', 'Present', NULL, '2026-04-02 07:54:38'),
+(226, 8, 181, 'INSTITUTIONAL', '2026-04-02', 'AN', 'Present', NULL, '2026-04-02 07:54:40'),
+(227, 8, 179, 'INSTITUTIONAL', '2026-04-02', 'AN', 'Present', NULL, '2026-04-02 07:54:40'),
+(228, 8, 169, 'INSTITUTIONAL', '2026-04-02', 'AN', 'Present', NULL, '2026-04-02 07:54:44'),
+(229, 8, 197, 'INSTITUTIONAL', '2026-04-02', 'AN', 'Present', NULL, '2026-04-02 07:54:47'),
+(230, 8, 172, 'INSTITUTIONAL', '2026-04-02', 'AN', 'Present', NULL, '2026-04-02 07:54:55'),
+(231, 8, 171, 'INSTITUTIONAL', '2026-04-02', 'AN', 'Present', NULL, '2026-04-02 07:55:01'),
+(232, 8, 174, 'INSTITUTIONAL', '2026-04-02', 'AN', 'Present', NULL, '2026-04-02 07:55:02'),
+(233, 8, 183, 'INSTITUTIONAL', '2026-04-02', 'AN', 'Present', NULL, '2026-04-02 07:55:13'),
+(234, 8, 186, 'INSTITUTIONAL', '2026-04-02', 'AN', 'Present', NULL, '2026-04-02 07:55:19'),
+(235, 8, 194, 'INSTITUTIONAL', '2026-04-02', 'AN', 'Present', NULL, '2026-04-02 07:55:57'),
+(236, 8, 196, 'INSTITUTIONAL', '2026-04-02', 'AN', 'Present', NULL, '2026-04-02 07:58:32'),
+(237, 8, 175, 'INSTITUTIONAL', '2026-04-02', 'AN', 'Present', NULL, '2026-04-02 07:58:36'),
+(238, 8, 193, 'INSTITUTIONAL', '2026-04-02', 'AN', 'Present', NULL, '2026-04-02 07:58:38'),
+(239, 8, 182, 'INSTITUTIONAL', '2026-04-02', 'AN', 'Present', NULL, '2026-04-02 07:58:43'),
+(244, 0, 111, 'INSTITUTIONAL', '2026-09-29', 'FN', 'Present', '', '2026-09-29 16:45:43'),
+(245, 0, 110, 'INSTITUTIONAL', '2026-09-29', 'FN', 'Present', '', '2026-09-29 16:45:43'),
+(246, 0, 94, 'INSTITUTIONAL', '2026-09-29', 'FN', 'Present', '', '2026-09-29 16:45:43'),
+(247, 0, 95, 'INSTITUTIONAL', '2026-09-29', 'FN', 'Present', '', '2026-09-29 16:45:43'),
+(248, 0, 107, 'INSTITUTIONAL', '2026-09-29', 'FN', 'Present', '', '2026-09-29 16:45:43'),
+(249, 0, 106, 'INSTITUTIONAL', '2026-09-29', 'FN', 'Present', '', '2026-09-29 16:45:43'),
+(250, 0, 105, 'INSTITUTIONAL', '2026-09-29', 'FN', 'Present', '', '2026-09-29 16:45:43'),
+(251, 0, 37, 'INSTITUTIONAL', '2026-09-29', 'FN', 'Present', '', '2026-09-29 16:45:43'),
+(252, 0, 39, 'INSTITUTIONAL', '2026-09-29', 'FN', 'Present', '', '2026-09-29 16:45:43'),
+(253, 0, 38, 'INSTITUTIONAL', '2026-09-29', 'FN', 'Present', '', '2026-09-29 16:45:43'),
+(254, 0, 40, 'INSTITUTIONAL', '2026-09-29', 'FN', 'Present', '', '2026-09-29 16:45:43'),
+(255, 0, 108, 'INSTITUTIONAL', '2026-09-29', 'FN', 'Present', '', '2026-09-29 16:45:43'),
+(256, 0, 42, 'INSTITUTIONAL', '2026-09-29', 'FN', 'Present', '', '2026-09-29 16:45:43'),
+(257, 0, 41, 'INSTITUTIONAL', '2026-09-29', 'FN', 'Present', '', '2026-09-29 16:45:43'),
+(258, 0, 16, 'INSTITUTIONAL', '2026-09-29', 'FN', 'Present', '', '2026-09-29 16:45:43'),
+(259, 0, 29, 'INSTITUTIONAL', '2026-09-29', 'FN', 'Present', '', '2026-09-29 16:45:43'),
+(260, 0, 30, 'INSTITUTIONAL', '2026-09-29', 'FN', 'Present', '', '2026-09-29 16:45:43'),
+(278, 0, 111, 'INSTITUTIONAL', '2026-09-30', 'FN', 'Absent', 'IN CLASS', '2026-09-30 03:23:17'),
+(279, 0, 110, 'INSTITUTIONAL', '2026-09-30', 'FN', 'Absent', 'IN CLASS', '2026-09-30 03:23:17'),
+(280, 0, 94, 'INSTITUTIONAL', '2026-09-30', 'FN', 'Absent', '', '2026-09-30 03:23:17'),
+(281, 0, 95, 'INSTITUTIONAL', '2026-09-30', 'FN', 'Absent', '', '2026-09-30 03:23:17'),
+(282, 0, 107, 'INSTITUTIONAL', '2026-09-30', 'FN', 'Absent', 'IN CLASS', '2026-09-30 03:23:17'),
+(283, 0, 106, 'INSTITUTIONAL', '2026-09-30', 'FN', 'Absent', '', '2026-09-30 03:23:17'),
+(284, 0, 105, 'INSTITUTIONAL', '2026-09-30', 'FN', 'Absent', '', '2026-09-30 03:23:17'),
+(285, 0, 37, 'INSTITUTIONAL', '2026-09-30', 'FN', 'Present', '', '2026-09-30 03:23:17'),
+(286, 0, 39, 'INSTITUTIONAL', '2026-09-30', 'FN', 'Present', '', '2026-09-30 03:23:17'),
+(287, 0, 38, 'INSTITUTIONAL', '2026-09-30', 'FN', 'Present', '', '2026-09-30 03:23:17'),
+(288, 0, 40, 'INSTITUTIONAL', '2026-09-30', 'FN', 'Present', '', '2026-09-30 03:23:17'),
+(289, 0, 108, 'INSTITUTIONAL', '2026-09-30', 'FN', 'Present', '', '2026-09-30 03:23:17'),
+(290, 0, 113, 'INSTITUTIONAL', '2026-09-30', 'FN', 'Present', '', '2026-09-30 03:23:17'),
+(291, 0, 112, 'INSTITUTIONAL', '2026-09-30', 'FN', 'Present', '', '2026-09-30 03:23:17'),
+(292, 0, 42, 'INSTITUTIONAL', '2026-09-30', 'FN', 'Present', '', '2026-09-30 03:23:17'),
+(293, 0, 41, 'INSTITUTIONAL', '2026-09-30', 'FN', 'Present', '', '2026-09-30 03:23:17'),
+(294, 0, 16, 'INSTITUTIONAL', '2026-09-30', 'FN', 'Present', '', '2026-09-30 03:23:17'),
+(295, 0, 29, 'INSTITUTIONAL', '2026-09-30', 'FN', 'Present', '', '2026-09-30 03:23:17'),
+(296, 0, 30, 'INSTITUTIONAL', '2026-09-30', 'FN', 'Present', '', '2026-09-30 03:23:17'),
+(297, 0, 122, 'INSTITUTIONAL', '2026-09-30', 'FN', 'Present', '', '2026-09-30 03:30:51'),
+(298, 0, 96, 'INSTITUTIONAL', '2026-09-30', 'FN', 'Present', '', '2026-09-30 03:30:51'),
+(299, 0, 98, 'INSTITUTIONAL', '2026-09-30', 'FN', 'Absent', 'IN CLASS', '2026-09-30 03:30:51'),
+(300, 0, 79, 'INSTITUTIONAL', '2026-09-30', 'FN', 'Absent', 'IN CLASS', '2026-09-30 03:30:51'),
+(301, 0, 80, 'INSTITUTIONAL', '2026-09-30', 'FN', 'Present', '', '2026-09-30 03:30:51'),
+(302, 0, 77, 'INSTITUTIONAL', '2026-09-30', 'FN', 'Present', '', '2026-09-30 03:30:51'),
+(303, 0, 78, 'INSTITUTIONAL', '2026-09-30', 'FN', 'Absent', 'IN CLASS', '2026-09-30 03:30:51'),
+(304, 0, 73, 'INSTITUTIONAL', '2026-09-30', 'FN', 'Absent', '', '2026-09-30 03:30:51'),
+(305, 0, 59, 'INSTITUTIONAL', '2026-09-30', 'FN', 'Present', '', '2026-09-30 03:30:51'),
+(306, 0, 60, 'INSTITUTIONAL', '2026-09-30', 'FN', 'Present', '', '2026-09-30 03:30:52'),
+(307, 0, 82, 'INSTITUTIONAL', '2026-09-30', 'FN', 'Present', '', '2026-09-30 03:30:52'),
+(308, 0, 75, 'INSTITUTIONAL', '2026-09-30', 'FN', 'Present', '', '2026-09-30 03:30:52'),
+(309, 0, 76, 'INSTITUTIONAL', '2026-09-30', 'FN', 'Absent', '', '2026-09-30 03:30:52'),
+(310, 0, 83, 'INSTITUTIONAL', '2026-09-30', 'FN', 'Present', '', '2026-09-30 03:30:52'),
+(311, 0, 81, 'INSTITUTIONAL', '2026-09-30', 'FN', 'Present', '', '2026-09-30 03:30:52'),
+(312, 0, 58, 'INSTITUTIONAL', '2026-09-30', 'FN', 'Present', '', '2026-09-30 03:30:52'),
+(313, 0, 84, 'INSTITUTIONAL', '2026-09-30', 'FN', 'Present', '', '2026-09-30 03:30:52'),
+(314, 0, 86, 'INSTITUTIONAL', '2026-09-30', 'FN', 'Present', '', '2026-09-30 03:30:52'),
+(315, 0, 74, 'INSTITUTIONAL', '2026-09-30', 'FN', 'Absent', '', '2026-09-30 03:30:52'),
+(316, 0, 35, 'INSTITUTIONAL', '2026-09-30', 'FN', 'Present', '', '2026-09-30 03:35:00'),
+(317, 0, 27, 'INSTITUTIONAL', '2026-09-30', 'FN', 'Present', '', '2026-09-30 03:35:00'),
+(318, 0, 36, 'INSTITUTIONAL', '2026-09-30', 'FN', 'Present', '', '2026-09-30 03:35:00'),
+(319, 0, 9, 'INSTITUTIONAL', '2026-09-30', 'FN', 'Present', '', '2026-09-30 03:35:00'),
+(320, 0, 26, 'INSTITUTIONAL', '2026-09-30', 'FN', 'Present', '', '2026-09-30 03:35:00'),
+(321, 0, 90, 'INSTITUTIONAL', '2026-09-30', 'FN', 'Absent', 'IN CLASS', '2026-09-30 03:35:00'),
+(322, 0, 91, 'INSTITUTIONAL', '2026-09-30', 'FN', 'Absent', 'IN CLASS', '2026-09-30 03:35:00'),
+(323, 0, 87, 'INSTITUTIONAL', '2026-09-30', 'FN', 'Absent', 'IN CLASS', '2026-09-30 03:35:00'),
+(324, 0, 89, 'INSTITUTIONAL', '2026-09-30', 'FN', 'Absent', 'IN CLASS', '2026-09-30 03:35:00'),
+(325, 0, 92, 'INSTITUTIONAL', '2026-09-30', 'FN', 'Absent', 'IN CLASS', '2026-09-30 03:35:00'),
+(326, 0, 34, 'INSTITUTIONAL', '2026-09-30', 'FN', 'Present', '', '2026-09-30 03:35:00'),
+(327, 0, 8, 'INSTITUTIONAL', '2026-09-30', 'FN', 'Present', '', '2026-09-30 03:35:00'),
+(328, 0, 97, 'INSTITUTIONAL', '2026-09-30', 'FN', 'Present', '', '2026-09-30 03:35:00'),
+(329, 0, 88, 'INSTITUTIONAL', '2026-09-30', 'FN', 'Absent', 'IN CLASS', '2026-09-30 03:35:00'),
+(330, 0, 99, 'INSTITUTIONAL', '2026-09-30', 'FN', 'Absent', '', '2026-09-30 03:35:00'),
+(331, 0, 93, 'INSTITUTIONAL', '2026-09-30', 'FN', 'Present', '', '2026-09-30 03:35:00'),
+(332, 0, 14, 'INSTITUTIONAL', '2026-09-30', 'FN', 'Present', '', '2026-09-30 03:35:00'),
+(333, 0, 28, 'INSTITUTIONAL', '2026-09-30', 'FN', 'Absent', 'IN CLASS', '2026-09-30 03:48:26'),
+(334, 0, 11, 'INSTITUTIONAL', '2026-09-30', 'FN', 'Present', '', '2026-09-30 03:48:26'),
+(335, 0, 50, 'INSTITUTIONAL', '2026-09-30', 'FN', 'Present', '', '2026-09-30 03:48:26'),
+(336, 0, 23, 'INSTITUTIONAL', '2026-09-30', 'FN', 'Present', '', '2026-09-30 03:48:26'),
+(337, 0, 24, 'INSTITUTIONAL', '2026-09-30', 'FN', 'Present', '', '2026-09-30 03:48:26'),
+(338, 0, 25, 'INSTITUTIONAL', '2026-09-30', 'FN', 'Present', '', '2026-09-30 03:48:26'),
+(339, 0, 49, 'INSTITUTIONAL', '2026-09-30', 'FN', 'Present', '', '2026-09-30 03:48:26'),
+(340, 0, 31, 'INSTITUTIONAL', '2026-09-30', 'FN', 'Present', '', '2026-09-30 03:48:26'),
+(341, 0, 33, 'INSTITUTIONAL', '2026-09-30', 'FN', 'Present', '', '2026-09-30 03:48:26'),
+(342, 0, 43, 'INSTITUTIONAL', '2026-09-30', 'FN', 'Present', '', '2026-09-30 03:48:26'),
+(343, 0, 10, 'INSTITUTIONAL', '2026-09-30', 'FN', 'Present', '', '2026-09-30 03:48:26'),
+(344, 0, 32, 'INSTITUTIONAL', '2026-09-30', 'FN', 'Present', '', '2026-09-30 03:48:26'),
+(345, 0, 46, 'INSTITUTIONAL', '2026-09-30', 'FN', 'Present', '', '2026-09-30 03:48:26'),
+(346, 0, 120, 'INSTITUTIONAL', '2026-09-30', 'FN', 'Present', '', '2026-09-30 03:48:26'),
+(347, 0, 44, 'INSTITUTIONAL', '2026-09-30', 'FN', 'Absent', 'IN CLASS', '2026-09-30 03:48:26'),
+(348, 0, 18, 'INSTITUTIONAL', '2026-09-30', 'FN', 'Present', '', '2026-09-30 03:48:26'),
+(349, 0, 47, 'INSTITUTIONAL', '2026-09-30', 'FN', 'Absent', '', '2026-09-30 03:48:26'),
+(350, 0, 123, 'INSTITUTIONAL', '2026-09-30', 'FN', 'Present', '', '2026-09-30 03:48:26'),
+(351, 0, 48, 'INSTITUTIONAL', '2026-09-30', 'FN', 'Absent', '', '2026-09-30 03:48:26'),
+(352, 0, 45, 'INSTITUTIONAL', '2026-09-30', 'FN', 'Present', '', '2026-09-30 03:48:26'),
+(353, 0, 17, 'INSTITUTIONAL', '2026-09-30', 'FN', 'Present', '', '2026-09-30 03:48:26'),
+(354, 0, 15, 'INSTITUTIONAL', '2026-09-30', 'FN', 'Present', '', '2026-09-30 03:48:26'),
+(355, 0, 71, 'INSTITUTIONAL', '2026-09-30', 'FN', 'Present', '', '2026-09-30 03:49:20'),
+(356, 0, 21, 'INSTITUTIONAL', '2026-09-30', 'FN', 'Present', '', '2026-09-30 03:49:20'),
+(357, 0, 70, 'INSTITUTIONAL', '2026-09-30', 'FN', 'Present', '', '2026-09-30 03:49:20'),
+(358, 0, 22, 'INSTITUTIONAL', '2026-09-30', 'FN', 'Present', '', '2026-09-30 03:49:20'),
+(359, 0, 109, 'INSTITUTIONAL', '2026-09-30', 'FN', 'Present', '', '2026-09-30 04:07:49'),
+(360, 0, 5, 'INSTITUTIONAL', '2026-09-30', 'FN', 'Present', '', '2026-09-30 04:07:49'),
+(361, 0, 53, 'INSTITUTIONAL', '2026-09-30', 'FN', 'Present', '', '2026-09-30 04:07:49'),
+(362, 0, 54, 'INSTITUTIONAL', '2026-09-30', 'FN', 'Absent', '', '2026-09-30 04:07:49'),
+(363, 0, 12, 'INSTITUTIONAL', '2026-09-30', 'FN', 'Absent', '', '2026-09-30 04:07:49'),
+(364, 0, 6, 'INSTITUTIONAL', '2026-09-30', 'FN', 'Absent', '', '2026-09-30 04:07:49'),
+(365, 0, 62, 'INSTITUTIONAL', '2026-09-30', 'FN', 'Present', '', '2026-09-30 04:07:49'),
+(366, 0, 55, 'INSTITUTIONAL', '2026-09-30', 'FN', 'Present', '', '2026-09-30 04:07:49'),
+(367, 0, 20, 'INSTITUTIONAL', '2026-09-30', 'FN', 'Present', '', '2026-09-30 04:07:49'),
+(368, 0, 102, 'INSTITUTIONAL', '2026-09-30', 'FN', 'Absent', '', '2026-09-30 04:07:49'),
+(369, 0, 56, 'INSTITUTIONAL', '2026-09-30', 'FN', 'Present', '', '2026-09-30 04:07:49'),
+(370, 0, 7, 'INSTITUTIONAL', '2026-09-30', 'FN', 'Present', '', '2026-09-30 04:07:49'),
+(371, 0, 125, 'INSTITUTIONAL', '2026-09-30', 'FN', 'Present', '', '2026-09-30 04:07:49'),
+(372, 0, 4, 'INSTITUTIONAL', '2026-09-30', 'FN', 'Present', '', '2026-09-30 04:07:49'),
+(373, 0, 2, 'INSTITUTIONAL', '2026-09-30', 'FN', 'Present', '', '2026-09-30 04:07:49'),
+(374, 0, 3, 'INSTITUTIONAL', '2026-09-30', 'FN', 'Present', '', '2026-09-30 04:07:49'),
+(375, 0, 124, 'INSTITUTIONAL', '2026-09-30', 'FN', 'Present', '', '2026-09-30 04:07:49'),
+(376, 0, 66, 'INSTITUTIONAL', '2026-09-30', 'FN', 'Absent', '', '2026-09-30 04:07:49'),
+(377, 0, 100, 'INSTITUTIONAL', '2026-09-30', 'FN', 'Absent', '', '2026-09-30 04:07:49'),
+(378, 0, 57, 'INSTITUTIONAL', '2026-09-30', 'FN', 'Present', '', '2026-09-30 04:07:49'),
+(379, 0, 19, 'INSTITUTIONAL', '2026-09-30', 'FN', 'Present', '', '2026-09-30 04:07:49'),
+(380, 0, 13, 'INSTITUTIONAL', '2026-09-30', 'FN', 'Present', '', '2026-09-30 04:07:49'),
+(381, 0, 103, 'INSTITUTIONAL', '2026-09-30', 'FN', 'Absent', '', '2026-09-30 04:07:49'),
+(382, 0, 104, 'INSTITUTIONAL', '2026-09-30', 'FN', 'Absent', '', '2026-09-30 04:07:49'),
+(383, 0, 101, 'INSTITUTIONAL', '2026-09-30', 'FN', 'Absent', '', '2026-09-30 04:07:49'),
+(384, 0, 67, 'INSTITUTIONAL', '2026-09-30', 'FN', 'Absent', '', '2026-09-30 04:07:49'),
+(385, 0, 61, 'INSTITUTIONAL', '2026-09-30', 'FN', 'Absent', '', '2026-09-30 04:07:49'),
+(386, 0, 52, 'INSTITUTIONAL', '2026-09-30', 'FN', 'Present', '', '2026-09-30 04:07:49'),
+(387, 0, 51, 'INSTITUTIONAL', '2026-09-30', 'FN', 'Present', '', '2026-09-30 04:07:49'),
+(388, 0, 65, 'INSTITUTIONAL', '2026-09-30', 'FN', 'Absent', '', '2026-09-30 04:07:49'),
+(389, 0, 63, 'INSTITUTIONAL', '2026-09-30', 'FN', 'Present', '', '2026-09-30 04:07:49'),
+(421, 0, 35, 'INSTITUTIONAL', '2026-09-30', 'AN', 'Present', '', '2026-09-30 08:20:05'),
+(422, 0, 27, 'INSTITUTIONAL', '2026-09-30', 'AN', 'Present', '', '2026-09-30 08:20:05'),
+(423, 0, 36, 'INSTITUTIONAL', '2026-09-30', 'AN', 'Present', '', '2026-09-30 08:20:05'),
+(424, 0, 9, 'INSTITUTIONAL', '2026-09-30', 'AN', 'Present', '', '2026-09-30 08:20:05'),
+(425, 0, 26, 'INSTITUTIONAL', '2026-09-30', 'AN', 'Present', '', '2026-09-30 08:20:05'),
+(426, 0, 90, 'INSTITUTIONAL', '2026-09-30', 'AN', 'Present', '', '2026-09-30 08:20:05'),
+(427, 0, 91, 'INSTITUTIONAL', '2026-09-30', 'AN', 'Absent', 'IN CLASS', '2026-09-30 08:20:05'),
+(428, 0, 87, 'INSTITUTIONAL', '2026-09-30', 'AN', 'Present', '', '2026-09-30 08:20:05'),
+(429, 0, 89, 'INSTITUTIONAL', '2026-09-30', 'AN', 'Present', '', '2026-09-30 08:20:05'),
+(430, 0, 92, 'INSTITUTIONAL', '2026-09-30', 'AN', 'Absent', '', '2026-09-30 08:20:05'),
+(431, 0, 34, 'INSTITUTIONAL', '2026-09-30', 'AN', 'Present', '', '2026-09-30 08:20:05'),
+(432, 0, 8, 'INSTITUTIONAL', '2026-09-30', 'AN', 'Present', '', '2026-09-30 08:20:05'),
+(433, 0, 97, 'INSTITUTIONAL', '2026-09-30', 'AN', 'Present', '', '2026-09-30 08:20:05'),
+(434, 0, 88, 'INSTITUTIONAL', '2026-09-30', 'AN', 'Present', '', '2026-09-30 08:20:05'),
+(435, 0, 99, 'INSTITUTIONAL', '2026-09-30', 'AN', 'Absent', '', '2026-09-30 08:20:05'),
+(436, 0, 93, 'INSTITUTIONAL', '2026-09-30', 'AN', 'Present', '', '2026-09-30 08:20:05'),
+(437, 0, 14, 'INSTITUTIONAL', '2026-09-30', 'AN', 'Present', '', '2026-09-30 08:20:05'),
+(438, 0, 122, 'INSTITUTIONAL', '2026-09-30', 'AN', 'Present', '', '2026-09-30 08:20:46'),
+(439, 0, 96, 'INSTITUTIONAL', '2026-09-30', 'AN', 'Present', '', '2026-09-30 08:20:46'),
+(440, 0, 98, 'INSTITUTIONAL', '2026-09-30', 'AN', 'Present', '', '2026-09-30 08:20:46'),
+(441, 0, 79, 'INSTITUTIONAL', '2026-09-30', 'AN', 'Present', '', '2026-09-30 08:20:46'),
+(442, 0, 80, 'INSTITUTIONAL', '2026-09-30', 'AN', 'Absent', '', '2026-09-30 08:20:46'),
+(443, 0, 77, 'INSTITUTIONAL', '2026-09-30', 'AN', 'Present', '', '2026-09-30 08:20:46'),
+(444, 0, 78, 'INSTITUTIONAL', '2026-09-30', 'AN', 'Present', '', '2026-09-30 08:20:46'),
+(445, 0, 73, 'INSTITUTIONAL', '2026-09-30', 'AN', 'Absent', '', '2026-09-30 08:20:46'),
+(446, 0, 59, 'INSTITUTIONAL', '2026-09-30', 'AN', 'Present', '', '2026-09-30 08:20:46'),
+(447, 0, 60, 'INSTITUTIONAL', '2026-09-30', 'AN', 'Present', '', '2026-09-30 08:20:46'),
+(448, 0, 82, 'INSTITUTIONAL', '2026-09-30', 'AN', 'Present', '', '2026-09-30 08:20:46'),
+(449, 0, 75, 'INSTITUTIONAL', '2026-09-30', 'AN', 'Absent', '', '2026-09-30 08:20:46'),
+(450, 0, 76, 'INSTITUTIONAL', '2026-09-30', 'AN', 'Absent', '', '2026-09-30 08:20:46'),
+(451, 0, 83, 'INSTITUTIONAL', '2026-09-30', 'AN', 'Present', '', '2026-09-30 08:20:46'),
+(452, 0, 81, 'INSTITUTIONAL', '2026-09-30', 'AN', 'Present', '', '2026-09-30 08:20:46'),
+(453, 0, 58, 'INSTITUTIONAL', '2026-09-30', 'AN', 'Absent', '', '2026-09-30 08:20:46'),
+(454, 0, 84, 'INSTITUTIONAL', '2026-09-30', 'AN', 'Present', '', '2026-09-30 08:20:46'),
+(455, 0, 86, 'INSTITUTIONAL', '2026-09-30', 'AN', 'Present', '', '2026-09-30 08:20:46'),
+(456, 0, 74, 'INSTITUTIONAL', '2026-09-30', 'AN', 'Absent', '', '2026-09-30 08:20:46'),
+(457, 0, 71, 'INSTITUTIONAL', '2026-09-30', 'AN', 'Absent', 'IN CLASS', '2026-09-30 08:17:01'),
+(458, 0, 21, 'INSTITUTIONAL', '2026-09-30', 'AN', 'Absent', 'IN CLASS', '2026-09-30 08:17:01'),
+(459, 0, 70, 'INSTITUTIONAL', '2026-09-30', 'AN', 'Absent', 'IN CLASS', '2026-09-30 08:17:01'),
+(460, 0, 22, 'INSTITUTIONAL', '2026-09-30', 'AN', 'Absent', 'IN CLASS', '2026-09-30 08:17:01'),
+(497, 0, 28, 'INSTITUTIONAL', '2026-09-30', 'AN', 'Present', '', '2026-09-30 08:25:00'),
+(498, 0, 11, 'INSTITUTIONAL', '2026-09-30', 'AN', 'Present', '', '2026-09-30 08:25:00'),
+(499, 0, 50, 'INSTITUTIONAL', '2026-09-30', 'AN', 'Absent', '', '2026-09-30 08:25:00'),
+(500, 0, 23, 'INSTITUTIONAL', '2026-09-30', 'AN', 'Present', '', '2026-09-30 08:25:00'),
+(501, 0, 24, 'INSTITUTIONAL', '2026-09-30', 'AN', 'Present', '', '2026-09-30 08:25:00'),
+(502, 0, 25, 'INSTITUTIONAL', '2026-09-30', 'AN', 'Present', '', '2026-09-30 08:25:00'),
+(503, 0, 49, 'INSTITUTIONAL', '2026-09-30', 'AN', 'Absent', '', '2026-09-30 08:25:00'),
+(504, 0, 31, 'INSTITUTIONAL', '2026-09-30', 'AN', 'Present', '', '2026-09-30 08:25:00'),
+(505, 0, 33, 'INSTITUTIONAL', '2026-09-30', 'AN', 'Absent', '', '2026-09-30 08:25:00'),
+(506, 0, 43, 'INSTITUTIONAL', '2026-09-30', 'AN', 'Present', '', '2026-09-30 08:25:00'),
+(507, 0, 10, 'INSTITUTIONAL', '2026-09-30', 'AN', 'Present', '', '2026-09-30 08:25:00'),
+(508, 0, 32, 'INSTITUTIONAL', '2026-09-30', 'AN', 'Present', '', '2026-09-30 08:25:00'),
+(509, 0, 46, 'INSTITUTIONAL', '2026-09-30', 'AN', 'Absent', '', '2026-09-30 08:25:00'),
+(510, 0, 120, 'INSTITUTIONAL', '2026-09-30', 'AN', 'Absent', 'IN CLASS', '2026-09-30 08:25:00'),
+(511, 0, 44, 'INSTITUTIONAL', '2026-09-30', 'AN', 'Absent', '', '2026-09-30 08:25:00'),
+(512, 0, 18, 'INSTITUTIONAL', '2026-09-30', 'AN', 'Present', '', '2026-09-30 08:25:00'),
+(513, 0, 47, 'INSTITUTIONAL', '2026-09-30', 'AN', 'Absent', '', '2026-09-30 08:25:00'),
+(514, 0, 123, 'INSTITUTIONAL', '2026-09-30', 'AN', 'Absent', '', '2026-09-30 08:25:00'),
+(515, 0, 48, 'INSTITUTIONAL', '2026-09-30', 'AN', 'Absent', '', '2026-09-30 08:25:00'),
+(516, 0, 45, 'INSTITUTIONAL', '2026-09-30', 'AN', 'Absent', '', '2026-09-30 08:25:00'),
+(517, 0, 17, 'INSTITUTIONAL', '2026-09-30', 'AN', 'Present', '', '2026-09-30 08:25:00'),
+(518, 0, 15, 'INSTITUTIONAL', '2026-09-30', 'AN', 'Absent', '', '2026-09-30 08:25:00'),
+(519, 0, 109, 'INSTITUTIONAL', '2026-09-30', 'AN', 'Present', '', '2026-09-30 08:29:47'),
+(520, 0, 5, 'INSTITUTIONAL', '2026-09-30', 'AN', 'Absent', 'IN CLASS', '2026-09-30 08:29:47'),
+(521, 0, 53, 'INSTITUTIONAL', '2026-09-30', 'AN', 'Present', '', '2026-09-30 08:29:47'),
+(522, 0, 54, 'INSTITUTIONAL', '2026-09-30', 'AN', 'Absent', '', '2026-09-30 08:29:47'),
+(523, 0, 12, 'INSTITUTIONAL', '2026-09-30', 'AN', 'Absent', '', '2026-09-30 08:29:47'),
+(524, 0, 6, 'INSTITUTIONAL', '2026-09-30', 'AN', 'Absent', '', '2026-09-30 08:29:47'),
+(525, 0, 62, 'INSTITUTIONAL', '2026-09-30', 'AN', 'Absent', 'IN CLASS', '2026-09-30 08:29:47'),
+(526, 0, 55, 'INSTITUTIONAL', '2026-09-30', 'AN', 'Present', '', '2026-09-30 08:29:47'),
+(527, 0, 20, 'INSTITUTIONAL', '2026-09-30', 'AN', 'Present', '', '2026-09-30 08:29:47'),
+(528, 0, 102, 'INSTITUTIONAL', '2026-09-30', 'AN', 'Present', '', '2026-09-30 08:29:47'),
+(529, 0, 56, 'INSTITUTIONAL', '2026-09-30', 'AN', 'Present', '', '2026-09-30 08:29:47'),
+(530, 0, 7, 'INSTITUTIONAL', '2026-09-30', 'AN', 'Present', '', '2026-09-30 08:29:47'),
+(531, 0, 125, 'INSTITUTIONAL', '2026-09-30', 'AN', 'Present', '', '2026-09-30 08:29:47'),
+(532, 0, 4, 'INSTITUTIONAL', '2026-09-30', 'AN', 'Present', '', '2026-09-30 08:29:47'),
+(533, 0, 2, 'INSTITUTIONAL', '2026-09-30', 'AN', 'Present', '', '2026-09-30 08:29:47'),
+(534, 0, 3, 'INSTITUTIONAL', '2026-09-30', 'AN', 'Present', '', '2026-09-30 08:29:47'),
+(535, 0, 124, 'INSTITUTIONAL', '2026-09-30', 'AN', 'Present', '', '2026-09-30 08:29:47'),
+(536, 0, 66, 'INSTITUTIONAL', '2026-09-30', 'AN', 'Absent', '', '2026-09-30 08:29:47'),
+(537, 0, 100, 'INSTITUTIONAL', '2026-09-30', 'AN', 'Absent', '', '2026-09-30 08:29:47'),
+(538, 0, 57, 'INSTITUTIONAL', '2026-09-30', 'AN', 'Absent', '', '2026-09-30 08:29:47'),
+(539, 0, 19, 'INSTITUTIONAL', '2026-09-30', 'AN', 'Present', '', '2026-09-30 08:29:47'),
+(540, 0, 13, 'INSTITUTIONAL', '2026-09-30', 'AN', 'Present', '', '2026-09-30 08:29:47'),
+(541, 0, 103, 'INSTITUTIONAL', '2026-09-30', 'AN', 'Absent', '', '2026-09-30 08:29:47'),
+(542, 0, 104, 'INSTITUTIONAL', '2026-09-30', 'AN', 'Absent', '', '2026-09-30 08:29:47'),
+(543, 0, 101, 'INSTITUTIONAL', '2026-09-30', 'AN', 'Absent', '', '2026-09-30 08:29:47'),
+(544, 0, 67, 'INSTITUTIONAL', '2026-09-30', 'AN', 'Absent', '', '2026-09-30 08:29:47'),
+(545, 0, 61, 'INSTITUTIONAL', '2026-09-30', 'AN', 'Absent', '', '2026-09-30 08:29:47'),
+(546, 0, 52, 'INSTITUTIONAL', '2026-09-30', 'AN', 'Absent', 'IN CLASS', '2026-09-30 08:29:47'),
+(547, 0, 51, 'INSTITUTIONAL', '2026-09-30', 'AN', 'Absent', 'IN CLASS', '2026-09-30 08:29:47'),
+(548, 0, 65, 'INSTITUTIONAL', '2026-09-30', 'AN', 'Absent', '', '2026-09-30 08:29:47'),
+(549, 0, 63, 'INSTITUTIONAL', '2026-09-30', 'AN', 'Absent', 'IN CLASS', '2026-09-30 08:29:47'),
+(550, 0, 111, 'INSTITUTIONAL', '2026-10-01', 'FN', 'Absent', '', '2026-10-01 03:16:19'),
+(551, 0, 110, 'INSTITUTIONAL', '2026-10-01', 'FN', 'Present', '', '2026-10-01 03:16:19'),
+(552, 0, 94, 'INSTITUTIONAL', '2026-10-01', 'FN', 'Absent', '', '2026-10-01 03:16:19'),
+(553, 0, 95, 'INSTITUTIONAL', '2026-10-01', 'FN', 'Absent', '', '2026-10-01 03:16:19'),
+(554, 0, 107, 'INSTITUTIONAL', '2026-10-01', 'FN', 'Absent', 'IN CLASS', '2026-10-01 03:16:19'),
+(555, 0, 106, 'INSTITUTIONAL', '2026-10-01', 'FN', 'Absent', '', '2026-10-01 03:16:19'),
+(556, 0, 105, 'INSTITUTIONAL', '2026-10-01', 'FN', 'Absent', '', '2026-10-01 03:16:19'),
+(557, 0, 37, 'INSTITUTIONAL', '2026-10-01', 'FN', 'Present', '', '2026-10-01 03:16:19'),
+(558, 0, 39, 'INSTITUTIONAL', '2026-10-01', 'FN', 'Present', '', '2026-10-01 03:16:19'),
+(559, 0, 38, 'INSTITUTIONAL', '2026-10-01', 'FN', 'Present', '', '2026-10-01 03:16:19'),
+(560, 0, 40, 'INSTITUTIONAL', '2026-10-01', 'FN', 'Present', '', '2026-10-01 03:16:19'),
+(561, 0, 108, 'INSTITUTIONAL', '2026-10-01', 'FN', 'Present', '', '2026-10-01 03:16:19'),
+(562, 0, 113, 'INSTITUTIONAL', '2026-10-01', 'FN', 'Present', '', '2026-10-01 03:16:19'),
+(563, 0, 112, 'INSTITUTIONAL', '2026-10-01', 'FN', 'Present', '', '2026-10-01 03:16:19'),
+(564, 0, 42, 'INSTITUTIONAL', '2026-10-01', 'FN', 'Present', '', '2026-10-01 03:16:19'),
+(565, 0, 41, 'INSTITUTIONAL', '2026-10-01', 'FN', 'Present', '', '2026-10-01 03:16:19'),
+(566, 0, 16, 'INSTITUTIONAL', '2026-10-01', 'FN', 'Present', '', '2026-10-01 03:16:19'),
+(567, 0, 29, 'INSTITUTIONAL', '2026-10-01', 'FN', 'Present', '', '2026-10-01 03:16:19'),
+(568, 0, 30, 'INSTITUTIONAL', '2026-10-01', 'FN', 'Present', '', '2026-10-01 03:16:19'),
+(569, 0, 109, 'INSTITUTIONAL', '2026-10-01', 'FN', 'Present', '', '2026-10-01 03:21:37'),
+(570, 0, 5, 'INSTITUTIONAL', '2026-10-01', 'FN', 'Present', '', '2026-10-01 03:21:37'),
+(571, 0, 53, 'INSTITUTIONAL', '2026-10-01', 'FN', 'Present', '', '2026-10-01 03:21:37'),
+(572, 0, 54, 'INSTITUTIONAL', '2026-10-01', 'FN', 'Absent', '', '2026-10-01 03:21:37'),
+(573, 0, 12, 'INSTITUTIONAL', '2026-10-01', 'FN', 'Absent', '', '2026-10-01 03:21:37'),
+(574, 0, 6, 'INSTITUTIONAL', '2026-10-01', 'FN', 'Absent', '', '2026-10-01 03:21:37'),
+(575, 0, 62, 'INSTITUTIONAL', '2026-10-01', 'FN', 'Present', '', '2026-10-01 03:21:37'),
+(576, 0, 55, 'INSTITUTIONAL', '2026-10-01', 'FN', 'Absent', '', '2026-10-01 03:21:37'),
+(577, 0, 20, 'INSTITUTIONAL', '2026-10-01', 'FN', 'Present', '', '2026-10-01 03:21:37'),
+(578, 0, 102, 'INSTITUTIONAL', '2026-10-01', 'FN', 'Absent', '', '2026-10-01 03:21:37'),
+(579, 0, 56, 'INSTITUTIONAL', '2026-10-01', 'FN', 'Present', '', '2026-10-01 03:21:37'),
+(580, 0, 7, 'INSTITUTIONAL', '2026-10-01', 'FN', 'Present', '', '2026-10-01 03:21:37'),
+(581, 0, 125, 'INSTITUTIONAL', '2026-10-01', 'FN', 'Present', '', '2026-10-01 03:21:37'),
+(582, 0, 4, 'INSTITUTIONAL', '2026-10-01', 'FN', 'Present', '', '2026-10-01 03:21:37'),
+(583, 0, 2, 'INSTITUTIONAL', '2026-10-01', 'FN', 'Present', '', '2026-10-01 03:21:37'),
+(584, 0, 3, 'INSTITUTIONAL', '2026-10-01', 'FN', 'Present', '', '2026-10-01 03:21:37'),
+(585, 0, 124, 'INSTITUTIONAL', '2026-10-01', 'FN', 'Present', '', '2026-10-01 03:21:37'),
+(586, 0, 66, 'INSTITUTIONAL', '2026-10-01', 'FN', 'Absent', '', '2026-10-01 03:21:37'),
+(587, 0, 100, 'INSTITUTIONAL', '2026-10-01', 'FN', 'Absent', '', '2026-10-01 03:21:37'),
+(588, 0, 57, 'INSTITUTIONAL', '2026-10-01', 'FN', 'Absent', '', '2026-10-01 03:21:37'),
+(589, 0, 19, 'INSTITUTIONAL', '2026-10-01', 'FN', 'Present', '', '2026-10-01 03:21:37'),
+(590, 0, 13, 'INSTITUTIONAL', '2026-10-01', 'FN', 'Present', '', '2026-10-01 03:21:37'),
+(591, 0, 103, 'INSTITUTIONAL', '2026-10-01', 'FN', 'Absent', '', '2026-10-01 03:21:37'),
+(592, 0, 104, 'INSTITUTIONAL', '2026-10-01', 'FN', 'Absent', '', '2026-10-01 03:21:37'),
+(593, 0, 101, 'INSTITUTIONAL', '2026-10-01', 'FN', 'Absent', '', '2026-10-01 03:21:37'),
+(594, 0, 67, 'INSTITUTIONAL', '2026-10-01', 'FN', 'Absent', 'IN CLASS', '2026-10-01 03:21:37'),
+(595, 0, 61, 'INSTITUTIONAL', '2026-10-01', 'FN', 'Present', '', '2026-10-01 03:21:37'),
+(596, 0, 52, 'INSTITUTIONAL', '2026-10-01', 'FN', 'Present', '', '2026-10-01 03:21:37'),
+(597, 0, 51, 'INSTITUTIONAL', '2026-10-01', 'FN', 'Present', '', '2026-10-01 03:21:37'),
+(598, 0, 65, 'INSTITUTIONAL', '2026-10-01', 'FN', 'Absent', '', '2026-10-01 03:21:37'),
+(599, 0, 63, 'INSTITUTIONAL', '2026-10-01', 'FN', 'Present', '', '2026-10-01 03:21:37'),
+(600, 0, 35, 'INSTITUTIONAL', '2026-10-01', 'FN', 'Present', '', '2026-10-01 03:23:49'),
+(601, 0, 27, 'INSTITUTIONAL', '2026-10-01', 'FN', 'Absent', '', '2026-10-01 03:23:49'),
+(602, 0, 36, 'INSTITUTIONAL', '2026-10-01', 'FN', 'Present', '', '2026-10-01 03:23:49'),
+(603, 0, 9, 'INSTITUTIONAL', '2026-10-01', 'FN', 'Present', '', '2026-10-01 03:23:49'),
+(604, 0, 26, 'INSTITUTIONAL', '2026-10-01', 'FN', 'Absent', '', '2026-10-01 03:23:49'),
+(605, 0, 90, 'INSTITUTIONAL', '2026-10-01', 'FN', 'Present', '', '2026-10-01 03:23:49'),
+(606, 0, 91, 'INSTITUTIONAL', '2026-10-01', 'FN', 'Absent', '', '2026-10-01 03:23:49'),
+(607, 0, 130, 'INSTITUTIONAL', '2026-10-01', 'FN', 'Absent', '', '2026-10-01 03:23:49'),
+(608, 0, 129, 'INSTITUTIONAL', '2026-10-01', 'FN', 'Absent', '', '2026-10-01 03:23:49'),
+(609, 0, 87, 'INSTITUTIONAL', '2026-10-01', 'FN', 'Present', '', '2026-10-01 03:23:49'),
+(610, 0, 89, 'INSTITUTIONAL', '2026-10-01', 'FN', 'Present', '', '2026-10-01 03:23:49'),
+(611, 0, 92, 'INSTITUTIONAL', '2026-10-01', 'FN', 'Present', '', '2026-10-01 03:23:49'),
+(612, 0, 34, 'INSTITUTIONAL', '2026-10-01', 'FN', 'Present', '', '2026-10-01 03:23:49'),
+(613, 0, 8, 'INSTITUTIONAL', '2026-10-01', 'FN', 'Present', '', '2026-10-01 03:23:49'),
+(614, 0, 97, 'INSTITUTIONAL', '2026-10-01', 'FN', 'Present', '', '2026-10-01 03:23:49'),
+(615, 0, 88, 'INSTITUTIONAL', '2026-10-01', 'FN', 'Present', '', '2026-10-01 03:23:49'),
+(616, 0, 99, 'INSTITUTIONAL', '2026-10-01', 'FN', 'Absent', '', '2026-10-01 03:23:49'),
+(617, 0, 93, 'INSTITUTIONAL', '2026-10-01', 'FN', 'Present', '', '2026-10-01 03:23:49'),
+(618, 0, 14, 'INSTITUTIONAL', '2026-10-01', 'FN', 'Present', '', '2026-10-01 03:23:49'),
+(619, 0, 122, 'INSTITUTIONAL', '2026-10-01', 'FN', 'Absent', '', '2026-10-01 03:28:39'),
+(620, 0, 96, 'INSTITUTIONAL', '2026-10-01', 'FN', 'Present', '', '2026-10-01 03:28:39'),
+(621, 0, 98, 'INSTITUTIONAL', '2026-10-01', 'FN', 'Absent', 'OD SAVEETHA COLLEGE', '2026-10-01 03:28:39'),
+(622, 0, 79, 'INSTITUTIONAL', '2026-10-01', 'FN', 'Absent', '', '2026-10-01 03:28:39'),
+(623, 0, 80, 'INSTITUTIONAL', '2026-10-01', 'FN', 'Absent', '', '2026-10-01 03:28:39'),
+(624, 0, 77, 'INSTITUTIONAL', '2026-10-01', 'FN', 'Present', '', '2026-10-01 03:28:39'),
+(625, 0, 78, 'INSTITUTIONAL', '2026-10-01', 'FN', 'Absent', '', '2026-10-01 03:28:39'),
+(626, 0, 73, 'INSTITUTIONAL', '2026-10-01', 'FN', 'Absent', '', '2026-10-01 03:28:39'),
+(627, 0, 59, 'INSTITUTIONAL', '2026-10-01', 'FN', 'Absent', '', '2026-10-01 03:28:39'),
+(628, 0, 60, 'INSTITUTIONAL', '2026-10-01', 'FN', 'Absent', '', '2026-10-01 03:28:39'),
+(629, 0, 82, 'INSTITUTIONAL', '2026-10-01', 'FN', 'Absent', '', '2026-10-01 03:28:39'),
+(630, 0, 75, 'INSTITUTIONAL', '2026-10-01', 'FN', 'Absent', '', '2026-10-01 03:28:39'),
+(631, 0, 76, 'INSTITUTIONAL', '2026-10-01', 'FN', 'Absent', '', '2026-10-01 03:28:39'),
+(632, 0, 83, 'INSTITUTIONAL', '2026-10-01', 'FN', 'Present', '', '2026-10-01 03:28:39'),
+(633, 0, 81, 'INSTITUTIONAL', '2026-10-01', 'FN', 'Absent', '', '2026-10-01 03:28:39'),
+(634, 0, 58, 'INSTITUTIONAL', '2026-10-01', 'FN', 'Absent', '', '2026-10-01 03:28:39'),
+(635, 0, 84, 'INSTITUTIONAL', '2026-10-01', 'FN', 'Absent', '', '2026-10-01 03:28:39'),
+(636, 0, 86, 'INSTITUTIONAL', '2026-10-01', 'FN', 'Absent', '', '2026-10-01 03:28:39'),
+(637, 0, 74, 'INSTITUTIONAL', '2026-10-01', 'FN', 'Absent', '', '2026-10-01 03:28:39'),
+(638, 0, 28, 'INSTITUTIONAL', '2026-10-01', 'FN', 'Present', '', '2026-10-01 03:30:45'),
+(639, 0, 11, 'INSTITUTIONAL', '2026-10-01', 'FN', 'Present', '', '2026-10-01 03:30:45'),
+(640, 0, 50, 'INSTITUTIONAL', '2026-10-01', 'FN', 'Absent', '', '2026-10-01 03:30:45'),
+(641, 0, 23, 'INSTITUTIONAL', '2026-10-01', 'FN', 'Present', '', '2026-10-01 03:30:45'),
+(642, 0, 24, 'INSTITUTIONAL', '2026-10-01', 'FN', 'Present', '', '2026-10-01 03:30:45'),
+(643, 0, 25, 'INSTITUTIONAL', '2026-10-01', 'FN', 'Present', '', '2026-10-01 03:30:45'),
+(644, 0, 49, 'INSTITUTIONAL', '2026-10-01', 'FN', 'Absent', '', '2026-10-01 03:30:45'),
+(645, 0, 31, 'INSTITUTIONAL', '2026-10-01', 'FN', 'Absent', '', '2026-10-01 03:30:45'),
+(646, 0, 33, 'INSTITUTIONAL', '2026-10-01', 'FN', 'Present', '', '2026-10-01 03:30:45'),
+(647, 0, 43, 'INSTITUTIONAL', '2026-10-01', 'FN', 'Present', '', '2026-10-01 03:30:45'),
+(648, 0, 10, 'INSTITUTIONAL', '2026-10-01', 'FN', 'Absent', '', '2026-10-01 03:30:45'),
+(649, 0, 32, 'INSTITUTIONAL', '2026-10-01', 'FN', 'Absent', '', '2026-10-01 03:30:45'),
+(650, 0, 46, 'INSTITUTIONAL', '2026-10-01', 'FN', 'Present', '', '2026-10-01 03:30:45'),
+(651, 0, 120, 'INSTITUTIONAL', '2026-10-01', 'FN', 'Present', '', '2026-10-01 03:30:45'),
+(652, 0, 44, 'INSTITUTIONAL', '2026-10-01', 'FN', 'Absent', '', '2026-10-01 03:30:45'),
+(653, 0, 18, 'INSTITUTIONAL', '2026-10-01', 'FN', 'Present', '', '2026-10-01 03:30:45'),
+(654, 0, 128, 'INSTITUTIONAL', '2026-10-01', 'FN', 'Absent', '', '2026-10-01 03:30:45'),
+(655, 0, 47, 'INSTITUTIONAL', '2026-10-01', 'FN', 'Absent', '', '2026-10-01 03:30:45'),
+(656, 0, 123, 'INSTITUTIONAL', '2026-10-01', 'FN', 'Present', '', '2026-10-01 03:30:45'),
+(657, 0, 48, 'INSTITUTIONAL', '2026-10-01', 'FN', 'Absent', '', '2026-10-01 03:30:45'),
+(658, 0, 45, 'INSTITUTIONAL', '2026-10-01', 'FN', 'Present', '', '2026-10-01 03:30:45'),
+(659, 0, 17, 'INSTITUTIONAL', '2026-10-01', 'FN', 'Present', '', '2026-10-01 03:30:45'),
+(660, 0, 127, 'INSTITUTIONAL', '2026-10-01', 'FN', 'Absent', '', '2026-10-01 03:30:45'),
+(661, 0, 126, 'INSTITUTIONAL', '2026-10-01', 'FN', 'Absent', '', '2026-10-01 03:30:45'),
+(662, 0, 15, 'INSTITUTIONAL', '2026-10-01', 'FN', 'Present', '', '2026-10-01 03:30:45'),
+(663, 0, 71, 'INSTITUTIONAL', '2026-10-01', 'FN', 'Present', '', '2026-10-01 03:31:24'),
+(664, 0, 21, 'INSTITUTIONAL', '2026-10-01', 'FN', 'Absent', '', '2026-10-01 03:31:24'),
+(665, 0, 70, 'INSTITUTIONAL', '2026-10-01', 'FN', 'Present', '', '2026-10-01 03:31:24'),
+(666, 0, 22, 'INSTITUTIONAL', '2026-10-01', 'FN', 'Absent', '', '2026-10-01 03:31:24');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `awards_master`
+--
+
+CREATE TABLE `awards_master` (
+  `id` int(11) NOT NULL,
+  `award_type` enum('National','International') NOT NULL,
+  `award_name` varchar(255) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `awards_master`
+--
+
+INSERT INTO `awards_master` (`id`, `award_type`, `award_name`) VALUES
+(22, 'National', 'Budding Engineering Innovation Award by NASSCOM'),
+(5, 'National', 'Chhatra Vishwakarma Awards, by AICTE'),
+(6, 'National', 'Clean and Smart Campus Award, by AICTE'),
+(16, 'National', 'Concur Innovation Awards by Concur Technologies India Pvt Ltd'),
+(1, 'National', 'CSIR Award for S&T Innovation for Rural Development (CAIRD) by CSIR'),
+(2, 'National', 'CSIR Innovation Award for School Children (CIASC)'),
+(8, 'National', 'E-Innovation Award by Mugu International Foundation'),
+(17, 'National', 'Fintech India Innovation Awards'),
+(7, 'National', 'Gandhian Young Technological Innovation Awards (GYTI) by SRISTI'),
+(9, 'National', 'Golden Peacock Eco-Innovation Award (GPEIA)'),
+(18, 'National', 'India IT Innovation Awards by Lenovo'),
+(23, 'National', 'Innovation for India Awards, Marico Innovation Foundation'),
+(11, 'National', 'ISGF Innovation Awards by India Smart Grid Forum'),
+(20, 'National', 'Knimibus Young Innovator Award'),
+(3, 'National', 'National Award for Innovative Practices & Experiments in Education for Schools and Teachers'),
+(19, 'National', 'National Awards for Innovations by The Akshaya Patra Foundation'),
+(13, 'National', 'National Innovation Award by NRDC'),
+(15, 'National', 'National Innovation Challenge Award, DST'),
+(14, 'National', 'National Productivity and Innovation Awards'),
+(21, 'National', 'PDMA India Innovation Contest'),
+(12, 'National', 'Quality Innovation Award by Indian Society for Quality'),
+(10, 'National', 'Safety Innovation Award by the Institute of Engineers'),
+(4, 'National', 'Smart India Hackathon, MOE'),
+(49, 'International', '3D Printing Industry Awards'),
+(31, 'International', 'Amazon Launchpad Innovation Awards'),
+(27, 'International', 'BIG Innovation Awards by Business Intelligence Group'),
+(40, 'International', 'Cresta Awards'),
+(30, 'International', 'E&T Innovation Awards by Institute of Engineering and Technology'),
+(37, 'International', 'Edison Awards'),
+(24, 'International', 'ERCI Innovation Award'),
+(33, 'International', 'Global Aquaculture Innovation Award'),
+(39, 'International', 'Green Concept Award'),
+(38, 'International', 'Green Product Award'),
+(50, 'International', 'Hiiibrand Awards'),
+(41, 'International', 'IEEE Standards Association Awards'),
+(35, 'International', 'iF Design Award'),
+(34, 'International', 'International Design Excellence Awards (IDEA)'),
+(25, 'International', 'International Innovation Award for Sustainable Food and Agriculture (UN FAO)'),
+(32, 'International', 'JEC World Innovation Awards'),
+(42, 'International', 'Jing Shan Classic Cultural and Creative Arts Awards'),
+(45, 'International', 'K-Design Award'),
+(43, 'International', 'Lexus Design Awards'),
+(44, 'International', 'LIT Lighting Design Awards'),
+(47, 'International', 'London International Creative Competition'),
+(29, 'International', 'NADO Innovation Awards'),
+(46, 'International', 'One Show Award'),
+(28, 'International', 'Red Hat Innovation Awards'),
+(26, 'International', 'SMEIEF Top 30 Innovation Awards (SVIEF)'),
+(36, 'International', 'Spark Design and Architecture Awards'),
+(48, 'International', 'The Drum Awards for Design');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `certificate_recordsil`
+--
+
+CREATE TABLE `certificate_recordsil` (
+  `id` int(11) NOT NULL,
+  `certificate_number` varchar(100) NOT NULL,
+  `event_id` int(11) NOT NULL,
+  `event_name` varchar(255) NOT NULL,
+  `student_id` int(11) NOT NULL,
+  `student_name` varchar(255) NOT NULL,
+  `department` varchar(100) NOT NULL,
+  `issued_at` datetime DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
+
+--
+-- Dumping data for table `certificate_recordsil`
+--
+
+INSERT INTO `certificate_recordsil` (`id`, `certificate_number`, `event_id`, `event_name`, `student_id`, `student_name`, `department`, `issued_at`) VALUES
+(1, 'VTHT-IDEA-2026-0BFC2D26', 3, 'DUMMY EVENT 13', 69, 'RAGUL N', 'Artificial Intelligence and Data Science', '2026-03-18 16:54:46'),
+(2, 'VTHT-IDEA-2026-470EC4C0', 4, 'DUMMY EVENT 17 ', 69, 'RAGUL N', 'Artificial Intelligence and Data Science', '2026-03-24 04:25:04'),
+(3, 'VTHT-IDEA-2026-96C0E0DB', 7, 'dummy event', 69, 'RAGUL N', 'Artificial Intelligence and Data Science', '2026-03-28 10:34:27'),
+(4, 'VTHT-IDEA-2026-AA949400', 5, 'FIVE DAYS WORKSHOP ON FROM IDEA TO IOT-THE DESIGN THINKING APPROACH', 137, 'NALARASU M', 'Artificial Intelligence and Data Science', '2026-03-30 11:35:44'),
+(5, 'VTHT-IDEA-2026-2EF72835', 5, 'FIVE DAYS WORKSHOP ON FROM IDEA TO IOT-THE DESIGN THINKING APPROACH', 138, 'NANDAKUMAR D', 'Artificial Intelligence and Data Science', '2026-03-30 11:35:44'),
+(6, 'VTHT-IDEA-2026-0CCD2BB2', 5, 'FIVE DAYS WORKSHOP ON FROM IDEA TO IOT-THE DESIGN THINKING APPROACH', 140, 'NARENDRAN K', 'Artificial Intelligence and Data Science', '2026-03-30 11:35:44'),
+(7, 'VTHT-IDEA-2026-54B8BEDF', 5, 'FIVE DAYS WORKSHOP ON FROM IDEA TO IOT-THE DESIGN THINKING APPROACH', 141, 'NAVANESH K', 'Artificial Intelligence and Data Science', '2026-03-30 11:35:44'),
+(8, 'VTHT-IDEA-2026-69EF5E56', 5, 'FIVE DAYS WORKSHOP ON FROM IDEA TO IOT-THE DESIGN THINKING APPROACH', 142, 'NITHEESH KUMAR S', 'Artificial Intelligence and Data Science', '2026-03-30 11:35:44'),
+(9, 'VTHT-IDEA-2026-BC8DAE98', 5, 'FIVE DAYS WORKSHOP ON FROM IDEA TO IOT-THE DESIGN THINKING APPROACH', 143, 'PASKAL GARRY VINU F', 'Artificial Intelligence and Data Science', '2026-03-30 11:35:44'),
+(10, 'VTHT-IDEA-2026-86765907', 5, 'FIVE DAYS WORKSHOP ON FROM IDEA TO IOT-THE DESIGN THINKING APPROACH', 144, 'PETER JOHNSON S', 'Artificial Intelligence and Data Science', '2026-03-30 11:35:44'),
+(11, 'VTHT-IDEA-2026-726E46B4', 5, 'FIVE DAYS WORKSHOP ON FROM IDEA TO IOT-THE DESIGN THINKING APPROACH', 148, 'PRIYADHARSHINI K', 'Artificial Intelligence and Data Science', '2026-03-30 11:35:44'),
+(12, 'VTHT-IDEA-2026-D83B35D1', 5, 'FIVE DAYS WORKSHOP ON FROM IDEA TO IOT-THE DESIGN THINKING APPROACH', 149, 'RACKHATA P', 'Artificial Intelligence and Data Science', '2026-03-30 11:35:44'),
+(13, 'VTHT-IDEA-2026-BC14CC0D', 5, 'FIVE DAYS WORKSHOP ON FROM IDEA TO IOT-THE DESIGN THINKING APPROACH', 150, 'RAJARAM M', 'Artificial Intelligence and Data Science', '2026-03-30 11:35:44'),
+(14, 'VTHT-IDEA-2026-D6126035', 5, 'FIVE DAYS WORKSHOP ON FROM IDEA TO IOT-THE DESIGN THINKING APPROACH', 151, 'RAJESH KUMAR N V', 'Artificial Intelligence and Data Science', '2026-03-30 11:35:44'),
+(15, 'VTHT-IDEA-2026-9F915CA9', 5, 'FIVE DAYS WORKSHOP ON FROM IDEA TO IOT-THE DESIGN THINKING APPROACH', 152, 'RAMANESHWER N R', 'Artificial Intelligence and Data Science', '2026-03-30 11:35:44'),
+(16, 'VTHT-IDEA-2026-E1EB33C9', 5, 'FIVE DAYS WORKSHOP ON FROM IDEA TO IOT-THE DESIGN THINKING APPROACH', 153, 'RAMYAA M', 'Artificial Intelligence and Data Science', '2026-03-30 11:35:44'),
+(17, 'VTHT-IDEA-2026-96DB5770', 5, 'FIVE DAYS WORKSHOP ON FROM IDEA TO IOT-THE DESIGN THINKING APPROACH', 154, 'RICKHY R', 'Artificial Intelligence and Data Science', '2026-03-30 11:35:44'),
+(18, 'VTHT-IDEA-2026-40393FA9', 5, 'FIVE DAYS WORKSHOP ON FROM IDEA TO IOT-THE DESIGN THINKING APPROACH', 156, 'ROGITH B', 'Artificial Intelligence and Data Science', '2026-03-30 11:35:44'),
+(19, 'VTHT-IDEA-2026-8E5279E7', 5, 'FIVE DAYS WORKSHOP ON FROM IDEA TO IOT-THE DESIGN THINKING APPROACH', 157, 'ROHINI K', 'Artificial Intelligence and Data Science', '2026-03-30 11:35:44'),
+(20, 'VTHT-IDEA-2026-0E1D9226', 5, 'FIVE DAYS WORKSHOP ON FROM IDEA TO IOT-THE DESIGN THINKING APPROACH', 158, 'SAMRAKSHAN V', 'Artificial Intelligence and Data Science', '2026-03-30 11:35:44'),
+(21, 'VTHT-IDEA-2026-96CD9302', 5, 'FIVE DAYS WORKSHOP ON FROM IDEA TO IOT-THE DESIGN THINKING APPROACH', 161, 'SANKARAN K R', 'Artificial Intelligence and Data Science', '2026-03-30 11:35:44'),
+(22, 'VTHT-IDEA-2026-8F132CC9', 5, 'FIVE DAYS WORKSHOP ON FROM IDEA TO IOT-THE DESIGN THINKING APPROACH', 163, 'SARUKESH M', 'Artificial Intelligence and Data Science', '2026-03-30 11:35:44'),
+(23, 'VTHT-IDEA-2026-6C82135A', 5, 'FIVE DAYS WORKSHOP ON FROM IDEA TO IOT-THE DESIGN THINKING APPROACH', 164, 'SATHIYANARAYANAN V', 'Artificial Intelligence and Data Science', '2026-03-30 11:35:44'),
+(24, 'VTHT-IDEA-2026-37C5C8D3', 5, 'FIVE DAYS WORKSHOP ON FROM IDEA TO IOT-THE DESIGN THINKING APPROACH', 165, 'SENTHIL NATHAN S', 'Artificial Intelligence and Data Science', '2026-03-30 11:35:44'),
+(25, 'VTHT-IDEA-2026-F395DC9A', 5, 'FIVE DAYS WORKSHOP ON FROM IDEA TO IOT-THE DESIGN THINKING APPROACH', 166, 'SHALINI L', 'Artificial Intelligence and Data Science', '2026-03-30 11:35:44'),
+(26, 'VTHT-IDEA-2026-078C74D7', 10, 'DUMMY EVENT 1', 69, 'RAGUL N', 'Artificial Intelligence and Data Science', '2026-04-03 13:29:35'),
+(27, 'VTHT-IDEA-2026-984B1412', 8, 'FIVE DAYS WORKSHOP ON FROM IDEA TO IOT-THE DESIGN THINKING APPROACH', 168, 'SHANMUGAM V G', 'Artificial Intelligence and Data Science', '2026-04-08 08:16:30'),
+(28, 'VTHT-IDEA-2026-156053A6', 8, 'FIVE DAYS WORKSHOP ON FROM IDEA TO IOT-THE DESIGN THINKING APPROACH', 169, 'SHARON ANGELENE S', 'Artificial Intelligence and Data Science', '2026-04-08 08:16:30'),
+(29, 'VTHT-IDEA-2026-76FD19C3', 8, 'FIVE DAYS WORKSHOP ON FROM IDEA TO IOT-THE DESIGN THINKING APPROACH', 170, 'SHERIN MIHA A', 'Artificial Intelligence and Data Science', '2026-04-08 08:16:30'),
+(30, 'VTHT-IDEA-2026-C9345D4F', 8, 'FIVE DAYS WORKSHOP ON FROM IDEA TO IOT-THE DESIGN THINKING APPROACH', 171, 'SHINESHA S', 'Artificial Intelligence and Data Science', '2026-04-08 08:16:30'),
+(31, 'VTHT-IDEA-2026-216FFA1A', 8, 'FIVE DAYS WORKSHOP ON FROM IDEA TO IOT-THE DESIGN THINKING APPROACH', 172, 'SHREE HARI S L', 'Artificial Intelligence and Data Science', '2026-04-08 08:16:30'),
+(32, 'VTHT-IDEA-2026-1ABD8205', 8, 'FIVE DAYS WORKSHOP ON FROM IDEA TO IOT-THE DESIGN THINKING APPROACH', 173, 'SHYAM PRASATH S', 'Artificial Intelligence and Data Science', '2026-04-08 08:16:30'),
+(33, 'VTHT-IDEA-2026-3D96A891', 8, 'FIVE DAYS WORKSHOP ON FROM IDEA TO IOT-THE DESIGN THINKING APPROACH', 174, 'SHYAM SUNDAR R', 'Artificial Intelligence and Data Science', '2026-04-08 08:16:30'),
+(34, 'VTHT-IDEA-2026-F1C79969', 8, 'FIVE DAYS WORKSHOP ON FROM IDEA TO IOT-THE DESIGN THINKING APPROACH', 175, 'SOWMIYA S', 'Artificial Intelligence and Data Science', '2026-04-08 08:16:30'),
+(35, 'VTHT-IDEA-2026-E0CA473F', 8, 'FIVE DAYS WORKSHOP ON FROM IDEA TO IOT-THE DESIGN THINKING APPROACH', 176, 'SRIRAM R', 'Artificial Intelligence and Data Science', '2026-04-08 08:16:30'),
+(36, 'VTHT-IDEA-2026-C6EC7136', 8, 'FIVE DAYS WORKSHOP ON FROM IDEA TO IOT-THE DESIGN THINKING APPROACH', 177, 'SWETHAN Y', 'Artificial Intelligence and Data Science', '2026-04-08 08:16:30'),
+(37, 'VTHT-IDEA-2026-DB200BCC', 8, 'FIVE DAYS WORKSHOP ON FROM IDEA TO IOT-THE DESIGN THINKING APPROACH', 178, 'TAMIL SELVAN P', 'Artificial Intelligence and Data Science', '2026-04-08 08:16:30'),
+(38, 'VTHT-IDEA-2026-145FD51A', 8, 'FIVE DAYS WORKSHOP ON FROM IDEA TO IOT-THE DESIGN THINKING APPROACH', 179, 'THAMIZHARASAN K', 'Artificial Intelligence and Data Science', '2026-04-08 08:16:30'),
+(39, 'VTHT-IDEA-2026-4B06BC6C', 8, 'FIVE DAYS WORKSHOP ON FROM IDEA TO IOT-THE DESIGN THINKING APPROACH', 180, 'THARANI R', 'Artificial Intelligence and Data Science', '2026-04-08 08:16:30'),
+(40, 'VTHT-IDEA-2026-29C77DBD', 8, 'FIVE DAYS WORKSHOP ON FROM IDEA TO IOT-THE DESIGN THINKING APPROACH', 181, 'THARSHAN R', 'Artificial Intelligence and Data Science', '2026-04-08 08:16:30'),
+(41, 'VTHT-IDEA-2026-EF256C17', 8, 'FIVE DAYS WORKSHOP ON FROM IDEA TO IOT-THE DESIGN THINKING APPROACH', 182, 'THARUN O', 'Artificial Intelligence and Data Science', '2026-04-08 08:16:30'),
+(42, 'VTHT-IDEA-2026-7BCD8F10', 8, 'FIVE DAYS WORKSHOP ON FROM IDEA TO IOT-THE DESIGN THINKING APPROACH', 183, 'THEJAASH P', 'Artificial Intelligence and Data Science', '2026-04-08 08:16:30'),
+(43, 'VTHT-IDEA-2026-F4C2363A', 8, 'FIVE DAYS WORKSHOP ON FROM IDEA TO IOT-THE DESIGN THINKING APPROACH', 184, 'THEJESH M', 'Artificial Intelligence and Data Science', '2026-04-08 08:16:30'),
+(44, 'VTHT-IDEA-2026-2569E667', 8, 'FIVE DAYS WORKSHOP ON FROM IDEA TO IOT-THE DESIGN THINKING APPROACH', 186, 'VAISHALI S', 'Artificial Intelligence and Data Science', '2026-04-08 08:16:30'),
+(45, 'VTHT-IDEA-2026-C6C831E0', 8, 'FIVE DAYS WORKSHOP ON FROM IDEA TO IOT-THE DESIGN THINKING APPROACH', 187, 'VAISHNAVI K', 'Artificial Intelligence and Data Science', '2026-04-08 08:16:30'),
+(46, 'VTHT-IDEA-2026-34F6E0E6', 8, 'FIVE DAYS WORKSHOP ON FROM IDEA TO IOT-THE DESIGN THINKING APPROACH', 188, 'VASANTH N', 'Artificial Intelligence and Data Science', '2026-04-08 08:16:30'),
+(47, 'VTHT-IDEA-2026-1F1EF125', 8, 'FIVE DAYS WORKSHOP ON FROM IDEA TO IOT-THE DESIGN THINKING APPROACH', 189, 'VIGNESH K', 'Artificial Intelligence and Data Science', '2026-04-08 08:16:30'),
+(48, 'VTHT-IDEA-2026-C215CADB', 8, 'FIVE DAYS WORKSHOP ON FROM IDEA TO IOT-THE DESIGN THINKING APPROACH', 190, 'VIGNESHWAR M', 'Artificial Intelligence and Data Science', '2026-04-08 08:16:30'),
+(49, 'VTHT-IDEA-2026-BD637EAF', 8, 'FIVE DAYS WORKSHOP ON FROM IDEA TO IOT-THE DESIGN THINKING APPROACH', 192, 'VOVYAA SRI M', 'Artificial Intelligence and Data Science', '2026-04-08 08:16:30'),
+(50, 'VTHT-IDEA-2026-6252D109', 8, 'FIVE DAYS WORKSHOP ON FROM IDEA TO IOT-THE DESIGN THINKING APPROACH', 193, 'YASVANTHINI T', 'Artificial Intelligence and Data Science', '2026-04-08 08:16:30'),
+(51, 'VTHT-IDEA-2026-560E5496', 8, 'FIVE DAYS WORKSHOP ON FROM IDEA TO IOT-THE DESIGN THINKING APPROACH', 194, 'YATHAVARAJ M', 'Artificial Intelligence and Data Science', '2026-04-08 08:16:30'),
+(52, 'VTHT-IDEA-2026-C8FBA31D', 8, 'FIVE DAYS WORKSHOP ON FROM IDEA TO IOT-THE DESIGN THINKING APPROACH', 195, 'YOGAAISWARYHAA M S', 'Artificial Intelligence and Data Science', '2026-04-08 08:16:30'),
+(53, 'VTHT-IDEA-2026-2507C2F9', 8, 'FIVE DAYS WORKSHOP ON FROM IDEA TO IOT-THE DESIGN THINKING APPROACH', 196, 'DINESH M', 'Artificial Intelligence and Data Science', '2026-04-08 08:16:30'),
+(54, 'VTHT-IDEA-2026-8A700FF8', 8, 'FIVE DAYS WORKSHOP ON FROM IDEA TO IOT-THE DESIGN THINKING APPROACH', 197, 'KAMALESH M', 'Artificial Intelligence and Data Science', '2026-04-08 08:16:30');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `completed_projects`
+--
+
+CREATE TABLE `completed_projects` (
+  `id` int(11) NOT NULL,
+  `project_submission_id` int(11) NOT NULL,
+  `project_title` varchar(255) NOT NULL,
+  `student_name` varchar(255) NOT NULL,
+  `vh_number` varchar(50) NOT NULL,
+  `assigned_project_id` varchar(100) NOT NULL,
+  `assigned_lab` varchar(255) NOT NULL,
+  `assigned_room` varchar(100) NOT NULL,
+  `review_remarks` text DEFAULT NULL,
+  `completed_at` timestamp NOT NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `departmentsil`
+--
+
+CREATE TABLE `departmentsil` (
+  `id` int(11) NOT NULL,
+  `name` varchar(255) NOT NULL,
+  `code` varchar(50) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
+
+--
+-- Dumping data for table `departmentsil`
+--
+
+INSERT INTO `departmentsil` (`id`, `name`, `code`) VALUES
+(1, 'Computer Science and Engineering', 'CSE'),
+(2, 'Computer Science and Engineering (AI&ML)', 'CSE_AIML'),
+(3, 'Artificial Intelligence and Data Science', 'AIDS'),
+(4, 'Information Technology', 'IT'),
+(5, 'Electronics and Communication Engineering', 'ECE'),
+(6, 'Civil Engineering', 'CIVIL'),
+(7, 'Bio Technology', 'BIO'),
+(8, 'Mechanical Engineering', 'MECH'),
+(9, 'Chemical Engineering', 'CHEM');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `eventsil`
+--
+
+CREATE TABLE `eventsil` (
+  `id` int(11) NOT NULL,
+  `event_number` varchar(50) NOT NULL,
+  `event_type` varchar(100) NOT NULL,
+  `department_id` varchar(255) DEFAULT 'All',
+  `academic_year_id` varchar(100) DEFAULT 'All',
+  `section_id` int(11) DEFAULT NULL,
+  `student_type_id` int(11) DEFAULT NULL,
+  `event_name` varchar(255) NOT NULL,
+  `description` text DEFAULT NULL,
+  `detailed_report` longtext DEFAULT NULL,
+  `agenda_format` varchar(50) DEFAULT 'paragraph',
+  `guest_profile_text` longtext DEFAULT NULL,
+  `guest_profile_format` varchar(50) DEFAULT 'paragraph',
+  `guest_profile_photo` varchar(255) DEFAULT NULL,
+  `start_date` date NOT NULL,
+  `end_date` date NOT NULL,
+  `approval_doc_path` varchar(255) DEFAULT NULL,
+  `brochure_path` varchar(255) DEFAULT NULL,
+  `status` enum('DRAFT','Registration Open','LIVE','Completed','Archived') DEFAULT 'DRAFT',
+  `created_by_admin` int(11) DEFAULT NULL,
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
+  `updated_at` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
+
+--
+-- Dumping data for table `eventsil`
+--
+
+INSERT INTO `eventsil` (`id`, `event_number`, `event_type`, `department_id`, `academic_year_id`, `section_id`, `student_type_id`, `event_name`, `description`, `detailed_report`, `agenda_format`, `guest_profile_text`, `guest_profile_format`, `guest_profile_photo`, `start_date`, `end_date`, `approval_doc_path`, `brochure_path`, `status`, `created_by_admin`, `created_at`, `updated_at`) VALUES
+(5, 'EVT-005', 'IDEATION_WORKSHOP', 'AIDS', '3', 2, 1, 'FIVE DAYS WORKSHOP ON FROM IDEA TO IOT-THE DESIGN THINKING APPROACH', 'IOT WORKSHOP ON RASPBERRY PI AND IT\'S APPLICATIONS', NULL, 'paragraph', NULL, 'paragraph', NULL, '2026-03-24', '2026-03-25', 'uploads/events/approval_1774330944_69c22440b5f96.png', NULL, 'LIVE', 1, '2026-03-24 05:42:24', '2026-03-30 04:16:46'),
+(8, 'EVT-008', 'IDEATION_WORKSHOP', 'AIDS', '3', 2, 2, 'FIVE DAYS WORKSHOP ON FROM IDEA TO IOT-THE DESIGN THINKING APPROACH', 'IDEATION WORK SHOP ON RASPBERRY PI ', 'REALISTIC DOCUMENTARY ANIMATION STYLE\n\nCaptured like a real university documentary film crew following students inside an engineering college laboratory.\n\nNatural human movement.\n\nAuthentic Indian engineering students.\n\nReal South Indian college atmosphere.\n\nNatural walking speed.\n\nSubtle body movement.\n\nRealistic posture shifts.\n\nNatural hand gestures while speaking.\n\nOccasional eye blinking.\n\nMicro facial expressions.\n\nGenuine conversations between students.\n\nStudents naturally interacting with computers, prototypes, faculty members, and laboratory equipment.\n\nStudents looking at each other while talking instead of looking directly at the camera.\n\nNatural head movement.\n\nAuthentic classroom and laboratory behavior.\n\nSlight pauses during conversations.\n\nRealistic breathing motion.\n\nFaculty members naturally mentoring students.\n\nBackground students working on computers and engineering projects.\n\nReal laboratory activity.\n\nNo posing for the camera.\n\nNo corporate promotional behavior.\n\nNo dramatic acting.\n\nNo exaggerated facial expressions.\n\nNo robotic movement.\n\nNo mannequin-like motion.\n\nNo synchronized movements.\n\nNo artificial smiles.\n\nNo superhero-style walking.\n\nNo slow-motion hero shots.\n\nNo cinematic power poses.\n\nNo floating objects.\n\nNo science-fiction motion.\n\nNo unrealistic camera spins.\n\nNo excessive zoom effects.\n\nCamera behaves like a professional documentary operator.\n\nHandheld stabilized camera movement.\n\nSubtle camera sway.\n\nNatural tracking shots.\n\nGentle push-ins.\n\nRealistic focus transitions.\n\nDocumentary cinematography.\n\nNatural lighting variations from laboratory fixtures.\n\nAuthentic reflections and shadows.\n\nPhotorealistic movement.\n\nLooks like real footage recorded inside a university innovation laboratory.\n\nNetflix documentary quality.\n\nBBC educational documentary style.\n\nProfessional institutional showcase.\n\nMaximum realism.\n\nHuman realism priority.\n\nDocumentary realism priority.\n\nNo AI-generated look.\n', 'paragraph', NULL, 'paragraph', NULL, '2026-04-01', '2026-04-02', NULL, NULL, 'LIVE', 1, '2026-04-01 04:40:20', '2026-06-10 04:25:24'),
+(13, 'EVT-001', 'SKILLING_PROGRAMME', 'AIDS', '2', 2, 2, 'DUMMY EVENT', 'DUMMY DESCRIPTION', NULL, 'paragraph', NULL, 'paragraph', NULL, '2026-09-29', '2026-09-30', 'uploads/events/approval_1790694941_6abbd61d25b49.pdf', NULL, 'Registration Open', 1, '2026-09-29 15:15:41', '2026-09-29 15:30:26');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `event_awards`
+--
+
+CREATE TABLE `event_awards` (
+  `id` int(11) NOT NULL,
+  `event_id` int(11) DEFAULT NULL,
+  `award_type` enum('National','International') NOT NULL,
+  `award_name` varchar(255) NOT NULL,
+  `rank` varchar(255) NOT NULL,
+  `certificate_path` varchar(255) DEFAULT NULL,
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `event_awards`
+--
+
+INSERT INTO `event_awards` (`id`, `event_id`, `award_type`, `award_name`, `rank`, `certificate_path`, `created_at`) VALUES
+(1, NULL, 'National', 'Budding Engineering Innovation Award by NASSCOM', '1', 'uploads/awards/cert_69a5c9dda583f_1772472797.pdf', '2026-03-02 17:33:17');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `event_email_logs`
+--
+
+CREATE TABLE `event_email_logs` (
+  `id` bigint(20) NOT NULL,
+  `event_id` int(11) NOT NULL,
+  `student_id` bigint(20) NOT NULL,
+  `email` varchar(255) NOT NULL,
+  `status` enum('PENDING','SENT','FAILED','BOUNCED') DEFAULT 'PENDING',
+  `attempts` int(11) DEFAULT 0,
+  `last_error` text DEFAULT NULL,
+  `sent_at` datetime DEFAULT NULL,
+  `created_at` timestamp NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+
+--
+-- Dumping data for table `event_email_logs`
+--
+
+INSERT INTO `event_email_logs` (`id`, `event_id`, `student_id`, `email`, `status`, `attempts`, `last_error`, `sent_at`, `created_at`) VALUES
+(1, 13, 69, 'vh13872@velhightech.com', 'SENT', 2, NULL, '2026-09-29 17:58:32', '2026-09-29 15:31:32');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `event_evidenceil`
+--
+
+CREATE TABLE `event_evidenceil` (
+  `id` int(11) NOT NULL,
+  `event_id` int(11) NOT NULL,
+  `category` varchar(100) NOT NULL,
+  `file_name` varchar(255) NOT NULL,
+  `file_path` varchar(255) NOT NULL,
+  `status` varchar(50) DEFAULT 'Uploaded',
+  `uploaded_at` timestamp NOT NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
+
+--
+-- Dumping data for table `event_evidenceil`
+--
+
+INSERT INTO `event_evidenceil` (`id`, `event_id`, `category`, `file_name`, `file_path`, `status`, `uploaded_at`) VALUES
+(16, 8, 'Sample Certificates', 'Certificate_SHANMUGAM_V_G.jpg', '1781065745_Certificate_SHANMUGAM_V_G.jpg', 'Uploaded', '2026-06-10 04:29:05'),
+(17, 8, 'Sample Certificates', 'Certificate_DINESH_M.jpg', '1781065754_Certificate_DINESH_M.jpg', 'Uploaded', '2026-06-10 04:29:14'),
+(18, 8, 'Bills Copy', 'Certificate_SHANMUGAM_V_G.jpg', '1781065819_Certificate_SHANMUGAM_V_G.jpg', 'Uploaded', '2026-06-10 04:30:19'),
+(19, 8, 'Bills Copy', 'Certificate_DINESH_M.jpg', '1781065827_Certificate_DINESH_M.jpg', 'Uploaded', '2026-06-10 04:30:27'),
+(20, 8, 'Event Photos', 'Certificate_SHANMUGAM_V_G.jpg', '1781065886_Certificate_SHANMUGAM_V_G.jpg', 'Uploaded', '2026-06-10 04:31:26'),
+(21, 8, 'Event Photos', 'Certificate_DINESH_M.jpg', '1781065893_Certificate_DINESH_M.jpg', 'Uploaded', '2026-06-10 04:31:33');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `event_expensesil`
+--
+
+CREATE TABLE `event_expensesil` (
+  `id` int(11) NOT NULL,
+  `event_id` int(11) NOT NULL,
+  `category` varchar(100) NOT NULL,
+  `description` text DEFAULT NULL,
+  `amount` decimal(10,2) NOT NULL,
+  `quantity` int(11) DEFAULT 1,
+  `remarks` text DEFAULT NULL,
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
+  `bill_no` varchar(255) DEFAULT '',
+  `expense_date` varchar(255) DEFAULT ''
+) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
+
+--
+-- Dumping data for table `event_expensesil`
+--
+
+INSERT INTO `event_expensesil` (`id`, `event_id`, `category`, `description`, `amount`, `quantity`, `remarks`, `created_at`, `bill_no`, `expense_date`) VALUES
+(2, 8, 'Expense', 'DUMMY EXPENDITURE', '100.00', 6, '', '2026-06-10 04:27:07', '12', '2026-06-10'),
+(3, 8, 'Expense', 'DUMMY EXPENDITURE 1', '566.00', 1, '', '2026-06-10 04:27:07', '123', '2026-06-10'),
+(4, 8, 'Expense', 'DUMMY EXPENDITURE 2', '344.00', 4, '', '2026-06-10 04:27:07', '1234', '2026-06-10');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `event_registration_tokens`
+--
+
+CREATE TABLE `event_registration_tokens` (
+  `id` bigint(20) NOT NULL,
+  `event_id` int(11) NOT NULL,
+  `student_id` bigint(20) NOT NULL,
+  `token_hash` varchar(64) NOT NULL,
+  `used_at` datetime DEFAULT NULL,
+  `expires_at` datetime DEFAULT NULL,
+  `created_at` timestamp NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+
+--
+-- Dumping data for table `event_registration_tokens`
+--
+
+INSERT INTO `event_registration_tokens` (`id`, `event_id`, `student_id`, `token_hash`, `used_at`, `expires_at`, `created_at`) VALUES
+(1, 13, 69, '1ff076752240b69e20e1d28dd81a3d20681bd16308bdb8d94225b7cc879b8d4e', NULL, '2026-10-06 17:56:40', '2026-09-29 15:56:40'),
+(2, 13, 69, '35425d0dd45c804d49af1f0ec1dc8dda80daf8c1e5d0b31db6e0594389f8666c', '2026-09-29 17:59:07', '2026-10-06 17:58:31', '2026-09-29 15:58:31');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `facultiesil`
+--
+
+CREATE TABLE `facultiesil` (
+  `id` bigint(20) NOT NULL,
+  `name` varchar(255) NOT NULL,
+  `email` varchar(255) NOT NULL,
+  `hts_id` varchar(50) NOT NULL,
+  `department_id` int(11) DEFAULT NULL,
+  `mobile_number` varchar(20) DEFAULT NULL,
+  `password_hash` varchar(255) DEFAULT NULL,
+  `password_updated_at` datetime DEFAULT NULL,
+  `is_first_login` tinyint(1) DEFAULT 1,
+  `is_active` tinyint(1) DEFAULT 1,
+  `created_at` timestamp NULL DEFAULT current_timestamp(),
+  `profile_photo` varchar(255) DEFAULT NULL,
+  `dob` date DEFAULT NULL,
+  `section` varchar(10) DEFAULT NULL,
+  `resume_link` varchar(255) DEFAULT NULL,
+  `github_link` varchar(255) DEFAULT NULL,
+  `linkedin_link` varchar(255) DEFAULT NULL,
+  `portfolio_link` varchar(255) DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `facultiesil`
+--
+
+INSERT INTO `facultiesil` (`id`, `name`, `email`, `hts_id`, `department_id`, `mobile_number`, `password_hash`, `password_updated_at`, `is_first_login`, `is_active`, `created_at`, `profile_photo`, `dob`, `section`, `resume_link`, `github_link`, `linkedin_link`, `portfolio_link`, `updated_at`) VALUES
+(1, 'RAGUL JANA', 'ragulrepto2028@gmail.com', 'HTS13872', 3, '8610229293', '$2y$10$3hKLM1kaZ5y.Wb3b8P8lyusV.LBnPNTn1YUsva6zX1/z6m/9nsgHS', NULL, 0, 1, '2026-06-09 11:26:57', NULL, NULL, NULL, NULL, NULL, NULL, NULL, '2026-06-09 11:26:57'),
+(2, 'ABARNA', 'abarna.a@velhightech.com', 'HTS628', 5, '8056955300', '$2y$10$pAEteb1oRFd4hNGb7J6Pt.YI2uWAYV3fQ9p3WPpDfPw2XpcVIv34y', NULL, 0, 1, '2026-06-19 08:51:30', NULL, NULL, NULL, NULL, NULL, NULL, NULL, '2026-06-19 08:51:30'),
+(3, 'MAHALAKSHMI K', 'mahalakshmi.k@velhightech.com', 'HTS1489', 1, '9976572808', '$2y$10$MGz/0jeR112XLQVl6Mizg.QY5pe6FbVWG6GSWIhdcB6hhAPu29UHa', NULL, 0, 1, '2026-06-19 09:23:00', NULL, NULL, NULL, NULL, NULL, NULL, NULL, '2026-06-19 09:23:00');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `feedbackil`
+--
+
+CREATE TABLE `feedbackil` (
+  `id` int(11) NOT NULL,
+  `event_id` int(11) NOT NULL,
+  `student_id` bigint(20) NOT NULL,
+  `user_type` enum('INSTITUTIONAL','SCHOOL') DEFAULT 'INSTITUTIONAL',
+  `rating` int(11) DEFAULT NULL CHECK (`rating` between 1 and 5),
+  `comments` text DEFAULT NULL,
+  `submitted_at` timestamp NOT NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
+
+--
+-- Dumping data for table `feedbackil`
+--
+
+INSERT INTO `feedbackil` (`id`, `event_id`, `student_id`, `user_type`, `rating`, `comments`, `submitted_at`) VALUES
+(8, 5, 137, 'INSTITUTIONAL', 5, 'Q1 Clarity of Objectives: 5/5\nQ2 Overall Quality: 5/5\nQ3 Topic Relevance: 5/5\nQ4 Resource Person: 5/5\nQ5 Hands-on Sessions: 5/5\nQ6 Organization Flow: 5/5\nQ7 Computation Confidence: 5/5\nQ8 Simulation Confidence: 5/5\nQ9 Would Recommend: Yes\nQ10 Overall Usefulness: 5/5\n\nComments: Nothing\n', '2026-03-30 09:25:22'),
+(9, 5, 164, 'INSTITUTIONAL', 4, 'Q1 Clarity of Objectives: 4/5\nQ2 Overall Quality: 4/5\nQ3 Topic Relevance: 5/5\nQ4 Resource Person: 4/5\nQ5 Hands-on Sessions: 5/5\nQ6 Organization Flow: 4/5\nQ7 Computation Confidence: 5/5\nQ8 Simulation Confidence: 5/5\nQ9 Would Recommend: Maybe\nQ10 Overall Usefulness: 4/5\n\nComments: Nil\n', '2026-03-30 09:25:31'),
+(10, 5, 141, 'INSTITUTIONAL', 4, 'Q1 Clarity of Objectives: 4/5\nQ2 Overall Quality: 4/5\nQ3 Topic Relevance: 4/5\nQ4 Resource Person: 4/5\nQ5 Hands-on Sessions: 4/5\nQ6 Organization Flow: 4/5\nQ7 Computation Confidence: 4/5\nQ8 Simulation Confidence: 4/5\nQ9 Would Recommend: Maybe\nQ10 Overall Usefulness: 4/5\n\nComments: \n', '2026-03-30 09:25:43'),
+(11, 5, 148, 'INSTITUTIONAL', 5, 'Q1 Clarity of Objectives: 5/5\nQ2 Overall Quality: 5/5\nQ3 Topic Relevance: 5/5\nQ4 Resource Person: 5/5\nQ5 Hands-on Sessions: 5/5\nQ6 Organization Flow: 5/5\nQ7 Computation Confidence: 5/5\nQ8 Simulation Confidence: 5/5\nQ9 Would Recommend: Yes\nQ10 Overall Usefulness: 5/5\n\nComments: Provide extra labs\n', '2026-03-30 09:25:54'),
+(12, 5, 151, 'INSTITUTIONAL', 4, 'Q1 Clarity of Objectives: 4/5\nQ2 Overall Quality: 4/5\nQ3 Topic Relevance: 4/5\nQ4 Resource Person: 4/5\nQ5 Hands-on Sessions: 5/5\nQ6 Organization Flow: 4/5\nQ7 Computation Confidence: 4/5\nQ8 Simulation Confidence: 4/5\nQ9 Would Recommend: Yes\nQ10 Overall Usefulness: 4/5\n\nComments: .\n', '2026-03-30 09:26:00'),
+(13, 5, 196, 'INSTITUTIONAL', 5, 'Q1 Clarity of Objectives: 5/5\nQ2 Overall Quality: 5/5\nQ3 Topic Relevance: 5/5\nQ4 Resource Person: 5/5\nQ5 Hands-on Sessions: 5/5\nQ6 Organization Flow: 5/5\nQ7 Computation Confidence: 5/5\nQ8 Simulation Confidence: 5/5\nQ9 Would Recommend: Maybe\nQ10 Overall Usefulness: 5/5\n\nComments: Good \n', '2026-03-30 09:26:04'),
+(14, 5, 152, 'INSTITUTIONAL', 4, 'Q1 Clarity of Objectives: 5/5\nQ2 Overall Quality: 4/5\nQ3 Topic Relevance: 4/5\nQ4 Resource Person: 5/5\nQ5 Hands-on Sessions: 5/5\nQ6 Organization Flow: 4/5\nQ7 Computation Confidence: 4/5\nQ8 Simulation Confidence: 4/5\nQ9 Would Recommend: Maybe\nQ10 Overall Usefulness: 4/5\n\nComments: \n', '2026-03-30 09:26:08'),
+(15, 5, 158, 'INSTITUTIONAL', 5, 'Q1 Clarity of Objectives: 5/5\nQ2 Overall Quality: 5/5\nQ3 Topic Relevance: 5/5\nQ4 Resource Person: 5/5\nQ5 Hands-on Sessions: 5/5\nQ6 Organization Flow: 5/5\nQ7 Computation Confidence: 5/5\nQ8 Simulation Confidence: 5/5\nQ9 Would Recommend: Yes\nQ10 Overall Usefulness: 5/5\n\nComments: \n', '2026-03-30 09:26:08'),
+(16, 5, 149, 'INSTITUTIONAL', 5, 'Q1 Clarity of Objectives: 5/5\nQ2 Overall Quality: 5/5\nQ3 Topic Relevance: 5/5\nQ4 Resource Person: 5/5\nQ5 Hands-on Sessions: 5/5\nQ6 Organization Flow: 5/5\nQ7 Computation Confidence: 5/5\nQ8 Simulation Confidence: 5/5\nQ9 Would Recommend: Yes\nQ10 Overall Usefulness: 5/5\n\nComments: - \n', '2026-03-30 09:26:46'),
+(17, 5, 143, 'INSTITUTIONAL', 4, 'Q1 Clarity of Objectives: 4/5\nQ2 Overall Quality: 4/5\nQ3 Topic Relevance: 3/5\nQ4 Resource Person: 4/5\nQ5 Hands-on Sessions: 3/5\nQ6 Organization Flow: 3/5\nQ7 Computation Confidence: 4/5\nQ8 Simulation Confidence: 3/5\nQ9 Would Recommend: Maybe\nQ10 Overall Usefulness: 3/5\n\nComments: \n', '2026-03-30 09:26:50'),
+(18, 5, 156, 'INSTITUTIONAL', 5, 'Q1 Clarity of Objectives: 5/5\nQ2 Overall Quality: 5/5\nQ3 Topic Relevance: 5/5\nQ4 Resource Person: 5/5\nQ5 Hands-on Sessions: 5/5\nQ6 Organization Flow: 5/5\nQ7 Computation Confidence: 5/5\nQ8 Simulation Confidence: 5/5\nQ9 Would Recommend: Yes\nQ10 Overall Usefulness: 5/5\n\nComments: _\n', '2026-03-30 09:26:58'),
+(19, 5, 166, 'INSTITUTIONAL', 5, 'Q1 Clarity of Objectives: 5/5\nQ2 Overall Quality: 5/5\nQ3 Topic Relevance: 5/5\nQ4 Resource Person: 5/5\nQ5 Hands-on Sessions: 5/5\nQ6 Organization Flow: 5/5\nQ7 Computation Confidence: 5/5\nQ8 Simulation Confidence: 5/5\nQ9 Would Recommend: Yes\nQ10 Overall Usefulness: 5/5\n\nComments: \n', '2026-03-30 09:27:26'),
+(20, 5, 153, 'INSTITUTIONAL', 5, 'Q1 Clarity of Objectives: 5/5\nQ2 Overall Quality: 5/5\nQ3 Topic Relevance: 4/5\nQ4 Resource Person: 5/5\nQ5 Hands-on Sessions: 5/5\nQ6 Organization Flow: 5/5\nQ7 Computation Confidence: 5/5\nQ8 Simulation Confidence: 5/5\nQ9 Would Recommend: Yes\nQ10 Overall Usefulness: 5/5\n\nComments: \n', '2026-03-30 09:27:06'),
+(21, 5, 144, 'INSTITUTIONAL', 4, 'Q1 Clarity of Objectives: 4/5\nQ2 Overall Quality: 4/5\nQ3 Topic Relevance: 4/5\nQ4 Resource Person: 4/5\nQ5 Hands-on Sessions: 4/5\nQ6 Organization Flow: 4/5\nQ7 Computation Confidence: 3/5\nQ8 Simulation Confidence: 3/5\nQ9 Would Recommend: Maybe\nQ10 Overall Usefulness: 4/5\n\nComments: \n', '2026-03-30 09:27:17'),
+(23, 5, 150, 'INSTITUTIONAL', 4, 'Q1 Clarity of Objectives: 4/5\nQ2 Overall Quality: 4/5\nQ3 Topic Relevance: 4/5\nQ4 Resource Person: 5/5\nQ5 Hands-on Sessions: 5/5\nQ6 Organization Flow: 5/5\nQ7 Computation Confidence: 4/5\nQ8 Simulation Confidence: 5/5\nQ9 Would Recommend: Maybe\nQ10 Overall Usefulness: 5/5\n\nComments: Good\n', '2026-03-30 09:28:03'),
+(24, 5, 157, 'INSTITUTIONAL', 5, 'Q1 Clarity of Objectives: 5/5\nQ2 Overall Quality: 5/5\nQ3 Topic Relevance: 5/5\nQ4 Resource Person: 5/5\nQ5 Hands-on Sessions: 5/5\nQ6 Organization Flow: 5/5\nQ7 Computation Confidence: 5/5\nQ8 Simulation Confidence: 5/5\nQ9 Would Recommend: Yes\nQ10 Overall Usefulness: 5/5\n\nComments: Good session. Please provide AC /fan and extra Labs\n', '2026-03-30 09:28:44'),
+(25, 5, 165, 'INSTITUTIONAL', 4, 'Q1 Clarity of Objectives: 5/5\nQ2 Overall Quality: 4/5\nQ3 Topic Relevance: 5/5\nQ4 Resource Person: 5/5\nQ5 Hands-on Sessions: 4/5\nQ6 Organization Flow: 5/5\nQ7 Computation Confidence: 5/5\nQ8 Simulation Confidence: 4/5\nQ9 Would Recommend: Yes\nQ10 Overall Usefulness: 5/5\n\nComments: I liked the equipments installed in this Laboratory \r\nThe real time execution of experiments was so engaging \r\n\r\nI would like to suggest improving the software (Thonny)\r\nMore experiments on Iot cum Automation.\n', '2026-03-30 09:28:46'),
+(26, 5, 142, 'INSTITUTIONAL', 4, 'Q1 Clarity of Objectives: 5/5\nQ2 Overall Quality: 4/5\nQ3 Topic Relevance: 4/5\nQ4 Resource Person: 4/5\nQ5 Hands-on Sessions: 4/5\nQ6 Organization Flow: 3/5\nQ7 Computation Confidence: 4/5\nQ8 Simulation Confidence: 4/5\nQ9 Would Recommend: Maybe\nQ10 Overall Usefulness: 3/5\n\nComments: Nah\n', '2026-03-30 09:29:16'),
+(27, 5, 154, 'INSTITUTIONAL', 5, 'Q1 Clarity of Objectives: 5/5\nQ2 Overall Quality: 5/5\nQ3 Topic Relevance: 5/5\nQ4 Resource Person: 5/5\nQ5 Hands-on Sessions: 5/5\nQ6 Organization Flow: 5/5\nQ7 Computation Confidence: 5/5\nQ8 Simulation Confidence: 5/5\nQ9 Would Recommend: Yes\nQ10 Overall Usefulness: 5/5\n\nComments: \n', '2026-03-30 09:29:39'),
+(28, 5, 140, 'INSTITUTIONAL', 5, 'Q1 Clarity of Objectives: 5/5\nQ2 Overall Quality: 5/5\nQ3 Topic Relevance: 5/5\nQ4 Resource Person: 5/5\nQ5 Hands-on Sessions: 5/5\nQ6 Organization Flow: 5/5\nQ7 Computation Confidence: 5/5\nQ8 Simulation Confidence: 5/5\nQ9 Would Recommend: Yes\nQ10 Overall Usefulness: 5/5\n\nComments: Liked the way of teaching \n', '2026-03-30 09:29:53'),
+(29, 5, 138, 'INSTITUTIONAL', 4, 'Q1 Clarity of Objectives: 4/5\nQ2 Overall Quality: 4/5\nQ3 Topic Relevance: 4/5\nQ4 Resource Person: 4/5\nQ5 Hands-on Sessions: 4/5\nQ6 Organization Flow: 4/5\nQ7 Computation Confidence: 4/5\nQ8 Simulation Confidence: 4/5\nQ9 Would Recommend: Yes\nQ10 Overall Usefulness: 4/5\n\nComments: \n', '2026-03-30 09:35:17'),
+(30, 5, 163, 'INSTITUTIONAL', 5, 'Q1 Clarity of Objectives: 5/5\nQ2 Overall Quality: 5/5\nQ3 Topic Relevance: 5/5\nQ4 Resource Person: 5/5\nQ5 Hands-on Sessions: 5/5\nQ6 Organization Flow: 5/5\nQ7 Computation Confidence: 5/5\nQ8 Simulation Confidence: 5/5\nQ9 Would Recommend: Yes\nQ10 Overall Usefulness: 5/5\n\nComments: \n', '2026-03-30 09:37:11'),
+(32, 5, 161, 'INSTITUTIONAL', 5, 'Q1 Clarity of Objectives: 5/5\nQ2 Overall Quality: 5/5\nQ3 Topic Relevance: 5/5\nQ4 Resource Person: 4/5\nQ5 Hands-on Sessions: 5/5\nQ6 Organization Flow: 5/5\nQ7 Computation Confidence: 5/5\nQ8 Simulation Confidence: 5/5\nQ9 Would Recommend: Yes\nQ10 Overall Usefulness: 5/5\n\nComments: Nil\n', '2026-03-30 10:58:28'),
+(33, 5, 159, 'INSTITUTIONAL', 5, 'Q1 Clarity of Objectives: 5/5\nQ2 Overall Quality: 5/5\nQ3 Topic Relevance: 5/5\nQ4 Resource Person: 5/5\nQ5 Hands-on Sessions: 5/5\nQ6 Organization Flow: 5/5\nQ7 Computation Confidence: 5/5\nQ8 Simulation Confidence: 5/5\nQ9 Would Recommend: Yes\nQ10 Overall Usefulness: 5/5\n\nComments: No suggestion \n', '2026-04-02 05:00:01'),
+(34, 8, 173, 'INSTITUTIONAL', 5, 'Q1 Clarity of Objectives: 5/5\nQ2 Overall Quality: 5/5\nQ3 Topic Relevance: 5/5\nQ4 Resource Person: 5/5\nQ5 Hands-on Sessions: 5/5\nQ6 Organization Flow: 5/5\nQ7 Computation Confidence: 5/5\nQ8 Simulation Confidence: 5/5\nQ9 Would Recommend: Maybe\nQ10 Overall Usefulness: 5/5\n\nComments: \n', '2026-04-02 09:05:15'),
+(35, 8, 190, 'INSTITUTIONAL', 5, 'Q1 Clarity of Objectives: 5/5\nQ2 Overall Quality: 5/5\nQ3 Topic Relevance: 5/5\nQ4 Resource Person: 5/5\nQ5 Hands-on Sessions: 5/5\nQ6 Organization Flow: 5/5\nQ7 Computation Confidence: 5/5\nQ8 Simulation Confidence: 5/5\nQ9 Would Recommend: Maybe\nQ10 Overall Usefulness: 4/5\n\nComments: -\n', '2026-04-02 09:05:27'),
+(36, 8, 187, 'INSTITUTIONAL', 5, 'Q1 Clarity of Objectives: 5/5\nQ2 Overall Quality: 5/5\nQ3 Topic Relevance: 5/5\nQ4 Resource Person: 5/5\nQ5 Hands-on Sessions: 5/5\nQ6 Organization Flow: 5/5\nQ7 Computation Confidence: 5/5\nQ8 Simulation Confidence: 5/5\nQ9 Would Recommend: Maybe\nQ10 Overall Usefulness: 5/5\n\nComments: \n', '2026-04-02 09:05:40'),
+(37, 8, 188, 'INSTITUTIONAL', 5, 'Q1 Clarity of Objectives: 5/5\nQ2 Overall Quality: 5/5\nQ3 Topic Relevance: 5/5\nQ4 Resource Person: 5/5\nQ5 Hands-on Sessions: 5/5\nQ6 Organization Flow: 5/5\nQ7 Computation Confidence: 5/5\nQ8 Simulation Confidence: 5/5\nQ9 Would Recommend: Maybe\nQ10 Overall Usefulness: 5/5\n\nComments: Nice lab session.\n', '2026-04-02 09:06:03'),
+(38, 8, 183, 'INSTITUTIONAL', 5, 'Q1 Clarity of Objectives: 5/5\nQ2 Overall Quality: 5/5\nQ3 Topic Relevance: 5/5\nQ4 Resource Person: 5/5\nQ5 Hands-on Sessions: 5/5\nQ6 Organization Flow: 5/5\nQ7 Computation Confidence: 5/5\nQ8 Simulation Confidence: 5/5\nQ9 Would Recommend: Yes\nQ10 Overall Usefulness: 5/5\n\nComments: \n', '2026-04-02 09:06:09'),
+(39, 8, 179, 'INSTITUTIONAL', 5, 'Q1 Clarity of Objectives: 5/5\nQ2 Overall Quality: 5/5\nQ3 Topic Relevance: 5/5\nQ4 Resource Person: 5/5\nQ5 Hands-on Sessions: 5/5\nQ6 Organization Flow: 5/5\nQ7 Computation Confidence: 4/5\nQ8 Simulation Confidence: 5/5\nQ9 Would Recommend: Yes\nQ10 Overall Usefulness: 5/5\n\nComments: \n', '2026-04-02 09:06:13'),
+(40, 8, 189, 'INSTITUTIONAL', 5, 'Q1 Clarity of Objectives: 5/5\nQ2 Overall Quality: 5/5\nQ3 Topic Relevance: 5/5\nQ4 Resource Person: 5/5\nQ5 Hands-on Sessions: 5/5\nQ6 Organization Flow: 5/5\nQ7 Computation Confidence: 5/5\nQ8 Simulation Confidence: 5/5\nQ9 Would Recommend: Yes\nQ10 Overall Usefulness: 5/5\n\nComments: \n', '2026-04-02 09:06:14'),
+(41, 8, 178, 'INSTITUTIONAL', 5, 'Q1 Clarity of Objectives: 5/5\nQ2 Overall Quality: 5/5\nQ3 Topic Relevance: 5/5\nQ4 Resource Person: 5/5\nQ5 Hands-on Sessions: 5/5\nQ6 Organization Flow: 5/5\nQ7 Computation Confidence: 5/5\nQ8 Simulation Confidence: 5/5\nQ9 Would Recommend: Yes\nQ10 Overall Usefulness: 5/5\n\nComments: \n', '2026-04-02 09:06:16'),
+(42, 8, 176, 'INSTITUTIONAL', 4, 'Q1 Clarity of Objectives: 4/5\nQ2 Overall Quality: 4/5\nQ3 Topic Relevance: 4/5\nQ4 Resource Person: 5/5\nQ5 Hands-on Sessions: 4/5\nQ6 Organization Flow: 5/5\nQ7 Computation Confidence: 4/5\nQ8 Simulation Confidence: 5/5\nQ9 Would Recommend: Yes\nQ10 Overall Usefulness: 5/5\n\nComments: The way he explained I like the most\n', '2026-04-02 09:06:28'),
+(43, 8, 177, 'INSTITUTIONAL', 5, 'Q1 Clarity of Objectives: 5/5\nQ2 Overall Quality: 5/5\nQ3 Topic Relevance: 5/5\nQ4 Resource Person: 5/5\nQ5 Hands-on Sessions: 4/5\nQ6 Organization Flow: 5/5\nQ7 Computation Confidence: 4/5\nQ8 Simulation Confidence: 5/5\nQ9 Would Recommend: Yes\nQ10 Overall Usefulness: 5/5\n\nComments: It was good\n', '2026-04-02 09:06:29'),
+(44, 8, 182, 'INSTITUTIONAL', 5, 'Q1 Clarity of Objectives: 5/5\nQ2 Overall Quality: 5/5\nQ3 Topic Relevance: 5/5\nQ4 Resource Person: 5/5\nQ5 Hands-on Sessions: 5/5\nQ6 Organization Flow: 5/5\nQ7 Computation Confidence: 5/5\nQ8 Simulation Confidence: 5/5\nQ9 Would Recommend: Yes\nQ10 Overall Usefulness: 5/5\n\nComments: \n', '2026-04-02 09:06:30'),
+(45, 8, 193, 'INSTITUTIONAL', 5, 'Q1 Clarity of Objectives: 5/5\nQ2 Overall Quality: 5/5\nQ3 Topic Relevance: 5/5\nQ4 Resource Person: 5/5\nQ5 Hands-on Sessions: 5/5\nQ6 Organization Flow: 5/5\nQ7 Computation Confidence: 5/5\nQ8 Simulation Confidence: 5/5\nQ9 Would Recommend: Yes\nQ10 Overall Usefulness: 5/5\n\nComments:    \n', '2026-04-02 09:06:39'),
+(46, 8, 168, 'INSTITUTIONAL', 5, 'Q1 Clarity of Objectives: 5/5\nQ2 Overall Quality: 5/5\nQ3 Topic Relevance: 5/5\nQ4 Resource Person: 5/5\nQ5 Hands-on Sessions: 5/5\nQ6 Organization Flow: 5/5\nQ7 Computation Confidence: 5/5\nQ8 Simulation Confidence: 5/5\nQ9 Would Recommend: Yes\nQ10 Overall Usefulness: 5/5\n\nComments: \n', '2026-04-02 09:06:45'),
+(47, 8, 194, 'INSTITUTIONAL', 5, 'Q1 Clarity of Objectives: 5/5\nQ2 Overall Quality: 5/5\nQ3 Topic Relevance: 5/5\nQ4 Resource Person: 5/5\nQ5 Hands-on Sessions: 5/5\nQ6 Organization Flow: 5/5\nQ7 Computation Confidence: 5/5\nQ8 Simulation Confidence: 5/5\nQ9 Would Recommend: Maybe\nQ10 Overall Usefulness: 5/5\n\nComments: -\n', '2026-04-02 09:06:45'),
+(48, 8, 184, 'INSTITUTIONAL', 5, 'Q1 Clarity of Objectives: 5/5\nQ2 Overall Quality: 5/5\nQ3 Topic Relevance: 5/5\nQ4 Resource Person: 5/5\nQ5 Hands-on Sessions: 5/5\nQ6 Organization Flow: 5/5\nQ7 Computation Confidence: 5/5\nQ8 Simulation Confidence: 5/5\nQ9 Would Recommend: Maybe\nQ10 Overall Usefulness: 5/5\n\nComments:  good \n', '2026-04-02 09:06:45'),
+(49, 8, 197, 'INSTITUTIONAL', 5, 'Q1 Clarity of Objectives: 5/5\nQ2 Overall Quality: 5/5\nQ3 Topic Relevance: 5/5\nQ4 Resource Person: 5/5\nQ5 Hands-on Sessions: 5/5\nQ6 Organization Flow: 5/5\nQ7 Computation Confidence: 5/5\nQ8 Simulation Confidence: 5/5\nQ9 Would Recommend: Yes\nQ10 Overall Usefulness: 5/5\n\nComments: \n', '2026-04-02 09:06:46'),
+(50, 8, 169, 'INSTITUTIONAL', 5, 'Q1 Clarity of Objectives: 5/5\nQ2 Overall Quality: 5/5\nQ3 Topic Relevance: 5/5\nQ4 Resource Person: 5/5\nQ5 Hands-on Sessions: 5/5\nQ6 Organization Flow: 5/5\nQ7 Computation Confidence: 5/5\nQ8 Simulation Confidence: 5/5\nQ9 Would Recommend: Yes\nQ10 Overall Usefulness: 5/5\n\nComments: Very nice and informative session \n', '2026-04-02 09:07:02'),
+(51, 8, 171, 'INSTITUTIONAL', 4, 'Q1 Clarity of Objectives: 5/5\nQ2 Overall Quality: 4/5\nQ3 Topic Relevance: 5/5\nQ4 Resource Person: 5/5\nQ5 Hands-on Sessions: 5/5\nQ6 Organization Flow: 5/5\nQ7 Computation Confidence: 5/5\nQ8 Simulation Confidence: 5/5\nQ9 Would Recommend: Maybe\nQ10 Overall Usefulness: 5/5\n\nComments: The overall session is Good\n', '2026-04-02 09:07:04'),
+(52, 8, 180, 'INSTITUTIONAL', 5, 'Q1 Clarity of Objectives: 5/5\nQ2 Overall Quality: 5/5\nQ3 Topic Relevance: 5/5\nQ4 Resource Person: 5/5\nQ5 Hands-on Sessions: 5/5\nQ6 Organization Flow: 5/5\nQ7 Computation Confidence: 5/5\nQ8 Simulation Confidence: 5/5\nQ9 Would Recommend: Yes\nQ10 Overall Usefulness: 5/5\n\nComments: Overall the session was good \n', '2026-04-02 09:07:09'),
+(53, 8, 181, 'INSTITUTIONAL', 5, 'Q1 Clarity of Objectives: 5/5\nQ2 Overall Quality: 5/5\nQ3 Topic Relevance: 5/5\nQ4 Resource Person: 5/5\nQ5 Hands-on Sessions: 5/5\nQ6 Organization Flow: 5/5\nQ7 Computation Confidence: 5/5\nQ8 Simulation Confidence: 5/5\nQ9 Would Recommend: Yes\nQ10 Overall Usefulness: 5/5\n\nComments: The way of explaining the concept was good \n', '2026-04-02 09:07:16'),
+(54, 8, 186, 'INSTITUTIONAL', 5, 'Q1 Clarity of Objectives: 5/5\nQ2 Overall Quality: 5/5\nQ3 Topic Relevance: 5/5\nQ4 Resource Person: 5/5\nQ5 Hands-on Sessions: 5/5\nQ6 Organization Flow: 5/5\nQ7 Computation Confidence: 5/5\nQ8 Simulation Confidence: 5/5\nQ9 Would Recommend: Yes\nQ10 Overall Usefulness: 5/5\n\nComments: Easy and understandable teaching\n', '2026-04-02 09:07:18'),
+(55, 8, 195, 'INSTITUTIONAL', 5, 'Q1 Clarity of Objectives: 5/5\nQ2 Overall Quality: 5/5\nQ3 Topic Relevance: 5/5\nQ4 Resource Person: 5/5\nQ5 Hands-on Sessions: 5/5\nQ6 Organization Flow: 5/5\nQ7 Computation Confidence: 5/5\nQ8 Simulation Confidence: 5/5\nQ9 Would Recommend: Yes\nQ10 Overall Usefulness: 5/5\n\nComments: Overall the session was very good \n', '2026-04-02 09:07:19'),
+(56, 8, 174, 'INSTITUTIONAL', 5, 'Q1 Clarity of Objectives: 5/5\nQ2 Overall Quality: 5/5\nQ3 Topic Relevance: 5/5\nQ4 Resource Person: 5/5\nQ5 Hands-on Sessions: 5/5\nQ6 Organization Flow: 5/5\nQ7 Computation Confidence: 5/5\nQ8 Simulation Confidence: 5/5\nQ9 Would Recommend: Yes\nQ10 Overall Usefulness: 5/5\n\nComments: \n', '2026-04-02 09:07:33'),
+(57, 8, 172, 'INSTITUTIONAL', 5, 'Q1 Clarity of Objectives: 5/5\nQ2 Overall Quality: 5/5\nQ3 Topic Relevance: 5/5\nQ4 Resource Person: 5/5\nQ5 Hands-on Sessions: 5/5\nQ6 Organization Flow: 5/5\nQ7 Computation Confidence: 5/5\nQ8 Simulation Confidence: 5/5\nQ9 Would Recommend: Yes\nQ10 Overall Usefulness: 5/5\n\nComments: I loved the way sir gave ideas about the knowledge along with the program.\n', '2026-04-02 09:07:41'),
+(58, 8, 175, 'INSTITUTIONAL', 5, 'Q1 Clarity of Objectives: 5/5\nQ2 Overall Quality: 5/5\nQ3 Topic Relevance: 5/5\nQ4 Resource Person: 5/5\nQ5 Hands-on Sessions: 5/5\nQ6 Organization Flow: 5/5\nQ7 Computation Confidence: 5/5\nQ8 Simulation Confidence: 5/5\nQ9 Would Recommend: Yes\nQ10 Overall Usefulness: 5/5\n\nComments:  \n', '2026-04-02 09:07:55'),
+(59, 8, 170, 'INSTITUTIONAL', 4, 'Q1 Clarity of Objectives: 4/5\nQ2 Overall Quality: 4/5\nQ3 Topic Relevance: 5/5\nQ4 Resource Person: 5/5\nQ5 Hands-on Sessions: 5/5\nQ6 Organization Flow: 5/5\nQ7 Computation Confidence: 4/5\nQ8 Simulation Confidence: 4/5\nQ9 Would Recommend: Yes\nQ10 Overall Usefulness: 4/5\n\nComments: Nil \n', '2026-04-02 09:12:33'),
+(60, 8, 196, 'INSTITUTIONAL', 5, 'Q1 Clarity of Objectives: 5/5\nQ2 Overall Quality: 5/5\nQ3 Topic Relevance: 5/5\nQ4 Resource Person: 5/5\nQ5 Hands-on Sessions: 5/5\nQ6 Organization Flow: 5/5\nQ7 Computation Confidence: 5/5\nQ8 Simulation Confidence: 5/5\nQ9 Would Recommend: Yes\nQ10 Overall Usefulness: 5/5\n\nComments: \n', '2026-04-02 09:13:18'),
+(61, 8, 192, 'INSTITUTIONAL', 5, 'Q1 Clarity of Objectives: 5/5\nQ2 Overall Quality: 5/5\nQ3 Topic Relevance: 5/5\nQ4 Resource Person: 5/5\nQ5 Hands-on Sessions: 5/5\nQ6 Organization Flow: 5/5\nQ7 Computation Confidence: 5/5\nQ8 Simulation Confidence: 5/5\nQ9 Would Recommend: Yes\nQ10 Overall Usefulness: 5/5\n\nComments: Nice interaction session \n', '2026-04-02 09:13:24'),
+(63, 8, 69, 'INSTITUTIONAL', 5, 'Q1 Clarity of Objectives: 4/5\nQ2 Overall Quality: 5/5\nQ3 Topic Relevance: 4/5\nQ4 Resource Person: 5/5\nQ5 Hands-on Sessions: 4/5\nQ6 Organization Flow: 4/5\nQ7 Computation Confidence: 5/5\nQ8 Simulation Confidence: 5/5\nQ9 Would Recommend: Maybe\nQ10 Overall Usefulness: 5/5\n\nComments: DUMMY  COMMENTS\n', '2026-06-09 13:31:13');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `issued_certificatesil`
+--
+
+CREATE TABLE `issued_certificatesil` (
+  `id` int(11) NOT NULL,
+  `event_id` int(11) NOT NULL,
+  `student_id` bigint(20) NOT NULL,
+  `user_type` enum('INSTITUTIONAL','SCHOOL') DEFAULT 'INSTITUTIONAL',
+  `certificate_number` varchar(100) NOT NULL,
+  `issued_at` timestamp NOT NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
+
+--
+-- Dumping data for table `issued_certificatesil`
+--
+
+INSERT INTO `issued_certificatesil` (`id`, `event_id`, `student_id`, `user_type`, `certificate_number`, `issued_at`) VALUES
+(4, 5, 137, 'INSTITUTIONAL', 'VTHT-IDEA-2026-AA949400', '2026-03-30 11:35:44'),
+(5, 5, 138, 'INSTITUTIONAL', 'VTHT-IDEA-2026-2EF72835', '2026-03-30 11:35:44'),
+(6, 5, 140, 'INSTITUTIONAL', 'VTHT-IDEA-2026-0CCD2BB2', '2026-03-30 11:35:44'),
+(7, 5, 141, 'INSTITUTIONAL', 'VTHT-IDEA-2026-54B8BEDF', '2026-03-30 11:35:44'),
+(8, 5, 142, 'INSTITUTIONAL', 'VTHT-IDEA-2026-69EF5E56', '2026-03-30 11:35:44'),
+(9, 5, 143, 'INSTITUTIONAL', 'VTHT-IDEA-2026-BC8DAE98', '2026-03-30 11:35:44'),
+(10, 5, 144, 'INSTITUTIONAL', 'VTHT-IDEA-2026-86765907', '2026-03-30 11:35:44'),
+(11, 5, 148, 'INSTITUTIONAL', 'VTHT-IDEA-2026-726E46B4', '2026-03-30 11:35:44'),
+(12, 5, 149, 'INSTITUTIONAL', 'VTHT-IDEA-2026-D83B35D1', '2026-03-30 11:35:44'),
+(13, 5, 150, 'INSTITUTIONAL', 'VTHT-IDEA-2026-BC14CC0D', '2026-03-30 11:35:44'),
+(14, 5, 151, 'INSTITUTIONAL', 'VTHT-IDEA-2026-D6126035', '2026-03-30 11:35:44'),
+(15, 5, 152, 'INSTITUTIONAL', 'VTHT-IDEA-2026-9F915CA9', '2026-03-30 11:35:44'),
+(16, 5, 153, 'INSTITUTIONAL', 'VTHT-IDEA-2026-E1EB33C9', '2026-03-30 11:35:44'),
+(17, 5, 154, 'INSTITUTIONAL', 'VTHT-IDEA-2026-96DB5770', '2026-03-30 11:35:44'),
+(18, 5, 156, 'INSTITUTIONAL', 'VTHT-IDEA-2026-40393FA9', '2026-03-30 11:35:44'),
+(19, 5, 157, 'INSTITUTIONAL', 'VTHT-IDEA-2026-8E5279E7', '2026-03-30 11:35:44'),
+(20, 5, 158, 'INSTITUTIONAL', 'VTHT-IDEA-2026-0E1D9226', '2026-03-30 11:35:44'),
+(21, 5, 161, 'INSTITUTIONAL', 'VTHT-IDEA-2026-96CD9302', '2026-03-30 11:35:44'),
+(22, 5, 163, 'INSTITUTIONAL', 'VTHT-IDEA-2026-8F132CC9', '2026-03-30 11:35:44'),
+(23, 5, 164, 'INSTITUTIONAL', 'VTHT-IDEA-2026-6C82135A', '2026-03-30 11:35:44'),
+(24, 5, 165, 'INSTITUTIONAL', 'VTHT-IDEA-2026-37C5C8D3', '2026-03-30 11:35:44'),
+(25, 5, 166, 'INSTITUTIONAL', 'VTHT-IDEA-2026-F395DC9A', '2026-03-30 11:35:44'),
+(27, 8, 168, 'INSTITUTIONAL', 'VTHT-IDEA-2026-984B1412', '2026-04-08 08:16:30'),
+(28, 8, 169, 'INSTITUTIONAL', 'VTHT-IDEA-2026-156053A6', '2026-04-08 08:16:30'),
+(29, 8, 170, 'INSTITUTIONAL', 'VTHT-IDEA-2026-76FD19C3', '2026-04-08 08:16:30'),
+(30, 8, 171, 'INSTITUTIONAL', 'VTHT-IDEA-2026-C9345D4F', '2026-04-08 08:16:30'),
+(31, 8, 172, 'INSTITUTIONAL', 'VTHT-IDEA-2026-216FFA1A', '2026-04-08 08:16:30'),
+(32, 8, 173, 'INSTITUTIONAL', 'VTHT-IDEA-2026-1ABD8205', '2026-04-08 08:16:30'),
+(33, 8, 174, 'INSTITUTIONAL', 'VTHT-IDEA-2026-3D96A891', '2026-04-08 08:16:30'),
+(34, 8, 175, 'INSTITUTIONAL', 'VTHT-IDEA-2026-F1C79969', '2026-04-08 08:16:30'),
+(35, 8, 176, 'INSTITUTIONAL', 'VTHT-IDEA-2026-E0CA473F', '2026-04-08 08:16:30'),
+(36, 8, 177, 'INSTITUTIONAL', 'VTHT-IDEA-2026-C6EC7136', '2026-04-08 08:16:30'),
+(37, 8, 178, 'INSTITUTIONAL', 'VTHT-IDEA-2026-DB200BCC', '2026-04-08 08:16:30'),
+(38, 8, 179, 'INSTITUTIONAL', 'VTHT-IDEA-2026-145FD51A', '2026-04-08 08:16:30'),
+(39, 8, 180, 'INSTITUTIONAL', 'VTHT-IDEA-2026-4B06BC6C', '2026-04-08 08:16:30'),
+(40, 8, 181, 'INSTITUTIONAL', 'VTHT-IDEA-2026-29C77DBD', '2026-04-08 08:16:30'),
+(41, 8, 182, 'INSTITUTIONAL', 'VTHT-IDEA-2026-EF256C17', '2026-04-08 08:16:30'),
+(42, 8, 183, 'INSTITUTIONAL', 'VTHT-IDEA-2026-7BCD8F10', '2026-04-08 08:16:30'),
+(43, 8, 184, 'INSTITUTIONAL', 'VTHT-IDEA-2026-F4C2363A', '2026-04-08 08:16:30'),
+(44, 8, 186, 'INSTITUTIONAL', 'VTHT-IDEA-2026-2569E667', '2026-04-08 08:16:30'),
+(45, 8, 187, 'INSTITUTIONAL', 'VTHT-IDEA-2026-C6C831E0', '2026-04-08 08:16:30'),
+(46, 8, 188, 'INSTITUTIONAL', 'VTHT-IDEA-2026-34F6E0E6', '2026-04-08 08:16:30'),
+(47, 8, 189, 'INSTITUTIONAL', 'VTHT-IDEA-2026-1F1EF125', '2026-04-08 08:16:30'),
+(48, 8, 190, 'INSTITUTIONAL', 'VTHT-IDEA-2026-C215CADB', '2026-04-08 08:16:30'),
+(49, 8, 192, 'INSTITUTIONAL', 'VTHT-IDEA-2026-BD637EAF', '2026-04-08 08:16:30'),
+(50, 8, 193, 'INSTITUTIONAL', 'VTHT-IDEA-2026-6252D109', '2026-04-08 08:16:30'),
+(51, 8, 194, 'INSTITUTIONAL', 'VTHT-IDEA-2026-560E5496', '2026-04-08 08:16:30'),
+(52, 8, 195, 'INSTITUTIONAL', 'VTHT-IDEA-2026-C8FBA31D', '2026-04-08 08:16:30'),
+(53, 8, 196, 'INSTITUTIONAL', 'VTHT-IDEA-2026-2507C2F9', '2026-04-08 08:16:30'),
+(54, 8, 197, 'INSTITUTIONAL', 'VTHT-IDEA-2026-8A700FF8', '2026-04-08 08:16:30');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `lab_access_requestsil`
+--
+
+CREATE TABLE `lab_access_requestsil` (
+  `id` int(11) NOT NULL,
+  `student_id` int(11) NOT NULL,
+  `user_type` enum('INSTITUTIONAL','SCHOOL') DEFAULT 'INSTITUTIONAL',
+  `student_name` varchar(255) NOT NULL,
+  `vh_number` varchar(20) NOT NULL,
+  `dept_name` varchar(100) NOT NULL,
+  `academic_year` varchar(50) NOT NULL,
+  `mobile` varchar(15) NOT NULL,
+  `email` varchar(255) NOT NULL,
+  `project_title` varchar(255) NOT NULL,
+  `purpose` text NOT NULL,
+  `lab_type` varchar(100) NOT NULL,
+  `target_depts` text NOT NULL,
+  `start_time` datetime NOT NULL,
+  `end_time` datetime NOT NULL,
+  `team_members` text DEFAULT NULL,
+  `team_size` int(11) DEFAULT 1,
+  `has_faculty` tinyint(1) DEFAULT 0,
+  `faculty_name` varchar(255) DEFAULT NULL,
+  `supporting_doc` varchar(255) DEFAULT NULL,
+  `status` enum('Pending','Approved','Rejected') DEFAULT 'Pending',
+  `admin_remarks` text DEFAULT NULL,
+  `lab_room` varchar(255) DEFAULT NULL,
+  `supervisor` varchar(255) DEFAULT NULL,
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
+  `updated_at` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
+
+--
+-- Dumping data for table `lab_access_requestsil`
+--
+
+INSERT INTO `lab_access_requestsil` (`id`, `student_id`, `user_type`, `student_name`, `vh_number`, `dept_name`, `academic_year`, `mobile`, `email`, `project_title`, `purpose`, `lab_type`, `target_depts`, `start_time`, `end_time`, `team_members`, `team_size`, `has_faculty`, `faculty_name`, `supporting_doc`, `status`, `admin_remarks`, `lab_room`, `supervisor`, `created_at`, `updated_at`) VALUES
+(13, 69, 'INSTITUTIONAL', 'RAGUL N', 'VH13872', 'Artificial Intelligence and Data Science', '2 year', '8610229293', 'vh13872@velhightech.com', 'DUMMY PROJECT ', 'Allocated project access', 'Design Thinking Lab', 'Artificial Intelligence and Data Science', '2026-06-19 11:51:46', '2027-06-19 11:51:46', '[]', 1, 0, '', NULL, 'Approved', 'nil', '304', NULL, '2026-06-19 11:51:46', '2026-06-19 11:51:46'),
+(14, 69, 'INSTITUTIONAL', 'RAGUL N', 'VH13872', 'Artificial Intelligence and Data Science', '2 year', '8610229293', 'vh13872@velhightech.com', 'DUMMY PROJECT 1', 'Allocated project access', 'Antenna Design Lab', 'Artificial Intelligence and Data Science', '2026-06-19 13:08:07', '2027-06-19 13:08:07', '[]', 1, 0, '', NULL, 'Approved', 'NIL', '254', NULL, '2026-06-19 13:08:07', '2026-06-19 13:08:07');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `lab_equipmentil`
+--
+
+CREATE TABLE `lab_equipmentil` (
+  `id` int(11) NOT NULL,
+  `lab_id` int(11) NOT NULL,
+  `equipment_name` varchar(255) NOT NULL,
+  `equipment_image` varchar(255) DEFAULT NULL,
+  `equipment_description` text DEFAULT NULL,
+  `equipment_specifications` text DEFAULT NULL,
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `lab_masteril`
+--
+
+CREATE TABLE `lab_masteril` (
+  `id` int(11) NOT NULL,
+  `lab_name` varchar(255) NOT NULL,
+  `capacity` int(11) DEFAULT 30,
+  `icon_name` varchar(50) DEFAULT 'Monitor',
+  `status` enum('Available','Maintenance','Closed') DEFAULT 'Available',
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
+  `lab_description` text DEFAULT NULL,
+  `lab_cover_image` varchar(500) DEFAULT NULL,
+  `lab_category` varchar(100) DEFAULT 'Laboratory',
+  `equipment_count` int(11) DEFAULT 0
+) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
+
+--
+-- Dumping data for table `lab_masteril`
+--
+
+INSERT INTO `lab_masteril` (`id`, `lab_name`, `capacity`, `icon_name`, `status`, `created_at`, `lab_description`, `lab_cover_image`, `lab_category`, `equipment_count`) VALUES
+(1, 'Unmanned Aerial Vehicle Lab', 30, 'drone', 'Available', '2026-06-11 05:59:50', 'A cutting-edge facility dedicated to the design, development, and testing of unmanned aerial systems. Students gain hands-on experience in drone assembly, flight controller programming, autonomous navigation, and aerial data acquisition. Equipped with multi-rotor and fixed-wing platforms, FPV systems, telemetry tools, and a dedicated indoor flight cage for safe test flights. Covers applications in precision agriculture, surveillance, disaster management, and aerial mapping.', '/labs/uav_lab.jpg', 'Aerospace & Robotics', 25),
+(2, 'Immersive Technologies Lab', 30, 'vr-cardboard', 'Available', '2026-06-11 05:59:50', 'A state-of-the-art facility bridging the physical and digital worlds through Virtual Reality (VR), Augmented Reality (AR), and Mixed Reality (MR) technologies. Students explore immersive 3D design, interactive simulation, and spatial computing using industry-leading headsets including Meta Quest, Microsoft HoloLens, and AR smart glasses. The lab supports applications in engineering visualization, virtual prototyping, medical training simulations, architectural walkthroughs, and immersive educational experiences – preparing students for the metaverse-driven future of technology.', '/labs/immersive_technologies_lab.jpg', 'Extended Reality (XR)', 30),
+(3, 'Additive Manufacturing Lab', 30, 'print', 'Available', '2026-06-11 05:59:50', 'A professional-grade facility equipped with industrial and desktop-class 3D printing technologies including FDM, SLA, SLS, and PolyJet processes. Features premium machines such as Stratasys F370 and Form 3 resin printers alongside a wide range of engineering-grade filaments, resins, and composite materials. Students gain end-to-end experience from CAD modelling and slicing to post-processing and quality inspection. Applications span rapid prototyping, custom tooling, biomedical implants, aerospace components, and product design – bridging the gap between concept and physical reality.', '/labs/additive_manufacturing_lab.jpg', '3D Printing & Fabrication', 20),
+(4, 'Laser Technology Lab', 30, 'bolt', 'Available', '2026-06-11 05:59:50', 'A precision-focused fabrication studio powered by CO2 and diode laser systems for cutting, engraving, and marking across a diverse range of materials including wood, acrylic, leather, rubber, metal, and composites. Students design intricate patterns using vector-based software and bring them to life with micron-level accuracy. The lab emphasizes safety protocols, material science, and parametric design – enabling applications in product prototyping, signage, jewellery, PCB etching, and custom manufacturing. A hands-on environment where creativity meets precision engineering.', '/labs/laser_technology_lab.jpg', 'Precision Fabrication', 15),
+(5, 'Internet of Things (IoT) Lab', 30, 'wifi', 'Available', '2026-06-11 05:59:50', 'A comprehensive embedded systems and connected devices lab designed to train students in building smart, sensor-driven solutions. Equipped with Raspberry Pi, ESP32, NodeMCU, Arduino boards, and a rich inventory of sensors – including DHT11, MQ-series gas sensors, ultrasonic, IR, and GPS modules. Students work on real-time data acquisition, cloud connectivity via AWS IoT and MQTT protocols, and dashboard visualization. Applications include smart agriculture, home automation, environmental monitoring, industrial IoT, and wearable health tech – empowering students to engineer the connected world.', '/labs/iot_lab.jpg', 'Embedded Systems & IoT', 35),
+(6, 'PCB Design Lab', 30, 'microchip', 'Available', '2026-06-11 05:59:50', 'A dedicated electronics fabrication lab where students master the complete PCB development workflow – from schematic capture and component placement to routing, Gerber generation, and physical board fabrication. Equipped with professional EDA tools including KiCad and EasyEDA, CNC PCB milling machines, SMD soldering stations, reflow ovens, digital oscilloscopes, and digital multimeters. Students develop single and double-layer boards for embedded systems, power electronics, signal processing circuits, and custom IoT hardware – gaining industry-ready skills in electronics product development.', '/labs/pcb_design_lab.jpg', 'Electronics & Circuit Design', 28),
+(7, 'Robotics Lab', 30, 'robot', 'Available', '2026-06-11 05:59:50', 'An advanced robotics centre featuring industrial-grade and educational robotic platforms including KUKA robotic arms, NAO humanoid robots, autonomous ground vehicles, and multi-axis robotic manipulators. Students design, build, and program robots using ROS (Robot Operating System), Python, and C++ – covering kinematics, PID control, path planning, computer vision, and sensor fusion. The lab bridges mechanical design, electronics, and software into real-world robotics applications such as warehouse automation, collaborative robots, autonomous navigation, and robotic process automation – grooming future robotics engineers.', '/labs/robotics_lab.jpg', 'Robotics & Automation', 22),
+(8, 'Artificial Intelligence Lab', 30, 'brain', 'Available', '2026-06-11 05:59:50', 'A cutting-edge AI & Machine Learning innovation lab powered by high-performance GPU workstations and dedicated computing servers for deep learning model training. Students work hands-on with neural network architectures – CNNs, RNNs, Transformers, and GANs – using frameworks such as TensorFlow, PyTorch, and Keras. The lab integrates computer vision systems, natural language processing pipelines, collaborative AI-enabled robots, and Edge AI hardware for real-world deployment. Research and project areas include object detection, medical image analysis, predictive analytics, autonomous systems, and generative AI – preparing students to lead the intelligence-driven future.', '/labs/artificial_intelligence_lab.jpg', 'AI & Machine Learning', 32),
+(9, 'Antenna Design Lab', 30, 'broadcast-tower', 'Available', '2026-06-11 05:59:50', 'A specialized RF and microwave laboratory dedicated to the design, simulation, and characterization of antenna systems for modern wireless communication. Equipped with a semi-anechoic chamber lined with RF absorbers, Vector Network Analyzers (VNA), spectrum analyzers, signal generators, and near-field probes. Students design and fabricate microstrip patch antennas, dipole arrays, MIMO arrays, and wideband antennas using HFSS and CST simulation suites – validated with real S-parameter and radiation pattern measurements. Applications span 5G communications, satellite systems, RFID, radar, and IoT connectivity.', '/labs/antenna_design_lab.jpg', 'RF & Wireless Communication', 18),
+(10, 'Arduino Lab', 30, 'plug', 'Available', '2026-06-11 05:59:50', 'An entry-to-advanced embedded programming lab centred around the Arduino ecosystem and open-source microcontroller platforms. Stocked with Arduino Uno, Mega, Nano, MKR series boards alongside a comprehensive inventory of sensors, actuators, motor drivers, displays, and communication modules. Students learn C/C++ firmware development, interrupt-driven programming, serial communication (I2C, SPI, UART), and PWM control. The lab also integrates Machine Learning on embedded systems (TinyML), enabling students to deploy AI inference at the microcontroller level. Perfect for rapid prototyping, hackathons, mini-projects, and bridging the gap between programming logic and physical hardware.', '/labs/arduino_lab.jpg', 'Microcontroller & Prototyping', 40),
+(11, 'MATLAB / SIMULINK Lab', 30, 'chart-line', 'Available', '2026-06-11 05:59:50', 'A dedicated computational engineering lab housing licensed MATLAB and Simulink installations with full toolbox access – including Control System, Signal Processing, Image Processing, Deep Learning, Simulink Real-Time, and Communications toolboxes. Students model, simulate, and analyse complex dynamical systems spanning control engineering, digital signal processing, power electronics, and communication systems. The lab supports hardware-in-the-loop (HIL) testing and real-time simulation using data acquisition boards. Widely used for academic research, industry-aligned project work, and competitive engineering challenges – making abstract mathematical concepts tangible through live simulation.', '/labs/matlab_simulink_lab.jpg', 'Simulation & Computation', 30),
+(12, 'Edge AI Lab', 30, 'microchip', 'Available', '2026-06-11 05:59:50', 'A next-generation lab focused on deploying intelligent AI models directly onto resource-constrained edge devices – eliminating cloud dependency for real-time inference. Students work with NVIDIA Jetson Nano, Jetson AGX Orin, Raspberry Pi, Google Coral TPU, and Intel Neural Compute Sticks to run computer vision, object detection, pose estimation, and anomaly detection models at the edge. Covers TensorFlow Lite, ONNX, TensorRT, and model quantization techniques for optimized deployment. Applications span smart surveillance, industrial defect detection, autonomous robotics, healthcare wearables, and real-time human activity recognition.', '/labs/edge_ai_lab.jpg', 'Edge Computing & TinyML', 27),
+(13, 'Advanced Manufacturing Lab', 30, 'industry', 'Available', '2026-06-11 05:59:50', 'An Industry 4.0-ready smart factory environment featuring CNC machining centres, computer-controlled lathes, HAAS VF-series vertical machining centres, and industrial collaborative robots (cobots). Students gain hands-on experience in G-code programming, CAM toolpath generation, precision turning, milling, and surface finishing operations. The lab integrates a Smart Factory module with PLCs, SCADA systems, and IoT-enabled machine monitoring for real-time process control. Bridging traditional machining with digital manufacturing, it prepares students for modern production environments in aerospace, automotive, defence, and precision engineering industries.', '/labs/advanced_manufacturing_lab.jpg', 'Smart Manufacturing & Industry 4.0', 18),
+(14, 'Design Thinking Lab', 30, 'lightbulb', 'Available', '2026-06-11 05:59:50', 'A human-centred innovation studio purpose-built to nurture creative problem-solving and collaborative ideation. Following the Stanford d.school Design Thinking framework – Empathize, Define, Ideate, Prototype, and Test – students tackle real-world challenges through structured creative sprints. The lab is equipped with large whiteboards, sticky-note walls, persona mapping tools, journey mapping kits, rapid cardboard and foam prototyping materials, and digital collaboration screens. Integrated with 3D printers and laser cutters for quick concept materialization. Widely used for startup ideation, innovation challenges, UI/UX design, product development workshops, and interdisciplinary hackathons.', '/labs/design_thinking_lab.jpg', 'Innovation & Ideation', 12),
+(15, 'Simulation Lab', 30, 'atom', 'Available', '2026-06-11 05:59:50', 'A high-performance engineering simulation centre equipped with multi-core workstations running industry-standard CAE and CFD software including ANSYS (Fluent, Mechanical, Structural), SolidWorks Simulation, and COMSOL Multiphysics. Students perform Finite Element Analysis (FEA), Computational Fluid Dynamics (CFD), thermal analysis, and modal analysis on complex engineering components and systems. Large-format display screens enable collaborative result interpretation and post-processing. The lab supports multi-domain simulation for automotive, aerospace, biomedical, and civil engineering applications – enabling students to validate designs virtually before physical fabrication, significantly reducing development cost and time.', '/labs/simulation_lab.jpg', 'CAE & Engineering Simulation', 20);
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `portal_studentsil`
+--
+
+CREATE TABLE `portal_studentsil` (
+  `id` int(11) NOT NULL,
+  `name` varchar(255) NOT NULL,
+  `vh_number` varchar(50) NOT NULL,
+  `department_id` int(11) NOT NULL,
+  `academic_year_id` int(11) NOT NULL,
+  `email` varchar(255) NOT NULL,
+  `project_title` varchar(255) DEFAULT NULL,
+  `is_active` tinyint(1) DEFAULT 1,
+  `created_at` datetime DEFAULT NULL,
+  `mobile_number` varchar(20) DEFAULT '',
+  `section` varchar(10) DEFAULT '',
+  `roll_number` varchar(50) DEFAULT ''
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+
+--
+-- Dumping data for table `portal_studentsil`
+--
+
+INSERT INTO `portal_studentsil` (`id`, `name`, `vh_number`, `department_id`, `academic_year_id`, `email`, `project_title`, `is_active`, `created_at`, `mobile_number`, `section`, `roll_number`) VALUES
+(2, 'Jeevitha.D', 'VH14131', 2, 3, 'vh14131@velhightech.com', 'Adaptive AI-Based Drone Surveillance System for Real Time Crowd Risk Assessment and Intelligent Guard Response', 1, '2026-09-29 18:32:25', '', '', ''),
+(3, 'Kavitha.A', 'VH14136', 2, 3, 'vh14136@velhightech.com', 'Adaptive AI-Based Drone Surveillance System for Real Time Crowd Risk Assessment and Intelligent Guard Response', 1, '2026-09-29 18:32:25', '', '', ''),
+(4, 'Jaya prabha.M', 'VH14129', 2, 3, 'vh14129@velhightech.com', 'Adaptive AI-Based Drone Surveillance System for Real Time Crowd Risk Assessment and Intelligent Guard Response', 1, '2026-09-29 18:32:25', '', '', ''),
+(5, 'Bhavashitha.G', 'VH14101', 2, 3, 'vh14101@velhightech.com', 'Adaptive AI-Based Drone Surveillance System for Real Time Crowd Risk Assessment and Intelligent Guard Response', 1, '2026-09-29 18:32:25', '', '', ''),
+(6, 'Dhanya sree.N', 'VH14112', 2, 3, 'vh14112@velhightech.com', 'Adaptive AI-Based Drone Surveillance System for Real Time Crowd Risk Assessment and Intelligent Guard Response', 1, '2026-09-29 18:32:25', '', '', ''),
+(7, 'Harini.K', 'VH14121', 2, 3, 'vh14121@velhightech.com', 'Adaptive AI-Based Drone Surveillance System for Real Time Crowd Risk Assessment and Intelligent Guard Response', 1, '2026-09-29 18:32:25', '', '', ''),
+(8, 'Ragul N', 'VH13872', 3, 3, 'vh13872@velhightech.com', 'Development of AICTE IDEA Lab for Smart Event Management', 1, '2026-09-29 18:32:25', '', '', ''),
+(9, 'Dhanush D', 'VH13936', 3, 3, 'vh13936@velhightech.com', 'Autonomous AI Robot for Intelligent Washbasin Cleaning', 1, '2026-09-29 18:32:25', '', '', ''),
+(10, 'Kowshik A', 'VH14268', 5, 3, 'vh14268@velhightech.com', 'AgriTwin AI: Autonomous Digital Platform for Precision Agriculture, Predictive Intelligence, and Smart Farm Automation', 1, '2026-09-29 18:32:25', '', '', ''),
+(11, 'Dhanalakshmi S', 'VH14239', 5, 3, 'vh14239@velhightech.com', 'AgriTwin AI: Autonomous Digital Platform for Precision Agriculture, Predictive Intelligence, and Smart Farm Automation', 1, '2026-09-29 18:32:25', '', '', ''),
+(12, 'Dhanush Balaji S', 'VH14111', 2, 3, 'vh14111@velhightech.com', 'Adaptive Simulated Environment to Real Environment Autonomous Ground Vehicle using Deep Reinforcement Learning and Multimodal Sensor Fusion', 1, '2026-09-29 18:32:25', '', '', ''),
+(13, 'Michelle Anto Crazen D', 'VH14146', 2, 3, 'vh14146@velhightech.com', 'Adaptive Simulated Environment to Real Environment Autonomous Ground Vehicle using Deep Reinforcement Learning and Multimodal Sensor Fusion', 1, '2026-09-29 18:32:25', '', '', ''),
+(14, 'Yuvashri N', 'VH13925', 3, 3, 'vh13925@velhightech.com', 'Adaptive Simulated Environment to Real Environment Autonomous Ground Vehicle using Deep Reinforcement Learning and Multimodal Sensor Fusion', 1, '2026-09-29 18:32:25', '', '', ''),
+(15, 'Vincy Sheeba A', 'VH14326', 5, 3, 'vh14326@velhightech.com', 'Adaptive Simulated Environment to Real Environment Autonomous Ground Vehicle using Deep Reinforcement Learning and Multimodal Sensor Fusion', 1, '2026-09-29 18:32:25', '', '', ''),
+(16, 'Vasanth K', 'VH13756', 1, 3, 'vh13756@velhightech.com', 'Adaptive Simulated Environment to Real Environment Autonomous Ground Vehicle using Deep Reinforcement Learning and Multimodal Sensor Fusion', 1, '2026-09-29 18:32:25', '', '', ''),
+(17, 'Santhosh M', 'VH14291', 5, 3, 'vh14291@velhightech.com', 'AI Power Humanoid Robot for Campus Assistance', 1, '2026-09-29 18:32:25', '', '', ''),
+(18, 'Pooja K', 'VH14274', 5, 3, 'vh14274@velhightech.com', 'AI Power Humanoid Robot for Campus Assistance', 1, '2026-09-29 18:32:25', '', '', ''),
+(19, 'Meganath M', 'VH14147', 2, 3, 'vh14147@velhightech.com', 'AI Power Humanoid Robot for Campus Assistance', 1, '2026-09-29 18:32:25', '', '', ''),
+(20, 'Gauthaman V', 'VH14120', 2, 3, 'vh14120@velhightech.com', 'AI Power Humanoid Robot for Campus Assistance', 1, '2026-09-29 18:32:25', '', '', ''),
+(21, 'James Rooban S', 'VH14473', 8, 3, 'vh14473@velhightech.com', 'AI Power Humanoid Robot for Campus Assistance', 1, '2026-09-29 18:32:25', '', '', ''),
+(22, 'Vignesh K', 'VH14499', 8, 3, 'vh14499@velhightech.com', 'AI Power Humanoid Robot for Campus Assistance', 1, '2026-09-29 18:32:25', '', '', ''),
+(23, 'Elanthiraiyan V', 'VH14244', 5, 3, 'vh14244@velhightech.com', 'AI-Powered Digital Twin Platform for Automated 3D Crack Detection and Infrastructure Monitoring', 1, '2026-09-29 18:32:25', '', '', ''),
+(24, 'Haran M R', 'VH14246', 5, 3, 'vh14246@velhightech.com', 'AI-Powered Digital Twin Platform for Automated 3D Crack Detection and Infrastructure Monitoring', 1, '2026-09-29 18:32:25', '', '', ''),
+(25, 'Hari Varsha S P', 'VH14248', 5, 3, 'vh14248@velhightech.com', 'AI-Powered Digital Twin Platform for Automated 3D Crack Detection and Infrastructure Monitoring', 1, '2026-09-29 18:32:25', '', '', ''),
+(26, 'Jai Suriya S', 'VH_GEN_1024', 3, 3, 'suriyajai963@gmail.com', 'AI-Powered Digital Twin Platform for Automated 3D Crack Detection and Infrastructure Monitoring', 1, '2026-09-29 18:32:25', '', '', ''),
+(27, 'Abhishek G', 'VH_GEN_1025', 3, 3, 'abhishekgopi2007@gmail.com', 'AI-Powered Digital Twin Platform for Automated 3D Crack Detection and Infrastructure Monitoring', 1, '2026-09-29 18:32:25', '', '', ''),
+(28, 'Akshaya S N', 'VH14223', 5, 3, 'vh14223@velhightech.com', 'Real Time Indian Sign Language to Voice Conversion with Emotion Sensing and Tone Adaptive Speech', 1, '2026-09-29 18:32:25', '', '', ''),
+(29, 'Vemathi E', 'VH13757', 1, 3, 'vh13757@velhightech.com', 'Real Time Indian Sign Language to Voice Conversion with Emotion Sensing and Tone Adaptive Speech', 1, '2026-09-29 18:32:25', '', '', ''),
+(30, 'Veronika B', 'VH13758', 1, 3, 'vh13758@velhightech.com', 'Real Time Indian Sign Language to Voice Conversion with Emotion Sensing and Tone Adaptive Speech', 1, '2026-09-29 18:32:25', '', '', ''),
+(31, 'Jagadeesh B', 'VH14252', 5, 3, 'vh14252@velhightech.com', 'AIOT Based Smart Home Automation and Monitoring System', 1, '2026-09-29 18:32:25', '', '', ''),
+(32, 'Logeshwaran M', 'VH14272', 5, 3, 'vh14272@velhightech.com', 'AIOT Based Smart Home Automation and Monitoring System', 1, '2026-09-29 18:32:26', '', '', ''),
+(33, 'Kavipriya T G', 'VH14263', 5, 3, 'vh14263@velhightech.com', 'AIOT Based Smart Home Automation and Monitoring System', 1, '2026-09-29 18:32:26', '', '', ''),
+(34, 'Praveen V', 'VH13868', 3, 3, 'vh13868@velhightech.com', 'AIOT Based Smart Home Automation and Monitoring System', 1, '2026-09-29 18:32:26', '', '', ''),
+(35, 'Abaskar N', 'VH_GEN_1033', 3, 3, 'abas302007@gmail.com', 'AIOT Based Smart Home Automation and Monitoring System', 1, '2026-09-29 18:32:26', '', '', ''),
+(36, 'Akash.s', 'VH_GEN_1034', 3, 3, 'akashsrinivasan05012007@gmail.com', 'AIOT Based Smart Home Automation and Monitoring System', 1, '2026-09-29 18:32:26', '', '', ''),
+(37, 'Rakesh D', 'VH13771', 1, 3, 'vh13771@velhightech.com', 'LoRa Based Intelligent Geo-Fensing and Real Time Tourist Alert System', 1, '2026-09-29 18:32:26', '', '', ''),
+(38, 'Sachin Rao D', 'VH13720', 1, 3, 'vh13720@velhightech.com', 'LoRa Based Intelligent Geo-Fensing and Real Time Tourist Alert System', 1, '2026-09-29 18:32:26', '', '', ''),
+(39, 'Ram P', 'VH13712', 1, 3, 'vh13712@velhightech.com', 'LoRa Based Intelligent Geo-Fensing and Real Time Tourist Alert System', 1, '2026-09-29 18:32:26', '', '', ''),
+(40, 'Sasikumar S', 'VH13731', 1, 3, 'vh13731@velhightech.com', 'LoRa Based Intelligent Geo-Fensing and Real Time Tourist Alert System', 1, '2026-09-29 18:32:26', '', '', ''),
+(41, 'Thirumuru gowtham', 'VH13751', 1, 3, 'vh13751@velhightech.com', 'LoRa Based Intelligent Geo-Fensing and Real Time Tourist Alert System', 1, '2026-09-29 18:32:26', '', '', ''),
+(42, 'Sreeja', 'VH13745', 1, 3, 'vh13745@velhightech.com', 'LoRa Based Intelligent Geo-Fensing and Real Time Tourist Alert System', 1, '2026-09-29 18:32:26', '', '', ''),
+(43, 'Keshav G', 'VH14266', 5, 3, 'vh14266@velhightech.com', 'Drone Based Detection of Unidentified Objects in Runway', 1, '2026-09-29 18:32:26', '', '', ''),
+(44, 'NithyaSree.P', 'VH_GEN_1042', 5, 3, 'nithyasreeparasuraman@gmail.com', 'Reinforcement Learning Based Intelligent Controller for Non Linear Systems', 1, '2026-09-29 18:32:26', '', '', ''),
+(45, 'Sanjeetha.R', 'VH_GEN_1043', 5, 3, 'sanjeetha011@gmail.com', 'Reinforcement Learning Based Intelligent Controller for Non Linear Systems', 1, '2026-09-29 18:32:26', '', '', ''),
+(46, 'Merlin Rijoana.P', 'VH_GEN_1044', 5, 3, 'merlinrijoana28@gmail.com', 'Reinforcement Learning Based Intelligent Controller for Non Linear Systems', 1, '2026-09-29 18:32:26', '', '', ''),
+(47, 'S.Monisha', 'VH14284', 5, 3, 'vh14284@velhightech.com', 'Reinforcement Learning Based Intelligent Controller for Non Linear Systems', 1, '2026-09-29 18:32:26', '', '', ''),
+(48, 'Samarmathi.J', 'VH_GEN_1046', 5, 3, 'naviramesh747@gmail.com', 'Reinforcement Learning Based Intelligent Controller for Non Linear Systems', 1, '2026-09-29 18:32:26', '', '', ''),
+(49, 'Harini S', 'VH14249', 5, 3, 'vh14249@velhightech.com', 'Room Occupancy Detection Using WiFi', 1, '2026-09-29 18:32:26', '', '', ''),
+(50, 'Dhanusree .S', 'VH14240', 5, 3, 'vh14240@velhightech.com', 'Room Occupancy Detection Using WiFi', 1, '2026-09-29 18:32:26', '', '', ''),
+(51, 'Priyadharsini', 'VH14159', 2, 3, 'vh14159@velhightech.com', 'Room Occupancy Detection Using WiFi', 1, '2026-09-29 18:32:26', '', '', ''),
+(52, 'P.Akshaya', 'VH14160', 2, 3, 'vh14160@velhightech.com', 'Room Occupancy Detection Using WiFi', 1, '2026-09-29 18:32:26', '', '', ''),
+(53, 'Darshan Sanjay', 'VH_GEN_1051', 2, 3, 'darshankviit@gmail.com', 'AI Powered Smart Solar Panel Maintenance and Autonomous Cleaning Robot', 1, '2026-09-29 18:32:26', '', '', ''),
+(54, 'Dhanasri.K', 'VH_GEN_1052', 2, 3, 'dhanasri897@gmail.com', 'AI Powered Smart Solar Panel Maintenance and Autonomous Cleaning Robot', 1, '2026-09-29 18:32:26', '', '', ''),
+(55, 'Dillikumar M.S', 'VH_GEN_1053', 2, 3, 'msdillikumar@gmail.com', 'AI Powered Smart Solar Panel Maintenance and Autonomous Cleaning Robot', 1, '2026-09-29 18:32:26', '', '', ''),
+(56, 'Hari.M', 'VH_GEN_1054', 2, 3, 'harimuralil0a@gmail.com', 'AI Powered Smart Solar Panel Maintenance and Autonomous Cleaning Robot', 1, '2026-09-29 18:32:26', '', '', ''),
+(57, 'Mahima Reethi Rodrigo', 'VH14141', 2, 3, 'vh14141@velhightech.com', 'AI Powered Smart Solar Panel Maintenance and Autonomous Cleaning Robot', 1, '2026-09-29 18:32:26', '', '', ''),
+(58, 'Rathina Prabha.G', 'VH14034', 4, 3, 'vh14034@velhightech.com', 'AI Powered Smart Solar Panel Maintenance and Autonomous Cleaning Robot', 1, '2026-09-29 18:32:26', '', '', ''),
+(59, 'Kishore.G', 'VH14008', 4, 3, 'vh14008@velhightech.com', 'AegisAI Real-Time Anomaly Detection and Prompt Injection Mitigation Framework for Enterprise LLMs', 1, '2026-09-29 18:32:26', '', '', ''),
+(60, 'Mohammed Faizal', 'VH14084', 4, 3, 'vh14084@velhightech.com', 'AegisAI Real-Time Anomaly Detection and Prompt Injection Mitigation Framework for Enterprise LLMs', 1, '2026-09-29 18:32:26', '', '', ''),
+(61, 'Nishant', 'VH14203', 2, 3, 'vh14203@velhightech.com', 'Room Activity Detection Using WiFi', 1, '2026-09-29 18:32:26', '', '', ''),
+(62, 'DilliBabu', 'VH14201', 2, 3, 'vh14201@velhightech.com', 'Room Activity Detection Using WiFi', 1, '2026-09-29 18:32:26', '', '', ''),
+(63, 'Rukesh', 'VH14167', 2, 3, 'vh14167@velhightech.com', 'Room Activity Detection Using WiFi', 1, '2026-09-29 18:32:26', '', '', ''),
+(65, 'R.Ashwin Kumar', 'VH15227', 2, 2, 'vh15227@velhightech.com', 'IoT Based Cloud Computing', 1, '2026-09-29 18:32:26', '', '', ''),
+(66, 'Kondrati Suresh', 'VH15185', 2, 2, 'vh15185@velhightech.com', 'IoT Based Cloud Computing', 1, '2026-09-29 18:32:26', '', '', ''),
+(67, 'Navaneetha Krishnan', 'VH15136', 2, 2, 'vh15136@velhightech.com', 'IoT Based Cloud Computing', 1, '2026-09-29 18:32:26', '', '', ''),
+(70, 'Pratheep kumar A', 'VH14489', 8, 3, 'vh14489@velhightech.com', 'Autonomous AI Robot for Intelligent Washbasin Cleaning', 1, '2026-09-29 18:32:26', '', '', ''),
+(71, 'Deepak M', 'VH14570', 8, 3, 'vh14570@velhightech.com', 'Autonomous AI Robot for Intelligent Washbasin Cleaning', 1, '2026-09-29 18:32:26', '', '', ''),
+(73, 'J.Roqer Jacob', 'VH14038', 4, 3, 'vh14038@velhightech.com', 'Optimization Intelligence and Carbon SDK', 1, '2026-09-29 18:32:26', '', '', ''),
+(74, 'Sathvika', 'VH_GEN_1072', 4, 3, 'sathvika.it@velhightech.com', 'Optimization Intelligence and Carbon SDK', 1, '2026-09-29 18:32:26', '', '', ''),
+(75, 'Pavithra', 'VH_GEN_1073', 4, 3, 'pavithra.it@velhightech.com', 'Optimization Intelligence and Carbon SDK', 1, '2026-09-29 18:32:26', '', '', ''),
+(76, 'Pradeeksha', 'VH_GEN_1074', 4, 3, 'pradeeksha.it@velhightech.com', 'Optimization Intelligence and Carbon SDK', 1, '2026-09-29 18:32:26', '', '', ''),
+(77, 'Hemanath.R', 'VH13996', 4, 3, 'vh13996@velhightech.com', 'Intent Preserving Prompt Optimization for Token Efficient Large Language Model Interaction', 1, '2026-09-29 18:32:26', '', '', ''),
+(78, 'Hemavarshini.M', 'VH13997', 4, 3, 'vh13997@velhightech.com', 'Intent Preserving Prompt Optimization for Token Efficient Large Language Model Interaction', 1, '2026-09-29 18:32:26', '', '', ''),
+(79, 'Gopika.K', 'VH13992', 4, 3, 'vh13992@velhightech.com', 'Intent Preserving Prompt Optimization for Token Efficient Large Language Model Interaction', 1, '2026-09-29 18:32:26', '', '', ''),
+(80, 'Harish Halan', 'VH13995', 4, 3, 'vh13995@velhightech.com', 'Intent Preserving Prompt Optimization for Token Efficient Large Language Model Interaction', 1, '2026-09-29 18:32:26', '', '', ''),
+(81, 'Prasanna.S', 'VH14032', 4, 3, 'vh14032@velhightech.com', 'A Smart Autonomous Plant Module using IoT with Multi-Sensor Fusion and Mobile App Monitoring', 1, '2026-09-29 18:32:26', '', '', ''),
+(82, 'Navin.P.U', 'VH14023', 4, 3, 'vh14023@velhightech.com', 'A Smart Autonomous Plant Module using IoT with Multi-Sensor Fusion and Mobile App Monitoring', 1, '2026-09-29 18:32:26', '', '', ''),
+(83, 'Pradeepa.N', 'VH14031', 4, 3, 'vh14031@velhightech.com', 'A Smart Autonomous Plant Module using IoT with Multi-Sensor Fusion and Mobile App Monitoring', 1, '2026-09-29 18:32:26', '', '', ''),
+(84, 'Raveendiran', 'VH14035', 4, 3, 'vh14035@velhightech.com', 'AI Crime Scene Reconstructor', 1, '2026-09-29 18:32:26', '', '', ''),
+(86, 'Rishvanth', 'VH14036', 4, 3, 'vh14036@velhightech.com', 'AI Crime Scene Reconstructor', 1, '2026-09-29 18:32:26', '', '', ''),
+(87, 'Navdeep.L', 'VH13855', 3, 3, 'vh13855@velhightech.com', 'Smart Waste Segregation System', 1, '2026-09-29 18:32:26', '', '', ''),
+(88, 'Sri Balaji R', 'VH13958', 3, 3, 'vh13958@velhightech.com', 'Smart Waste Segregation System', 1, '2026-09-29 18:32:26', '', '', ''),
+(89, 'Pavitra Raman', 'VH13940', 3, 3, 'vh13940@velhightech.com', 'Smart Waste Segregation System', 1, '2026-09-29 18:32:26', '', '', ''),
+(90, 'Kishore kumar s', 'VH13836', 3, 3, 'vh13836@velhightech.com', 'Smart Waste Segregation System', 1, '2026-09-29 18:32:26', '', '', ''),
+(91, 'likhitesh Venkat P', 'VH13842', 3, 3, 'vh13842@velhightech.com', 'Smart Waste Segregation System', 1, '2026-09-29 18:32:26', '', '', ''),
+(92, 'Porselvi U', 'VH13864', 3, 3, 'vh13864@velhightech.com', 'Smart Waste Segregation System', 1, '2026-09-29 18:32:26', '', '', ''),
+(93, 'Vishva J', 'VH_GEN_1091', 3, 3, 'vishvaj3006@gmail.com', 'Contactless PIN Projection ATM System Using Hand Gestures', 1, '2026-09-29 18:32:26', '', '', ''),
+(94, 'Chaithra E.K', 'VH_GEN_1092', 1, 2, 'ekchaithra348@gmail.com', 'Contactless PIN Projection ATM System Using Hand Gestures', 1, '2026-09-29 18:32:26', '', '', ''),
+(95, 'Chandrika.C', 'VH_GEN_1093', 1, 2, 'chandrikagogula08@gmail.com', 'Contactless PIN Projection ATM System Using Hand Gestures', 1, '2026-09-29 18:32:26', '', '', ''),
+(96, 'Dhannya', 'VH13982', 4, 3, 'vh13982@velhightech.com', 'Context Aware Decision Intelligence for Supplier and Purchasing Decisions in an MSME', 1, '2026-09-29 18:32:26', '', '', ''),
+(97, 'Sinchan Kumar Dey', 'VH13962', 3, 3, 'vh13962@velhightech.com', 'Context Aware Decision Intelligence for Supplier and Purchasing Decisions in an MSME', 1, '2026-09-29 18:32:26', '', '', ''),
+(98, 'Dharshini D', 'VH13984', 4, 3, 'vh13984@velhightech.com', 'Context Aware Decision Intelligence for Supplier and Purchasing Decisions in an MSME', 1, '2026-09-29 18:32:26', '', '', ''),
+(99, 'Vemula Mounish', 'VH13954', 3, 3, 'vh13954@velhightech.com', 'Context Aware Decision Intelligence for Supplier and Purchasing Decisions in an MSME', 1, '2026-09-29 18:32:26', '', '', ''),
+(100, 'L.Shri Charan', 'VH_GEN_1098', 2, 3, 'shricharan0206@gmail.com', 'Context Aware Decision Intelligence for Supplier and Purchasing Decisions in an MSME', 1, '2026-09-29 18:32:26', '', '', ''),
+(101, 'N.Sanjay', 'VH_GEN_1099', 2, 3, 'nsanjayreddy2275@gmail.com', 'Context Aware Decision Intelligence for Supplier and Purchasing Decisions in an MSME', 1, '2026-09-29 18:32:26', '', '', ''),
+(102, 'Gurusanjeeth', 'VH15228', 2, 3, 'vh15228@velhightech.com', 'VREL', 1, '2026-09-29 18:32:26', '', '', ''),
+(103, 'Mohit', 'VH15178', 2, 3, 'vh15178@velhightech.com', 'VREL', 1, '2026-09-29 18:32:26', '', '', ''),
+(104, 'Mrityunjay', 'VH15131', 2, 3, 'vh15131@velhightech.com', 'VREL', 1, '2026-09-29 18:32:26', '', '', ''),
+(105, 'HemaDheeksha', 'VH14715', 1, 2, 'vh14715@velhightech.com', 'VREL', 1, '2026-09-29 18:32:26', '', '', ''),
+(106, 'Harini Nadar', 'VH14628', 1, 2, 'vh14628@velhightech.com', 'VREL', 1, '2026-09-29 18:32:26', '', '', ''),
+(107, 'Divya', 'VH14629', 1, 2, 'vh14629@velhightech.com', 'VREL', 1, '2026-09-29 18:32:26', '', '', ''),
+(108, 'Sathish P', 'VH13732', 1, 3, 'vh13732@velhightech.com', 'Mine Vision-X Driver Assistance and Fleet Monitoring for Low-Visibility Mine Vehicles', 1, '2026-09-29 18:32:26', '', '', ''),
+(109, 'Bhavadharani S', 'VH14100', 2, 3, 'vh14100@velhightech.com', 'Mine Vision-X Driver Assistance and Fleet Monitoring for Low-Visibility Mine Vehicles', 1, '2026-09-29 18:32:26', '', '', ''),
+(110, 'Ayyappan', 'VH13614', 1, 3, 'vh13614@velhightech.com', 'Mine Vision-X Driver Assistance and Fleet Monitoring for Low-Visibility Mine Vehicles', 1, '2026-09-29 18:32:26', '', '', ''),
+(111, 'Ashwanth', 'VH13612', 1, 3, 'vh13612@velhightech.com', 'Mine Vision-X Driver Assistance and Fleet Monitoring for Low-Visibility Mine Vehicles', 1, '2026-09-29 18:32:26', '', '', ''),
+(112, 'SIVAGNANAM C M', 'VH13773', 1, 3, 'vh13773@velhightech.com', 'Mine vision X', 1, '2026-09-30 05:05:59', '', '', ''),
+(113, 'SEZHIYAN S', 'VH13735', 1, 3, 'vh13735@velhightech.com', 'Mine Vision X', 1, '2026-09-30 05:07:41', '', '', ''),
+(120, 'Mohanraj', 'VH14281', 5, 3, 'vh14281@velhightech.com', 'Passive Colorimetric H2S', 1, '2026-09-30 05:15:06', '', '', ''),
+(122, 'B.RITHIKA', 'VH14037', 4, 3, 'vh14037@velhightech.com', 'CRIME SCENE Reconstruction', 1, '2026-09-30 05:26:00', '', '', ''),
+(123, 'Sabarish B', 'VH15365', 5, 2, 'vh15365@velhightech.com', 'RUNWAY DRONE', 1, '2026-09-30 05:43:32', '', '', ''),
+(124, 'Kiruthika R', 'VH14138', 2, 3, 'vh14138@velhightech.com', 'Fruit Ripeness', 1, '2026-09-30 05:51:38', '', '', ''),
+(125, 'IRFANA S', 'VH14126', 2, 3, 'vh14126@velhightech.com', 'Fruit Ripeness', 1, '2026-09-30 05:52:30', '', '', ''),
+(126, 'SWEETLIN T', 'VH15367', 5, 2, 'vh15367@velhightech.com', 'Non Linear systems ,Tank water level controller', 1, '2026-10-01 05:00:54', '', '', ''),
+(127, 'SRINITHI R', 'VH15338', 5, 2, 'vh15338@velhightech.com', 'Non Linear systems ,Tank water level controller', 1, '2026-10-01 05:03:25', '', '', ''),
+(128, 'POOVITHA SRI', 'VH15269', 5, 2, 'vh15269@velhightech.com', 'Non Linear systems ,Tank water level controller', 1, '2026-10-01 05:07:06', '', '', ''),
+(129, 'Nanthini T', 'VH13950', 3, 3, 'vh13950@velhightech.com', 'Reinforcement learning based intelligent controller for non linear systems for water tank level controller', 1, '2026-10-01 05:08:10', '', '', ''),
+(130, 'Lokeswari R', 'VH13843', 3, 2, 'vh13843@velhightech.com', 'Reinforcement learning based intelligent controller for non linear systems for water tank level controller', 1, '2026-10-01 05:08:52', '', '', '');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `project_submissionsil`
+--
+
+CREATE TABLE `project_submissionsil` (
+  `id` int(11) NOT NULL,
+  `student_id` bigint(20) NOT NULL,
+  `user_type` enum('INSTITUTIONAL','SCHOOL') DEFAULT 'INSTITUTIONAL',
+  `student_name` varchar(255) NOT NULL,
+  `vh_number` varchar(50) NOT NULL,
+  `dept_name` varchar(100) NOT NULL,
+  `academic_year` varchar(50) NOT NULL,
+  `mobile` varchar(15) DEFAULT '',
+  `email` varchar(255) NOT NULL,
+  `project_title` varchar(255) NOT NULL,
+  `project_objective` text DEFAULT NULL,
+  `description` text DEFAULT NULL,
+  `domain` varchar(100) DEFAULT '',
+  `lab_type` varchar(100) DEFAULT '',
+  `team_size` int(11) DEFAULT 1,
+  `team_members` text DEFAULT NULL,
+  `has_faculty` tinyint(1) DEFAULT 0,
+  `faculty_name` varchar(255) DEFAULT NULL,
+  `github_link` varchar(255) DEFAULT NULL,
+  `drive_link` varchar(255) DEFAULT NULL,
+  `supporting_doc` varchar(255) DEFAULT NULL,
+  `status` enum('Pending','Approved','Rejected','Completed') DEFAULT 'Pending',
+  `admin_remarks` text DEFAULT NULL,
+  `assigned_project_id` varchar(100) DEFAULT NULL,
+  `assigned_lab` varchar(255) DEFAULT NULL,
+  `assigned_room` varchar(100) DEFAULT NULL,
+  `review_remarks` text DEFAULT NULL,
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
+  `updated_at` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `project_submissionsil`
+--
+
+INSERT INTO `project_submissionsil` (`id`, `student_id`, `user_type`, `student_name`, `vh_number`, `dept_name`, `academic_year`, `mobile`, `email`, `project_title`, `project_objective`, `description`, `domain`, `lab_type`, `team_size`, `team_members`, `has_faculty`, `faculty_name`, `github_link`, `drive_link`, `supporting_doc`, `status`, `admin_remarks`, `assigned_project_id`, `assigned_lab`, `assigned_room`, `review_remarks`, `created_at`, `updated_at`) VALUES
+(7, 1, 'INSTITUTIONAL', 'RAGUL N', 'VH13978', 'Computer Science and Engineering', '2 year', '', 'vh13872@velhightech.com', 'DUMMY TITLE', NULL, 'IDEA Lab Project', 'GENERAL', 'IDEA LAB', 1, NULL, 0, NULL, NULL, NULL, NULL, 'Pending', NULL, NULL, NULL, NULL, NULL, '2026-09-29 13:19:35', '2026-09-29 13:19:35'),
+(8, 112, 'INSTITUTIONAL', 'SIVAGNANAM C M', 'VH13773', 'Computer Science and Engineering', '3 year', '', 'vh13773@velhightech.com', 'Mine vision X', NULL, 'IDEA Lab Project', 'GENERAL', 'IDEA LAB', 1, NULL, 0, NULL, NULL, NULL, NULL, 'Pending', NULL, NULL, NULL, NULL, NULL, '2026-09-30 03:05:59', '2026-09-30 03:05:59'),
+(9, 113, 'INSTITUTIONAL', 'SEZHIYAN S', 'VH13735', 'Computer Science and Engineering', '3 year', '', 'vh13735@velhightech.com', 'Mine Vision X', NULL, 'IDEA Lab Project', 'GENERAL', 'IDEA LAB', 1, NULL, 0, NULL, NULL, NULL, NULL, 'Pending', NULL, NULL, NULL, NULL, NULL, '2026-09-30 03:07:41', '2026-09-30 03:07:41'),
+(10, 120, 'INSTITUTIONAL', 'Mohanraj', 'VH14281', 'Electronics and Communication Engineering', '3 year', '', 'vh14281@velhightech.com', 'Passive Colorimetric H2S', NULL, 'IDEA Lab Project', 'GENERAL', 'IDEA LAB', 1, NULL, 0, NULL, NULL, NULL, NULL, 'Pending', NULL, NULL, NULL, NULL, NULL, '2026-09-30 03:15:07', '2026-09-30 03:15:07'),
+(11, 122, 'INSTITUTIONAL', 'B.RITHIKA', 'VH14037', 'Information Technology', '3 year', '', 'vh14037@velhightech.com', 'CRIME SCENE Reconstruction', NULL, 'IDEA Lab Project', 'GENERAL', 'IDEA LAB', 1, NULL, 0, NULL, NULL, NULL, NULL, 'Pending', NULL, NULL, NULL, NULL, NULL, '2026-09-30 03:26:00', '2026-09-30 03:26:00'),
+(12, 123, 'INSTITUTIONAL', 'Sabarish B', 'VH15365', 'Electronics and Communication Engineering', '2 year', '', 'vh15365@velhightech.com', 'RUNWAY DRONE', NULL, 'IDEA Lab Project', 'GENERAL', 'IDEA LAB', 1, NULL, 0, NULL, NULL, NULL, NULL, 'Pending', NULL, NULL, NULL, NULL, NULL, '2026-09-30 03:43:32', '2026-09-30 03:43:32'),
+(13, 124, 'INSTITUTIONAL', 'Kiruthika R', 'VH14138', 'Computer Science and Engineering (AI&ML)', '3 year', '', 'vh14138@velhightech.com', 'Fruit Ripeness', NULL, 'IDEA Lab Project', 'GENERAL', 'IDEA LAB', 1, NULL, 0, NULL, NULL, NULL, NULL, 'Pending', NULL, NULL, NULL, NULL, NULL, '2026-09-30 03:51:38', '2026-09-30 03:51:38'),
+(14, 125, 'INSTITUTIONAL', 'IRFANA S', 'VH14126', 'Computer Science and Engineering (AI&ML)', '3 year', '', 'vh14126@velhightech.com', 'Fruit Ripeness', NULL, 'IDEA Lab Project', 'GENERAL', 'IDEA LAB', 1, NULL, 0, NULL, NULL, NULL, NULL, 'Pending', NULL, NULL, NULL, NULL, NULL, '2026-09-30 03:52:30', '2026-09-30 03:52:30'),
+(15, 126, 'INSTITUTIONAL', 'SWEETLIN T', 'VH15367', 'Electronics and Communication Engineering', '2 year', '', 'vh15367@velhightech.com', 'Non Linear systems ,Tank water level controller', NULL, 'IDEA Lab Project', 'GENERAL', 'IDEA LAB', 1, NULL, 0, NULL, NULL, NULL, NULL, 'Pending', NULL, NULL, NULL, NULL, NULL, '2026-10-01 03:00:54', '2026-10-01 03:00:54'),
+(16, 127, 'INSTITUTIONAL', 'SRINITHI R', 'VH15338', 'Electronics and Communication Engineering', '2 year', '', 'vh15338@velhightech.com', 'Non Linear systems ,Tank water level controller', NULL, 'IDEA Lab Project', 'GENERAL', 'IDEA LAB', 1, NULL, 0, NULL, NULL, NULL, NULL, 'Pending', NULL, NULL, NULL, NULL, NULL, '2026-10-01 03:03:25', '2026-10-01 03:03:25'),
+(17, 128, 'INSTITUTIONAL', 'POOVITHA SRI', 'VH15269', 'Electronics and Communication Engineering', '2 year', '', 'vh15269@velhightech.com', 'Non Linear systems ,Tank water level controller', NULL, 'IDEA Lab Project', 'GENERAL', 'IDEA LAB', 1, NULL, 0, NULL, NULL, NULL, NULL, 'Pending', NULL, NULL, NULL, NULL, NULL, '2026-10-01 03:07:06', '2026-10-01 03:07:06'),
+(18, 129, 'INSTITUTIONAL', 'Nanthini T', 'VH13950', 'Artificial Intelligence and Data Science', '3 year', '', 'vh13950@velhightech.com', 'Reinforcement learning based intelligent controller for non linear systems for water tank level controller', NULL, 'IDEA Lab Project', 'GENERAL', 'IDEA LAB', 1, NULL, 0, NULL, NULL, NULL, NULL, 'Pending', NULL, NULL, NULL, NULL, NULL, '2026-10-01 03:08:10', '2026-10-01 03:08:10'),
+(19, 130, 'INSTITUTIONAL', 'Lokeswari R', 'VH13843', 'Artificial Intelligence and Data Science', '2 year', '', 'vh13843@velhightech.com', 'Reinforcement learning based intelligent controller for non linear systems for water tank level controller', NULL, 'IDEA Lab Project', 'GENERAL', 'IDEA LAB', 1, NULL, 0, NULL, NULL, NULL, NULL, 'Pending', NULL, NULL, NULL, NULL, NULL, '2026-10-01 03:08:52', '2026-10-01 03:08:52');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `registrationsil`
+--
+
+CREATE TABLE `registrationsil` (
+  `id` int(11) NOT NULL,
+  `event_id` int(11) NOT NULL,
+  `student_id` bigint(20) NOT NULL,
+  `user_type` enum('INSTITUTIONAL','SCHOOL') DEFAULT 'INSTITUTIONAL',
+  `status` enum('Pending','Approved','Rejected') DEFAULT 'Pending',
+  `registered_at` timestamp NOT NULL DEFAULT current_timestamp(),
+  `approved_at` datetime DEFAULT NULL,
+  `approved_by_admin` int(11) DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
+
+--
+-- Dumping data for table `registrationsil`
+--
+
+INSERT INTO `registrationsil` (`id`, `event_id`, `student_id`, `user_type`, `status`, `registered_at`, `approved_at`, `approved_by_admin`) VALUES
+(3, 5, 141, 'INSTITUTIONAL', 'Approved', '2026-03-24 05:43:50', '2026-03-24 05:47:47', 1),
+(4, 5, 166, 'INSTITUTIONAL', 'Approved', '2026-03-24 07:11:22', '2026-03-24 07:16:17', 1),
+(5, 5, 163, 'INSTITUTIONAL', 'Approved', '2026-03-24 07:11:23', '2026-03-24 07:16:20', 1),
+(6, 5, 138, 'INSTITUTIONAL', 'Approved', '2026-03-24 07:11:24', '2026-03-24 07:16:24', 1),
+(7, 5, 155, 'INSTITUTIONAL', 'Approved', '2026-03-24 07:11:27', '2026-03-24 07:16:28', 1),
+(8, 5, 159, 'INSTITUTIONAL', 'Approved', '2026-03-24 07:11:29', '2026-03-24 07:16:32', 1),
+(9, 5, 142, 'INSTITUTIONAL', 'Approved', '2026-03-24 07:11:30', '2026-03-24 07:16:36', 1),
+(10, 5, 164, 'INSTITUTIONAL', 'Approved', '2026-03-24 07:11:36', '2026-03-24 07:16:40', 1),
+(11, 5, 151, 'INSTITUTIONAL', 'Approved', '2026-03-24 07:11:46', '2026-03-24 07:16:44', 1),
+(12, 5, 153, 'INSTITUTIONAL', 'Approved', '2026-03-24 07:11:47', '2026-03-24 07:16:48', 1),
+(13, 5, 145, 'INSTITUTIONAL', 'Approved', '2026-03-24 07:11:56', '2026-03-24 07:16:52', 1),
+(14, 5, 148, 'INSTITUTIONAL', 'Approved', '2026-03-24 07:11:57', '2026-03-24 07:16:56', 1),
+(15, 5, 157, 'INSTITUTIONAL', 'Approved', '2026-03-24 07:12:06', '2026-03-24 07:17:00', 1),
+(16, 5, 140, 'INSTITUTIONAL', 'Approved', '2026-03-24 07:12:21', '2026-03-24 07:17:03', 1),
+(17, 5, 158, 'INSTITUTIONAL', 'Approved', '2026-03-24 07:12:23', '2026-03-24 07:17:07', 1),
+(18, 5, 137, 'INSTITUTIONAL', 'Approved', '2026-03-24 07:12:39', '2026-03-24 07:17:11', 1),
+(19, 5, 144, 'INSTITUTIONAL', 'Approved', '2026-03-24 07:13:12', '2026-03-24 07:17:15', 1),
+(20, 5, 160, 'INSTITUTIONAL', 'Approved', '2026-03-24 07:13:19', '2026-03-24 07:17:19', 1),
+(21, 5, 154, 'INSTITUTIONAL', 'Approved', '2026-03-24 07:13:39', '2026-03-24 07:17:23', 1),
+(22, 5, 149, 'INSTITUTIONAL', 'Approved', '2026-03-24 07:13:40', '2026-03-24 07:17:27', 1),
+(23, 5, 161, 'INSTITUTIONAL', 'Approved', '2026-03-24 07:14:07', '2026-03-24 07:17:31', 1),
+(24, 5, 152, 'INSTITUTIONAL', 'Approved', '2026-03-24 07:14:25', '2026-03-24 07:17:34', 1),
+(25, 5, 150, 'INSTITUTIONAL', 'Approved', '2026-03-24 07:35:12', '2026-03-24 07:48:06', 1),
+(26, 5, 165, 'INSTITUTIONAL', 'Approved', '2026-03-24 07:46:19', '2026-03-24 07:48:10', 1),
+(27, 5, 143, 'INSTITUTIONAL', 'Approved', '2026-03-24 07:47:21', '2026-03-24 07:47:59', 1),
+(28, 5, 156, 'INSTITUTIONAL', 'Approved', '2026-03-24 07:55:49', '2026-03-24 08:01:38', 1),
+(31, 8, 179, 'INSTITUTIONAL', 'Approved', '2026-04-01 04:42:18', '2026-04-01 04:43:00', 1),
+(32, 8, 175, 'INSTITUTIONAL', 'Approved', '2026-04-01 04:51:18', '2026-04-01 04:53:17', 1),
+(33, 8, 193, 'INSTITUTIONAL', 'Approved', '2026-04-01 04:51:33', '2026-04-01 04:53:21', 1),
+(34, 8, 181, 'INSTITUTIONAL', 'Approved', '2026-04-01 04:53:30', '2026-04-01 04:53:34', 1),
+(35, 8, 176, 'INSTITUTIONAL', 'Approved', '2026-04-01 04:53:47', '2026-04-01 04:57:54', 1),
+(36, 8, 185, 'INSTITUTIONAL', 'Approved', '2026-04-01 04:53:58', '2026-04-01 04:57:58', 1),
+(37, 8, 174, 'INSTITUTIONAL', 'Approved', '2026-04-01 04:54:37', '2026-04-01 04:58:02', 1),
+(38, 8, 180, 'INSTITUTIONAL', 'Approved', '2026-04-01 04:54:40', '2026-04-01 04:58:06', 1),
+(39, 8, 186, 'INSTITUTIONAL', 'Approved', '2026-04-01 04:54:43', '2026-04-01 04:58:10', 1),
+(40, 8, 195, 'INSTITUTIONAL', 'Approved', '2026-04-01 04:54:48', '2026-04-01 04:58:14', 1),
+(41, 8, 169, 'INSTITUTIONAL', 'Approved', '2026-04-01 04:55:16', '2026-04-01 04:58:18', 1),
+(42, 8, 192, 'INSTITUTIONAL', 'Approved', '2026-04-01 04:56:12', '2026-04-01 04:58:21', 1),
+(43, 8, 171, 'INSTITUTIONAL', 'Approved', '2026-04-01 04:56:17', '2026-04-01 04:58:25', 1),
+(44, 8, 187, 'INSTITUTIONAL', 'Approved', '2026-04-01 04:56:21', '2026-04-01 04:58:29', 1),
+(45, 8, 183, 'INSTITUTIONAL', 'Approved', '2026-04-01 04:57:19', '2026-04-01 04:58:53', 1),
+(46, 8, 184, 'INSTITUTIONAL', 'Approved', '2026-04-01 04:59:01', '2026-04-01 04:59:39', 1),
+(47, 8, 189, 'INSTITUTIONAL', 'Approved', '2026-04-01 04:59:07', '2026-04-01 04:59:23', 1),
+(48, 8, 194, 'INSTITUTIONAL', 'Approved', '2026-04-01 04:59:25', '2026-04-01 04:59:43', 1),
+(49, 8, 188, 'INSTITUTIONAL', 'Approved', '2026-04-01 04:59:27', '2026-04-01 04:59:47', 1),
+(50, 8, 168, 'INSTITUTIONAL', 'Approved', '2026-04-01 04:59:29', '2026-04-01 04:59:51', 1),
+(51, 8, 190, 'INSTITUTIONAL', 'Approved', '2026-04-01 05:00:10', '2026-04-01 05:01:21', 1),
+(52, 8, 177, 'INSTITUTIONAL', 'Approved', '2026-04-01 05:00:22', '2026-04-01 05:01:25', 1),
+(53, 8, 178, 'INSTITUTIONAL', 'Approved', '2026-04-01 05:00:28', '2026-04-01 05:01:29', 1),
+(54, 8, 172, 'INSTITUTIONAL', 'Approved', '2026-04-01 05:00:56', '2026-04-01 05:01:34', 1),
+(55, 8, 182, 'INSTITUTIONAL', 'Approved', '2026-04-01 05:00:58', '2026-04-01 05:01:38', 1),
+(56, 8, 197, 'INSTITUTIONAL', 'Approved', '2026-04-01 05:01:14', '2026-04-01 05:02:29', 1),
+(57, 8, 173, 'INSTITUTIONAL', 'Approved', '2026-04-01 05:03:23', '2026-04-01 05:03:57', 1),
+(58, 8, 170, 'INSTITUTIONAL', 'Approved', '2026-04-01 05:06:07', '2026-04-01 05:06:49', 1),
+(59, 8, 196, 'INSTITUTIONAL', 'Approved', '2026-04-01 05:07:41', '2026-04-01 05:08:58', 1),
+(62, 13, 69, 'INSTITUTIONAL', 'Approved', '2026-09-29 15:59:07', NULL, NULL);
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `registration_otps`
+--
+
+CREATE TABLE `registration_otps` (
+  `id` int(11) NOT NULL,
+  `email` varchar(255) NOT NULL,
+  `otp` varchar(6) NOT NULL,
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `registration_otps`
+--
+
+INSERT INTO `registration_otps` (`id`, `email`, `otp`, `created_at`) VALUES
+(2, 'ragulrepto2028@gmail.com', '481141', '2026-06-09 11:26:35'),
+(3, 'abarna.a@velhightech.com', '445939', '2026-06-19 08:51:01'),
+(4, 'mahalakshmi.k@velhightech.com', '676237', '2026-06-19 09:22:25'),
+(5, 'vh13936@velhightech.com', '292839', '2026-08-19 09:43:00'),
+(6, 'vh13868@velhightech.com', '713407', '2026-08-19 09:50:57'),
+(7, 'vh15561@velhightech.com', '696951', '2026-09-07 11:17:13'),
+(8, 'vh15543@velhightech.com', '769986', '2026-09-07 11:17:18'),
+(9, 'vh15517@velhightech.com', '415271', '2026-09-07 11:20:38'),
+(10, 'vh15519@velhightech.com', '768131', '2026-09-07 11:28:12'),
+(11, 'vh15533@velhightech.com', '977654', '2026-09-07 11:28:22'),
+(12, 'vh15557@velhightech.com', '074292', '2026-09-07 11:37:40'),
+(13, 'vh15538@velhightech.com', '680461', '2026-09-07 11:38:21'),
+(14, 'vh15539@velhightech.com', '427348', '2026-09-07 11:41:46'),
+(15, 'Vh15526@velhightech.com', '476543', '2026-09-07 11:44:52'),
+(16, 'muthamizhselvan.kv@gmail.com', '491401', '2026-09-07 11:46:54'),
+(17, 'var200un@gmail.com', '662464', '2026-09-07 11:56:41'),
+(18, 'vh15563@velhightech.com', '290325', '2026-09-07 12:01:49'),
+(19, 'vh15551@velhightech.com', '511741', '2026-09-07 12:14:10'),
+(20, 'vh15550@velhightech.com', '627024', '2026-09-07 12:27:04'),
+(22, 'vh15553@velhightech.com', '406393', '2026-09-07 12:50:26'),
+(23, 'vh15527@velhightech.com', '539797', '2026-09-07 13:00:02'),
+(24, 'vh15568@velhightech.com', '250093', '2026-09-07 13:06:12'),
+(27, 'vh15511@velhightech.com', '861927', '2026-09-07 13:15:50'),
+(28, 'vh15554@velhightech.com', '233635', '2026-09-07 13:20:24'),
+(29, 'essacr_mech25@velhightech.com', '343802', '2026-09-07 13:23:22'),
+(30, 'vh15520@velhightech.com', '403867', '2026-09-07 13:33:51'),
+(31, 'vh15513@velhightech.com', '347332', '2026-09-07 14:43:24'),
+(32, 'vh15549@velhightech.com', '760246', '2026-09-07 14:44:15'),
+(33, 'vh15514@velhightech.com', '432394', '2026-09-07 15:05:03'),
+(34, 'vh15522@velhightech.com', '240530', '2026-09-09 02:53:49'),
+(35, 'karthick.s3335@gmail.com', '391317', '2026-09-09 02:55:36'),
+(36, 'vh15540@velhightech.com', '059950', '2026-09-09 03:49:36'),
+(37, 'vh15555@velhightech.com', '813363', '2026-09-09 08:25:17'),
+(38, 'vh15542@velhightech.com', '123154', '2026-09-09 08:49:08'),
+(40, 'vh15567@velhightech.com', '156577', '2026-09-10 03:31:40'),
+(41, 'Vh15544@velhightech.com', '617541', '2026-09-10 05:12:50'),
+(42, 'dhanushsinger872@gmail.com', '804710', '2026-09-26 03:41:26');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `reportsil`
+--
+
+CREATE TABLE `reportsil` (
+  `id` int(11) NOT NULL,
+  `event_id` int(11) DEFAULT NULL,
+  `report_type` varchar(100) NOT NULL,
+  `report_name` varchar(255) NOT NULL,
+  `file_path` varchar(255) NOT NULL,
+  `metadata` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin DEFAULT NULL,
+  `generated_by` varchar(100) DEFAULT NULL,
+  `generated_at` timestamp NOT NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `school_users`
+--
+
+CREATE TABLE `school_users` (
+  `id` int(11) NOT NULL,
+  `user_type` enum('STUDENT','TEACHER') NOT NULL,
+  `full_name` varchar(255) NOT NULL,
+  `gender` varchar(50) DEFAULT NULL,
+  `school_name` varchar(255) NOT NULL,
+  `roll_no_id` varchar(100) DEFAULT NULL,
+  `class_grade` varchar(50) DEFAULT NULL,
+  `designation` varchar(100) DEFAULT NULL,
+  `specialization` varchar(100) DEFAULT NULL,
+  `parent_name` varchar(255) DEFAULT NULL,
+  `contact_no` varchar(20) NOT NULL,
+  `email` varchar(255) NOT NULL,
+  `city` varchar(100) DEFAULT NULL,
+  `experience_years` int(11) DEFAULT 0,
+  `password` varchar(255) NOT NULL,
+  `aicte_id` varchar(50) DEFAULT NULL,
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
+
+--
+-- Dumping data for table `school_users`
+--
+
+INSERT INTO `school_users` (`id`, `user_type`, `full_name`, `gender`, `school_name`, `roll_no_id`, `class_grade`, `designation`, `specialization`, `parent_name`, `contact_no`, `email`, `city`, `experience_years`, `password`, `aicte_id`, `created_at`) VALUES
+(1, 'STUDENT', 'RAGUL N', 'Male', 'SRI VANI MATRIC HR SEC SCHOOL', '13872', '12th', NULL, NULL, 'NAGARAJ D', '8610229293', 'janaragul566@gmail.com', 'NAMAKKAL', 0, '$2y$10$AgYCoWHRuVqp.heHJ0GdFOOESs4OpkPjqXkdekt7Oy6BhaZ7uAVDe', 'SCH-S-15714', '2026-03-23 07:47:00'),
+(3, 'STUDENT', 'Ragul N', 'Male', 'SRI VANI MATRIC HR SEC SCHOOL', '13872', '8th', NULL, NULL, 'NAGARAJ D', '08610229293', 'vh13872@velhightech.com', 'Chennai', 0, '$2y$10$pX0Ik7ysGGrrW4/QO4nkNO6HI4PSp9MhJHSUryddeSYaU/3Y44hXW', 'SCH-S-69816', '2026-04-18 15:57:15'),
+(6, 'STUDENT', 'Ragul N', 'Male', 'SRIVANIMATRIC', '113024243113', '8th', NULL, NULL, 'KANAGA N', '8610229293', 'ragulrepto2028@gmail.com', 'NAMAKKAL', 0, '$2y$10$yt9Qy0cNd462kAhezLNE8OBggNMV5InNYZoincbfqsDT.e89bp452', 'SCH-S-40703', '2026-06-16 11:14:37');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `sectionsil`
+--
+
+CREATE TABLE `sectionsil` (
+  `id` int(11) NOT NULL,
+  `label` varchar(50) NOT NULL,
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
+
+--
+-- Dumping data for table `sectionsil`
+--
+
+INSERT INTO `sectionsil` (`id`, `label`, `created_at`) VALUES
+(1, 'A Section', '2026-03-23 12:06:16'),
+(2, 'B Section', '2026-03-23 12:06:16'),
+(3, 'C Section', '2026-03-23 12:06:16');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `skillsil`
+--
+
+CREATE TABLE `skillsil` (
+  `id` int(11) NOT NULL,
+  `name` varchar(100) NOT NULL,
+  `category` varchar(100) NOT NULL,
+  `description` text DEFAULT NULL,
+  `icon` varchar(50) DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `skillsil`
+--
+
+INSERT INTO `skillsil` (`id`, `name`, `category`, `description`, `icon`) VALUES
+(1, 'Artificial Intelligence', 'AI', 'Machine Learning, Deep Learning, Computer Vision', NULL),
+(2, 'Cloud Computing', 'Cloud', 'AWS, Azure, DevOps and Cloud Architecture', NULL),
+(3, 'Internet of Things (IoT)', 'IoT Systems', 'Embedded systems, Sensors, Hardware interface', NULL),
+(4, 'Data Science', 'Data', 'Data Analytics, Visualization, SQL, Big Data', NULL),
+(5, 'Robotics', 'Robotics', 'Automation, Robot Kinematics, Control systems', NULL),
+(6, 'Web Development', 'Full Stack', 'Modern frontend and robust backend architectures', NULL),
+(7, 'Cybersecurity', 'Security', 'Network safety, Ethical hacking, Data protection', NULL),
+(8, 'Frontend Development', 'Engineering', NULL, NULL),
+(9, 'Backend Core', 'Engineering', NULL, NULL),
+(10, 'Database Management', 'Infrastructure', NULL, NULL),
+(11, 'Cloud Architecture', 'Cloud', NULL, NULL),
+(12, 'AI & Machine Learning', 'AI', NULL, NULL),
+(13, 'Internet of Things', 'Hardware', NULL, NULL);
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `skill_badgesil`
+--
+
+CREATE TABLE `skill_badgesil` (
+  `id` int(11) NOT NULL,
+  `badge_name` varchar(100) NOT NULL,
+  `skill_id` int(11) NOT NULL,
+  `required_points` int(11) NOT NULL,
+  `icon` varchar(50) DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `skill_eventsil`
+--
+
+CREATE TABLE `skill_eventsil` (
+  `id` int(11) NOT NULL,
+  `event_id` int(11) NOT NULL,
+  `skill_id` int(11) NOT NULL,
+  `points_awarded` int(11) DEFAULT 20
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `studentsil`
+--
+
+CREATE TABLE `studentsil` (
+  `id` bigint(20) NOT NULL,
+  `name` varchar(255) NOT NULL,
+  `email` varchar(255) NOT NULL,
+  `profile_photo` varchar(255) DEFAULT NULL,
+  `dob` date DEFAULT NULL,
+  `section` varchar(10) DEFAULT NULL,
+  `vh_number` varchar(50) NOT NULL,
+  `department_id` int(11) DEFAULT NULL,
+  `academic_year_id` int(11) DEFAULT NULL,
+  `section_id` int(11) DEFAULT NULL,
+  `student_type_id` int(11) DEFAULT NULL,
+  `semester` varchar(20) DEFAULT NULL,
+  `mobile_number` varchar(20) DEFAULT NULL,
+  `password_hash` varchar(255) DEFAULT NULL,
+  `password_updated_at` datetime DEFAULT NULL,
+  `is_first_login` tinyint(1) DEFAULT 1,
+  `is_active` tinyint(1) DEFAULT 1,
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
+  `resume_link` varchar(255) DEFAULT NULL,
+  `github_link` varchar(255) DEFAULT NULL,
+  `linkedin_link` varchar(255) DEFAULT NULL,
+  `portfolio_link` varchar(255) DEFAULT NULL,
+  `updated_at` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
+  `roll_number` varchar(50) DEFAULT '',
+  `project_title` text DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
+
+--
+-- Dumping data for table `studentsil`
+--
+
+INSERT INTO `studentsil` (`id`, `name`, `email`, `profile_photo`, `dob`, `section`, `vh_number`, `department_id`, `academic_year_id`, `section_id`, `student_type_id`, `semester`, `mobile_number`, `password_hash`, `password_updated_at`, `is_first_login`, `is_active`, `created_at`, `resume_link`, `github_link`, `linkedin_link`, `portfolio_link`, `updated_at`, `roll_number`, `project_title`) VALUES
+(69, 'RAGUL N', 'vh13872@velhightech.com', '69_1787545168.png', '2005-11-01', 'B', 'VH13872', 3, 2, 2, 2, '4', '8610229293', '$2y$10$lC2VHRT71f1RPSzwl0ZK7OwjheAvVpHQZavUSg45HYRPz.5tUvWIK', '2026-03-16 14:31:55', 0, 1, '2026-03-16 14:30:38', '', NULL, NULL, NULL, '2026-08-24 04:19:28', '', NULL),
+(137, 'NALARASU M', 'vh12962_ai23@velhightech.com', NULL, NULL, NULL, 'VH12962', 3, 3, 2, 1, '6', '9095073117', '$2y$10$lpHDMaCbF4vVUAM.V5nGhu0ulkp9dRliuhp/2HtZbpQ9U3xvWXAMRu', NULL, 1, 1, '2026-03-23 16:24:50', NULL, NULL, NULL, NULL, '2026-03-23 16:24:50', '', NULL),
+(138, 'NANDAKUMAR D', 'vh12963_ai23@velhightech.com', NULL, NULL, NULL, 'VH12963', 3, 3, 2, 1, '6', '9941556860', '$2y$10$lpHDMaCbF4vVUAM.V5nGhu0ulkp9dRliuhp/2HtZbpQ9U3xvWXAMRu', NULL, 1, 1, '2026-03-23 16:24:50', NULL, NULL, NULL, NULL, '2026-03-23 16:24:50', '', NULL),
+(139, 'NANDAKUMAR S', 'vh12964_ai23@velhightech.com', NULL, NULL, NULL, 'VH12964', 3, 3, 2, 1, '6', '8870394895', '$2y$10$lpHDMaCbF4vVUAM.V5nGhu0ulkp9dRliuhp/2HtZbpQ9U3xvWXAMRu', NULL, 1, 1, '2026-03-23 16:24:50', NULL, NULL, NULL, NULL, '2026-03-23 16:24:50', '', NULL),
+(140, 'NARENDRAN K', 'vh12965_ai23@velhightech.com', NULL, NULL, NULL, 'VH12965', 3, 3, 2, 1, '6', '9444739956', '$2y$10$lpHDMaCbF4vVUAM.V5nGhu0ulkp9dRliuhp/2HtZbpQ9U3xvWXAMRu', NULL, 1, 1, '2026-03-23 16:24:50', NULL, NULL, NULL, NULL, '2026-03-23 16:24:50', '', NULL),
+(141, 'NAVANESH K', 'vh12966_ai23@velhightech.com', NULL, NULL, NULL, 'VH12966', 3, 3, 2, 1, '6', '7010365124', '$2y$10$lpHDMaCbF4vVUAM.V5nGhu0ulkp9dRliuhp/2HtZbpQ9U3xvWXAMRu', NULL, 1, 1, '2026-03-23 16:24:50', NULL, NULL, NULL, NULL, '2026-03-23 16:24:50', '', NULL),
+(142, 'NITHEESH KUMAR S', 'vh12967_ai23@velhightech.com', NULL, NULL, NULL, 'VH12967', 3, 3, 2, 1, '6', '8925604767', '$2y$10$lpHDMaCbF4vVUAM.V5nGhu0ulkp9dRliuhp/2HtZbpQ9U3xvWXAMRu', NULL, 1, 1, '2026-03-23 16:24:50', NULL, NULL, NULL, NULL, '2026-03-23 16:24:50', '', NULL),
+(143, 'PASKAL GARRY VINU F', 'vh12968_ai23@velhightech.com', NULL, NULL, NULL, 'VH12968', 3, 3, 2, 1, '6', '9042230858', '$2y$10$lpHDMaCbF4vVUAM.V5nGhu0ulkp9dRliuhp/2HtZbpQ9U3xvWXAMRu', NULL, 1, 1, '2026-03-23 16:24:50', NULL, NULL, NULL, NULL, '2026-03-23 16:24:50', '', NULL),
+(144, 'PETER JOHNSON S', 'vh12969_ai23@velhightech.com', NULL, NULL, NULL, 'VH12969', 3, 3, 2, 1, '6', '9176386465', '$2y$10$lpHDMaCbF4vVUAM.V5nGhu0ulkp9dRliuhp/2HtZbpQ9U3xvWXAMRu', NULL, 1, 1, '2026-03-23 16:24:50', NULL, NULL, NULL, NULL, '2026-03-23 16:24:50', '', NULL),
+(145, 'POOJA S', 'vh12970_ai23@velhightech.com', NULL, NULL, NULL, 'VH12970', 3, 3, 2, 1, '6', '8925244288', '$2y$10$lpHDMaCbF4vVUAM.V5nGhu0ulkp9dRliuhp/2HtZbpQ9U3xvWXAMRu', NULL, 1, 1, '2026-03-23 16:24:50', NULL, NULL, NULL, NULL, '2026-03-23 16:24:50', '', NULL),
+(146, 'PRAVEENA S', 'vh12971 _ai23@velhightech.com', NULL, NULL, NULL, 'VH12971', 3, 3, 2, 2, '6', '9043306365', '$2y$10$lpHDMaCbF4vVUAM.V5nGhu0ulkp9dRliuhp/2HtZbpQ9U3xvWXAMRu', NULL, 1, 1, '2026-03-23 16:24:50', NULL, NULL, NULL, NULL, '2026-03-24 09:38:54', '', NULL),
+(147, 'PRAVEENKUMAR V', 'vh12972 _ai23@velhightech.com', NULL, NULL, NULL, 'VH12972', 3, 3, 2, 2, '6', '8220196080', '$2y$10$lpHDMaCbF4vVUAM.V5nGhu0ulkp9dRliuhp/2HtZbpQ9U3xvWXAMRu', NULL, 1, 1, '2026-03-23 16:24:50', NULL, NULL, NULL, NULL, '2026-03-24 10:01:33', '', NULL),
+(148, 'PRIYADHARSHINI K', 'vh12973_ai23@velhightech.com', NULL, NULL, NULL, 'VH12973', 3, 3, 2, 1, '6', '9043326407', '$2y$10$lpHDMaCbF4vVUAM.V5nGhu0ulkp9dRliuhp/2HtZbpQ9U3xvWXAMRu', NULL, 1, 1, '2026-03-23 16:24:50', NULL, NULL, NULL, NULL, '2026-03-23 16:24:50', '', NULL),
+(149, 'RACKHATA P', 'vh12975_ai23@velhightech.com', NULL, NULL, NULL, 'VH12975', 3, 3, 2, 1, '6', '8939427130', '$2y$10$lpHDMaCbF4vVUAM.V5nGhu0ulkp9dRliuhp/2HtZbpQ9U3xvWXAMRu', NULL, 1, 1, '2026-03-23 16:24:50', NULL, NULL, NULL, NULL, '2026-03-23 16:24:50', '', NULL),
+(150, 'RAJARAM M', 'vh12976_ai23@velhightech.com', NULL, NULL, NULL, 'VH12976', 3, 3, 2, 1, '6', '8248926470', '$2y$10$lpHDMaCbF4vVUAM.V5nGhu0ulkp9dRliuhp/2HtZbpQ9U3xvWXAMRu', NULL, 1, 1, '2026-03-23 16:24:50', NULL, NULL, NULL, NULL, '2026-03-23 16:24:50', '', NULL),
+(151, 'RAJESH KUMAR N V', 'vh12977_ai23@velhightech.com', NULL, NULL, NULL, 'VH12977', 3, 3, 2, 1, '6', '7540008235', '$2y$10$lpHDMaCbF4vVUAM.V5nGhu0ulkp9dRliuhp/2HtZbpQ9U3xvWXAMRu', NULL, 1, 1, '2026-03-23 16:24:50', NULL, NULL, NULL, NULL, '2026-03-23 16:24:50', '', NULL),
+(152, 'RAMANESHWER N R', 'vh12978_ai23@velhightech.com', NULL, NULL, NULL, 'VH12978', 3, 3, 2, 1, '6', '8778154861', '$2y$10$lpHDMaCbF4vVUAM.V5nGhu0ulkp9dRliuhp/2HtZbpQ9U3xvWXAMRu', NULL, 1, 1, '2026-03-23 16:24:50', NULL, NULL, NULL, NULL, '2026-03-23 16:24:50', '', NULL),
+(153, 'RAMYAA M', 'vh12979_ai23@velhightech.com', NULL, NULL, NULL, 'VH12979', 3, 3, 2, 1, '6', '8807902144', '$2y$10$lpHDMaCbF4vVUAM.V5nGhu0ulkp9dRliuhp/2HtZbpQ9U3xvWXAMRu', NULL, 1, 1, '2026-03-23 16:24:50', NULL, NULL, NULL, NULL, '2026-03-23 16:24:50', '', NULL),
+(154, 'RICKHY R', 'vh12980_ai23@velhightech.com', NULL, NULL, NULL, 'VH12980', 3, 3, 2, 1, '6', '6383884605', '$2y$10$lpHDMaCbF4vVUAM.V5nGhu0ulkp9dRliuhp/2HtZbpQ9U3xvWXAMRu', NULL, 1, 1, '2026-03-23 16:24:50', NULL, NULL, NULL, NULL, '2026-03-23 16:24:50', '', NULL),
+(155, 'RISHIKANTH D', 'vh12981_ai23@velhightech.com', NULL, NULL, NULL, 'VH12981', 3, 3, 2, 1, '6', '9940481268', '$2y$10$lpHDMaCbF4vVUAM.V5nGhu0ulkp9dRliuhp/2HtZbpQ9U3xvWXAMRu', NULL, 1, 1, '2026-03-23 16:24:50', NULL, NULL, NULL, NULL, '2026-03-23 16:24:50', '', NULL),
+(156, 'ROGITH B', 'vh12982_ai23@velhightech.com', NULL, NULL, NULL, 'VH12982', 3, 3, 2, 1, '6', '7845390586', '$2y$10$lpHDMaCbF4vVUAM.V5nGhu0ulkp9dRliuhp/2HtZbpQ9U3xvWXAMRu', NULL, 1, 1, '2026-03-23 16:24:50', NULL, NULL, NULL, NULL, '2026-03-23 16:24:50', '', NULL),
+(157, 'ROHINI K', 'vh12983_ai23@velhightech.com', NULL, NULL, NULL, 'VH12983', 3, 3, 2, 1, '6', '9789048084', '$2y$10$lpHDMaCbF4vVUAM.V5nGhu0ulkp9dRliuhp/2HtZbpQ9U3xvWXAMRu', NULL, 1, 1, '2026-03-23 16:24:50', NULL, NULL, NULL, NULL, '2026-03-23 16:24:50', '', NULL),
+(158, 'SAMRAKSHAN V', 'vh12984_ai23@velhightech.com', NULL, NULL, NULL, 'VH12984', 3, 3, 2, 1, '6', '7358169663', '$2y$10$lpHDMaCbF4vVUAM.V5nGhu0ulkp9dRliuhp/2HtZbpQ9U3xvWXAMRu', NULL, 1, 1, '2026-03-23 16:24:50', NULL, NULL, NULL, NULL, '2026-03-23 16:24:50', '', NULL),
+(159, 'SANDHIYA A', 'vh12985_ai23@velhightech.com', NULL, NULL, NULL, 'VH12985', 3, 3, 2, 1, '6', '9080398059', '$2y$10$lpHDMaCbF4vVUAM.V5nGhu0ulkp9dRliuhp/2HtZbpQ9U3xvWXAMRu', NULL, 1, 1, '2026-03-23 16:24:50', NULL, NULL, NULL, NULL, '2026-03-23 16:24:50', '', NULL),
+(160, 'SANJAY V', 'vh12986_ai23@velhightech.com', NULL, NULL, NULL, 'VH12986', 3, 3, 2, 1, '6', '9342966108', '$2y$10$lpHDMaCbF4vVUAM.V5nGhu0ulkp9dRliuhp/2HtZbpQ9U3xvWXAMRu', NULL, 1, 1, '2026-03-23 16:24:50', NULL, NULL, NULL, NULL, '2026-03-23 16:24:50', '', NULL),
+(161, 'SANKARAN K R', 'sankaranminjur20@gmail.com', NULL, NULL, NULL, 'VHSANKARAN', 3, 3, 2, 1, '6', '8015082025', '$2y$10$lpHDMaCbF4vVUAM.V5nGhu0ulkp9dRliuhp/2HtZbpQ9U3xvWXAMRu', NULL, 1, 1, '2026-03-23 16:24:50', NULL, NULL, NULL, NULL, '2026-03-23 16:24:50', '', NULL),
+(162, 'SARAVANAN S', 'vh12988_ai23@velhightech.com', NULL, NULL, NULL, 'VH12988', 3, 3, 2, 1, '6', '8220106369', '$2y$10$lpHDMaCbF4vVUAM.V5nGhu0ulkp9dRliuhp/2HtZbpQ9U3xvWXAMRu', NULL, 1, 1, '2026-03-23 16:24:50', NULL, NULL, NULL, NULL, '2026-03-23 16:24:50', '', NULL),
+(163, 'SARUKESH M', 'vh12989_ai23@velhightech.com', NULL, NULL, NULL, 'VH12989', 3, 3, 2, 1, '6', '9790679879', '$2y$10$lpHDMaCbF4vVUAM.V5nGhu0ulkp9dRliuhp/2HtZbpQ9U3xvWXAMRu', NULL, 1, 1, '2026-03-23 16:24:50', NULL, NULL, NULL, NULL, '2026-03-23 16:24:50', '', NULL),
+(164, 'SATHIYANARAYANAN V', 'vh12990_ai23@velhightech.com', NULL, NULL, NULL, 'VH12990', 3, 3, 2, 1, '6', '8015213801', '$2y$10$lpHDMaCbF4vVUAM.V5nGhu0ulkp9dRliuhp/2HtZbpQ9U3xvWXAMRu', NULL, 1, 1, '2026-03-23 16:24:50', NULL, NULL, NULL, NULL, '2026-03-23 16:24:50', '', NULL),
+(165, 'SENTHIL NATHAN S', 'vh12991_ai23@velhightech.com', NULL, NULL, NULL, 'VH12991', 3, 3, 2, 1, '6', '8148458845', '$2y$10$lpHDMaCbF4vVUAM.V5nGhu0ulkp9dRliuhp/2HtZbpQ9U3xvWXAMRu', NULL, 1, 1, '2026-03-23 16:24:50', NULL, NULL, NULL, NULL, '2026-03-23 16:24:50', '', NULL),
+(166, 'SHALINI L', 'vh12992_ai23@velhightech.com', NULL, NULL, NULL, 'VH12992', 3, 3, 2, 1, '6', '9150477675', '$2y$10$lpHDMaCbF4vVUAM.V5nGhu0ulkp9dRliuhp/2HtZbpQ9U3xvWXAMRu', NULL, 1, 1, '2026-03-23 16:24:50', NULL, NULL, NULL, NULL, '2026-03-23 16:24:50', '', NULL),
+(167, 'SHANMUGAM I', 'vh12993_ai23@velhightech.com', NULL, NULL, NULL, 'VH12993', 3, 3, 2, 2, '6', '9840889422', '$2y$10$lpHDMaCbF4vVUAM.V5nGhu0ulkp9dRliuhp/2HtZbpQ9U3xvWXAMRu', NULL, 1, 1, '2026-03-23 16:24:50', NULL, NULL, NULL, NULL, '2026-03-23 16:24:50', '', NULL),
+(168, 'SHANMUGAM V G', 'vh12994_ai23@velhightech.com', NULL, NULL, NULL, 'VH12994', 3, 3, 2, 2, '6', '9597858377', '$2y$10$lpHDMaCbF4vVUAM.V5nGhu0ulkp9dRliuhp/2HtZbpQ9U3xvWXAMRu', NULL, 1, 1, '2026-03-23 16:24:50', NULL, NULL, NULL, NULL, '2026-03-23 16:24:50', '', NULL),
+(169, 'SHARON ANGELENE S', 'vh12995_ai23@velhightech.com', NULL, NULL, NULL, 'VH12995', 3, 3, 2, 2, '6', '9150460991', '$2y$10$lpHDMaCbF4vVUAM.V5nGhu0ulkp9dRliuhp/2HtZbpQ9U3xvWXAMRu', NULL, 1, 1, '2026-03-23 16:24:50', NULL, NULL, NULL, NULL, '2026-03-23 16:24:50', '', NULL),
+(170, 'SHERIN MIHA A', 'vh12996_ai23@velhightech.com', NULL, NULL, NULL, 'VH12996', 3, 3, 2, 2, '6', '9500959273', '$2y$10$lpHDMaCbF4vVUAM.V5nGhu0ulkp9dRliuhp/2HtZbpQ9U3xvWXAMRu', NULL, 1, 1, '2026-03-23 16:24:50', NULL, NULL, NULL, NULL, '2026-03-23 16:24:50', '', NULL),
+(171, 'SHINESHA S', 'vh12997_ai23@velhightech.com', NULL, NULL, NULL, 'VH12997', 3, 3, 2, 2, '6', '7305275238', '$2y$10$lpHDMaCbF4vVUAM.V5nGhu0ulkp9dRliuhp/2HtZbpQ9U3xvWXAMRu', NULL, 1, 1, '2026-03-23 16:24:50', NULL, NULL, NULL, NULL, '2026-03-23 16:24:50', '', NULL),
+(172, 'SHREE HARI S L', 'vh12998_ai23@velhightech.com', NULL, NULL, NULL, 'VH12998', 3, 3, 2, 2, '6', '9789983483', '$2y$10$lpHDMaCbF4vVUAM.V5nGhu0ulkp9dRliuhp/2HtZbpQ9U3xvWXAMRu', NULL, 1, 1, '2026-03-23 16:24:50', NULL, NULL, NULL, NULL, '2026-03-23 16:24:50', '', NULL),
+(173, 'SHYAM PRASATH S', 'vh12999_ai23@velhightech.com', NULL, NULL, NULL, 'VH12999', 3, 3, 2, 2, '6', '7845763716', '$2y$10$lpHDMaCbF4vVUAM.V5nGhu0ulkp9dRliuhp/2HtZbpQ9U3xvWXAMRu', NULL, 1, 1, '2026-03-23 16:24:50', NULL, NULL, NULL, NULL, '2026-03-23 16:24:50', '', NULL),
+(174, 'SHYAM SUNDAR R', 'vh13000_ai23@velhightech.com', NULL, NULL, NULL, 'VH13000', 3, 3, 2, 2, '6', '8015066153', '$2y$10$lpHDMaCbF4vVUAM.V5nGhu0ulkp9dRliuhp/2HtZbpQ9U3xvWXAMRu', NULL, 1, 1, '2026-03-23 16:24:50', NULL, NULL, NULL, NULL, '2026-03-23 16:24:50', '', NULL),
+(175, 'SOWMIYA S', 'vh13001_ai23@velhightech.com', NULL, NULL, NULL, 'VH13001', 3, 3, 2, 2, '6', '8122950528', '$2y$10$lpHDMaCbF4vVUAM.V5nGhu0ulkp9dRliuhp/2HtZbpQ9U3xvWXAMRu', NULL, 1, 1, '2026-03-23 16:24:50', NULL, NULL, NULL, NULL, '2026-03-23 16:24:50', '', NULL),
+(176, 'SRIRAM R', 'vh13002_ai23@velhightech.com', NULL, NULL, NULL, 'VH13002', 3, 3, 2, 2, '6', '7538831343', '$2y$10$lpHDMaCbF4vVUAM.V5nGhu0ulkp9dRliuhp/2HtZbpQ9U3xvWXAMRu', NULL, 1, 1, '2026-03-23 16:24:50', NULL, NULL, NULL, NULL, '2026-03-23 16:24:50', '', NULL),
+(177, 'SWETHAN Y', 'vh13003_ai23@velhightech.com', NULL, NULL, NULL, 'VH13003', 3, 3, 2, 2, '6', '9003612160', '$2y$10$lpHDMaCbF4vVUAM.V5nGhu0ulkp9dRliuhp/2HtZbpQ9U3xvWXAMRu', NULL, 1, 1, '2026-03-23 16:24:50', NULL, NULL, NULL, NULL, '2026-03-23 16:24:50', '', NULL),
+(178, 'TAMIL SELVAN P', 'vh13004_ai23@velhightech.com', NULL, NULL, NULL, 'VH13004', 3, 3, 2, 2, '6', '8015250977', '$2y$10$lpHDMaCbF4vVUAM.V5nGhu0ulkp9dRliuhp/2HtZbpQ9U3xvWXAMRu', NULL, 1, 1, '2026-03-23 16:24:50', NULL, NULL, NULL, NULL, '2026-03-23 16:24:50', '', NULL),
+(179, 'THAMIZHARASAN K', 'vh13005_ai23@velhightech.com', NULL, NULL, NULL, 'VH13005', 3, 3, 2, 2, '6', '9025305194', '$2y$10$EBow/HWlzB83HDJGsYEpxeOdXXrC1dGTkr5Lu6os.U19B1kYuR7a6', '2026-04-01 04:45:28', 0, 1, '2026-03-23 16:24:50', NULL, NULL, NULL, NULL, '2026-04-01 04:45:28', '', NULL),
+(180, 'THARANI R', 'vh13006_ai23@velhightech.com', NULL, NULL, NULL, 'VH13006', 3, 3, 2, 2, '6', '9361449867', '$2y$10$lpHDMaCbF4vVUAM.V5nGhu0ulkp9dRliuhp/2HtZbpQ9U3xvWXAMRu', NULL, 1, 1, '2026-03-23 16:24:50', NULL, NULL, NULL, NULL, '2026-03-23 16:24:50', '', NULL),
+(181, 'THARSHAN R', 'vh13007_ai23@velhightech.com', NULL, NULL, NULL, 'VH13007', 3, 3, 2, 2, '6', '8122057204', '$2y$10$lpHDMaCbF4vVUAM.V5nGhu0ulkp9dRliuhp/2HtZbpQ9U3xvWXAMRu', NULL, 1, 1, '2026-03-23 16:24:50', NULL, NULL, NULL, NULL, '2026-03-23 16:24:50', '', NULL),
+(182, 'THARUN O', 'vh13008_ai23@velhightech.com', NULL, NULL, NULL, 'VH13008', 3, 3, 2, 2, '6', '9941160021', '$2y$10$lpHDMaCbF4vVUAM.V5nGhu0ulkp9dRliuhp/2HtZbpQ9U3xvWXAMRu', NULL, 1, 1, '2026-03-23 16:24:50', NULL, NULL, NULL, NULL, '2026-03-23 16:24:50', '', NULL),
+(183, 'THEJAASH P', 'vh13009_ai23@velhightech.com', NULL, NULL, NULL, 'VH13009', 3, 3, 2, 2, '6', '8189805820', '$2y$10$lpHDMaCbF4vVUAM.V5nGhu0ulkp9dRliuhp/2HtZbpQ9U3xvWXAMRu', NULL, 1, 1, '2026-03-23 16:24:50', NULL, NULL, NULL, NULL, '2026-03-23 16:24:50', '', NULL),
+(184, 'THEJESH M', 'vh13010_ai23@velhightech.com', NULL, NULL, NULL, 'VH13010', 3, 3, 2, 2, '6', '7339176264', '$2y$10$lpHDMaCbF4vVUAM.V5nGhu0ulkp9dRliuhp/2HtZbpQ9U3xvWXAMRu', NULL, 1, 1, '2026-03-23 16:24:50', NULL, NULL, NULL, NULL, '2026-03-23 16:24:50', '', NULL),
+(185, 'THENNAVAN M', 'vh13011_ai23@velhightech.com', NULL, NULL, NULL, 'VH13011', 3, 3, 2, 2, '6', '8072492252', '$2y$10$lpHDMaCbF4vVUAM.V5nGhu0ulkp9dRliuhp/2HtZbpQ9U3xvWXAMRu', NULL, 1, 1, '2026-03-23 16:24:50', NULL, NULL, NULL, NULL, '2026-03-23 16:24:50', '', NULL),
+(186, 'VAISHALI S', 'vh13012_ai23@velhightech.com', NULL, NULL, NULL, 'VH13012', 3, 3, 2, 2, '6', '8015922689', '$2y$10$lpHDMaCbF4vVUAM.V5nGhu0ulkp9dRliuhp/2HtZbpQ9U3xvWXAMRu', NULL, 1, 1, '2026-03-23 16:24:50', NULL, NULL, NULL, NULL, '2026-03-23 16:24:50', '', NULL),
+(187, 'VAISHNAVI K', 'vh13021_ai23@velhightech.com', NULL, NULL, NULL, 'VH13021', 3, 3, 2, 2, '6', '9597824466', '$2y$10$lpHDMaCbF4vVUAM.V5nGhu0ulkp9dRliuhp/2HtZbpQ9U3xvWXAMRu', NULL, 1, 1, '2026-03-23 16:24:50', NULL, NULL, NULL, NULL, '2026-03-23 16:24:50', '', NULL),
+(188, 'VASANTH N', 'vh13013_ai23@velhightech.com', NULL, NULL, NULL, 'VH13013', 3, 3, 2, 2, '6', '8610131545', '$2y$10$lpHDMaCbF4vVUAM.V5nGhu0ulkp9dRliuhp/2HtZbpQ9U3xvWXAMRu', NULL, 1, 1, '2026-03-23 16:24:50', NULL, NULL, NULL, NULL, '2026-03-23 16:24:50', '', NULL),
+(189, 'VIGNESH K', 'vh13014_ai23@velhightech.com', NULL, NULL, NULL, 'VH13014', 3, 3, 2, 2, '6', '9791139172', '$2y$10$lpHDMaCbF4vVUAM.V5nGhu0ulkp9dRliuhp/2HtZbpQ9U3xvWXAMRu', NULL, 1, 1, '2026-03-23 16:24:50', NULL, NULL, NULL, NULL, '2026-03-23 16:24:50', '', NULL),
+(190, 'VIGNESHWAR M', 'vh13015_ai23@velhightech.com', NULL, NULL, NULL, 'VH13015', 3, 3, 2, 2, '6', '9150955759', '$2y$10$lpHDMaCbF4vVUAM.V5nGhu0ulkp9dRliuhp/2HtZbpQ9U3xvWXAMRu', NULL, 1, 1, '2026-03-23 16:24:50', NULL, NULL, NULL, NULL, '2026-03-23 16:24:50', '', NULL),
+(191, 'VISHAL A', 'vh13016_ai23@velhightech.com', NULL, NULL, NULL, 'VH13016', 3, 3, 2, 2, '6', '9150316795', '$2y$10$lpHDMaCbF4vVUAM.V5nGhu0ulkp9dRliuhp/2HtZbpQ9U3xvWXAMRu', NULL, 1, 1, '2026-03-23 16:24:50', NULL, NULL, NULL, NULL, '2026-03-23 16:24:50', '', NULL),
+(192, 'VOVYAA SRI M', 'vh13017_ai23@velhightech.com', NULL, NULL, NULL, 'VH13017', 3, 3, 2, 2, '6', '7200110995', '$2y$10$lpHDMaCbF4vVUAM.V5nGhu0ulkp9dRliuhp/2HtZbpQ9U3xvWXAMRu', NULL, 1, 1, '2026-03-23 16:24:50', NULL, NULL, NULL, NULL, '2026-03-23 16:24:50', '', NULL),
+(193, 'YASVANTHINI T', 'vh13018_ai23@velhightech.com', NULL, NULL, NULL, 'VH13018', 3, 3, 2, 2, '6', '9342002970', '$2y$10$lpHDMaCbF4vVUAM.V5nGhu0ulkp9dRliuhp/2HtZbpQ9U3xvWXAMRu', NULL, 1, 1, '2026-03-23 16:24:50', NULL, NULL, NULL, NULL, '2026-03-23 16:24:50', '', NULL),
+(194, 'YATHAVARAJ M', 'vh13019_ai23@velhightech.com', NULL, NULL, NULL, 'VH13019', 3, 3, 2, 2, '6', '8825751549', '$2y$10$lpHDMaCbF4vVUAM.V5nGhu0ulkp9dRliuhp/2HtZbpQ9U3xvWXAMRu', NULL, 1, 1, '2026-03-23 16:24:50', NULL, NULL, NULL, NULL, '2026-03-23 16:24:50', '', NULL),
+(195, 'YOGAAISWARYHAA M S', 'vh13020_ai23@velhightech.com', NULL, NULL, NULL, 'VH13020', 3, 3, 2, 2, '6', '6369298556', '$2y$10$lpHDMaCbF4vVUAM.V5nGhu0ulkp9dRliuhp/2HtZbpQ9U3xvWXAMRu', NULL, 1, 1, '2026-03-23 16:24:50', NULL, NULL, NULL, NULL, '2026-03-23 16:24:50', '', NULL),
+(196, 'DINESH M', 'vh11923_ai22@velhightech.com', NULL, NULL, NULL, 'VH11923', 3, 3, 2, 2, '6', '8438910937', '$2y$10$lpHDMaCbF4vVUAM.V5nGhu0ulkp9dRliuhp/2HtZbpQ9U3xvWXAMRu', NULL, 1, 1, '2026-03-23 16:24:50', NULL, NULL, NULL, NULL, '2026-03-24 09:40:45', '', NULL),
+(197, 'KAMALESH M', 'kamalesh_ai23@velhightech.com', NULL, NULL, NULL, 'VH13571', 3, 3, 2, 2, '6', '9363476481', '$2y$10$lpHDMaCbF4vVUAM.V5nGhu0ulkp9dRliuhp/2HtZbpQ9U3xvWXAMRu', NULL, 1, 1, '2026-03-23 16:24:50', NULL, NULL, NULL, NULL, '2026-03-23 16:24:50', '', NULL),
+(199, 'RAGUL J', 'ragulrepto2028@gmail.com', NULL, NULL, NULL, 'VH13867', 3, 2, NULL, NULL, '4', '8610229293', '$2y$10$pzVdNR.oH2MNYTBDKDpryu0y/cnDc5Eaw8lYBm3NUAww9/2r2GLcS', NULL, 0, 1, '2026-06-09 11:14:03', NULL, NULL, NULL, NULL, '2026-06-09 11:14:03', '', NULL),
+(200, 'PRAVEEN V', 'vh13868@velhightech.com', NULL, NULL, 'B', 'VH13868', 3, 3, 2, 2, '5', '13872', '$2y$12$jSePzW8jEJ8HsqSTj8ACxONfJJWrJZx09U3Rt7cWK7JdvVHhJnInC', NULL, 0, 1, '2026-08-19 09:51:26', NULL, NULL, NULL, NULL, '2026-08-19 09:51:26', '', NULL),
+(201, 'S DHANUSH', 'vh15543@velhightech.com', NULL, '2007-07-23', 'A Section', 'VH15543', 8, 2, 1, 1, '3', '9500588342', '$2y$12$.uPZHaImuD7a/1U5OF3FNe0Pg3bdTqlxgn1z7H8417EpdbEGeFhPa', NULL, 0, 1, '2026-09-07 11:17:51', NULL, NULL, NULL, NULL, '2026-09-07 11:22:52', '', NULL),
+(202, 'VISHNUPRASATH M', 'vh15561@velhightech.com', NULL, NULL, 'A', 'VH15561', 8, 2, 1, 3, '3', '8248381538', '$2y$12$9C09vjsODUF5is5IHbzSVe1PytPRimkg9K982V.mzJ1RWZ2VcVtIa', NULL, 0, 1, '2026-09-07 11:18:06', NULL, NULL, NULL, NULL, '2026-09-07 11:18:06', '', NULL),
+(203, 'ABINESH R S', 'vh15517@velhightech.com', NULL, NULL, 'A', 'VH15517', 8, 2, 1, 1, '3', '6385949615', '$2y$12$ZrThXNLiUAZMEqIfdeJQmeER6DSWAS.Tm0Z08wU8r/KRJEuyhG0wO', NULL, 0, 1, '2026-09-07 11:20:58', NULL, NULL, NULL, NULL, '2026-09-07 11:20:58', '', NULL),
+(204, 'DINESH KARTHICK A', 'vh15519@velhightech.com', NULL, NULL, 'A', 'VH15519', 8, 2, 1, 1, '3', '9710189748', '$2y$12$WhTGcgQJ0SASj1v2kEdBlOKDGX60eQ9sG7H.uSyhDT.CDWQe6OLkO', NULL, 0, 1, '2026-09-07 11:28:52', NULL, NULL, NULL, NULL, '2026-09-07 11:28:52', '', NULL),
+(205, 'JOEL RAJ', 'vh15533@velhightech.com', NULL, NULL, 'A', 'VH15533', 8, 2, 1, 2, '3', '7358243816', '$2y$12$HWzYVZM2QMwBdBPMaPfxKeZEm6yInJQa1J0TgKKlQIrLu.wBAij5C', NULL, 0, 1, '2026-09-07 11:29:11', NULL, NULL, NULL, NULL, '2026-09-07 11:29:11', '', NULL),
+(206, 'GAGAN', 'vh15557@velhightech.com', NULL, NULL, 'A', 'VH15557', 8, 2, 1, 1, '3', '8939312919', '$2y$12$YUk9YcF3erpvVH.T1HsiteNjKm16UATZWxTBMF15T.7jtgFrTUXEu', NULL, 0, 1, '2026-09-07 11:38:37', NULL, NULL, NULL, NULL, '2026-09-07 11:38:37', '', NULL),
+(207, 'RISHI VARDHAN.S', 'vh15538@velhightech.com', NULL, NULL, 'A', 'VH15538', 8, 2, 1, 1, '3', '9677516624', '$2y$12$vf6r5Z/wSPebfJcyWhpL5urVkE.OFP62mPNtT5GlyMex4hS5Eg4RC', NULL, 0, 1, '2026-09-07 11:40:15', NULL, NULL, NULL, NULL, '2026-09-07 11:40:15', '', NULL),
+(208, 'MUTHULAKSHMI B', 'vh15539@velhightech.com', NULL, NULL, 'A', 'VH15539', 8, 2, 1, 2, '3', '6383015602', '$2y$12$s0LPODMkPt.hcUAsaXO8nui4mOcFpCKdEs/BayqysOKo9KB0Ibmie', NULL, 0, 1, '2026-09-07 11:42:07', NULL, NULL, NULL, NULL, '2026-09-07 11:42:07', '', NULL),
+(209, 'BARATH E', 'Vh15526@velhightech.com', NULL, NULL, 'A', 'VH15526', 8, 2, 1, 1, '3', '6374505976', '$2y$12$n/JW0QQUfLCdQwwmfgS83.o/YPq.F6j46MZPWvLoFMa80U2pBfZuq', NULL, 0, 1, '2026-09-07 11:46:13', NULL, NULL, NULL, NULL, '2026-09-07 11:46:13', '', NULL),
+(210, 'MUTHAMIZHSELVAN K', 'muthamizhselvan.kv@gmail.com', NULL, NULL, 'A', 'VH15559', 8, 2, 1, 2, '3', '7010', '$2y$12$7EJy05F8ydCZjhnVP2fPp.vh4KJ3YjQNp11ZPDgRtrGsBh1lOwZ8q', NULL, 0, 1, '2026-09-07 11:47:39', NULL, NULL, NULL, NULL, '2026-09-07 11:47:39', '', NULL),
+(211, 'VARUN R', 'var200un@gmail.com', NULL, '2007-10-28', 'A Section', 'VH15556', 8, 2, 1, 2, '3', '7904345166', '$2y$12$bgfNZv9WTCAW/1DFgNCd5eAazQ5nyflPNx6IY2e2rYFrcHKZ1xG/O', NULL, 0, 1, '2026-09-07 11:57:29', NULL, NULL, NULL, NULL, '2026-09-07 12:07:08', '', NULL),
+(212, 'RABI MESHAK.S', 'vh15563@velhightech.com', NULL, '2007-04-23', 'A Section', 'VH15563', 8, 2, 1, 2, '3', '6379834114', '$2y$12$QP3h8fLdE5ZESnzfr3McFusWRqQqmWbMmjECkvO2SOju44taMYh12', NULL, 0, 1, '2026-09-07 12:02:35', NULL, NULL, NULL, NULL, '2026-09-07 12:42:14', '', NULL),
+(213, 'MANOJ KUMAR', 'vh15551@velhightech.com', NULL, NULL, 'A', 'VH15551', 8, 2, 1, 2, '3', '+917094828135', '$2y$12$1C/RVIHBRwie3gLsq9SElunagWlg8OGzRZdc/Xo7M4qLupwGh4cIG', NULL, 0, 1, '2026-09-07 12:14:37', NULL, NULL, NULL, NULL, '2026-09-07 12:14:37', '', NULL),
+(214, 'B SHAMSON', 'vh15550@velhightech.com', NULL, NULL, 'A', 'VH15550', 8, 2, 1, 2, '3', '7418916685', '$2y$12$ZQuEVKhOUr6.AHwkN8NKj.Zh5FHGi2IfYs9yvjX3G9WEvuwMdfFtu', NULL, 0, 1, '2026-09-07 12:27:39', NULL, NULL, NULL, NULL, '2026-09-07 12:27:39', '', NULL),
+(215, 'NIVETHITHA S', 'vh15537@velhightech.com', NULL, NULL, 'A', 'VH15537', 8, 2, 1, 2, '3', '8925137669', '$2y$12$jsGQhziVRX0cASwwOjLCBugP/7PG/nE1EAwhCNgngiPVo2U1joL.2', '2026-09-09 10:51:25', 0, 1, '2026-09-07 12:38:22', NULL, NULL, NULL, NULL, '2026-09-09 08:51:25', '', NULL),
+(216, 'SARANIAN R', 'vh15553@velhightech.com', NULL, '2007-02-20', 'A Section', 'VH15553', 8, 2, 1, 1, '3', '7708677294', '$2y$12$zA5WbTaPvjHP1dyGrdH0/etBRhg7363meB/YNsWfc4piHCTmu0eHa', NULL, 0, 1, '2026-09-07 12:51:05', NULL, NULL, NULL, NULL, '2026-09-07 12:58:32', '', NULL),
+(217, 'BHARATHI RAJA', 'vh15527@velhightech.com', NULL, NULL, 'A', 'VH15527', 8, 2, 1, 1, '3', '7904532973', '$2y$12$3t8PBXEk256NdhCGgInx2eXqf34psWkZhBFc0UUge8jFpjFsYDQIe', NULL, 0, 1, '2026-09-07 13:00:31', NULL, NULL, NULL, NULL, '2026-09-07 13:00:31', '', NULL),
+(218, 'MUKESH SHARMA VP', 'vh15568@velhightech.com', NULL, NULL, 'A', 'VH15568', 8, 2, 1, 2, '3', '9384332227', '$2y$12$.lw2yboCDJAFGm/bjZxN7OU.68W.tIG.19BseoeLfiKVlLjxqo7r.', NULL, 0, 1, '2026-09-07 13:06:56', NULL, NULL, NULL, NULL, '2026-09-07 13:06:56', '', NULL),
+(219, 'N.HARI SASTHA', 'vh15511@velhightech.com', NULL, NULL, 'A', 'VH15511', 8, 2, 1, 1, '3', '8072026054', '$2y$12$3IP7UC8VCEGPKNjrfveSdO/8AHrvis2T1IBX4wjVSUZ2Qmaj01ELG', NULL, 0, 1, '2026-09-07 13:16:11', NULL, NULL, NULL, NULL, '2026-09-07 13:16:11', '', NULL),
+(220, 'ANAND KUMAR  M', 'vh15554@velhightech.com', NULL, NULL, 'A', 'VH15554', 8, 2, 1, 1, '3', '+91 8220823063', '$2y$12$Ue.iCor5jkqkOV151ONwTOAEOtHRO4XqX.fOnDDJwudWiWls0RrIi', NULL, 0, 1, '2026-09-07 13:20:49', NULL, NULL, NULL, NULL, '2026-09-07 13:20:49', '', NULL),
+(221, 'BHUPESH VASU S', 'vh15520@velhightech.com', NULL, NULL, 'A', 'VH15520', 8, 2, 1, 1, '3', '7338824849', '$2y$12$jyVNqmp1Lc1Bgq8vLDq0Z.ixPkEw.NYSrGA3lIa0AgtaHiybjMcsG', NULL, 0, 1, '2026-09-07 13:35:24', NULL, NULL, NULL, NULL, '2026-09-07 13:35:24', '', NULL),
+(222, 'MANISH.A', 'vh15513@velhightech.com', NULL, NULL, 'A', 'VH15513', 8, 2, 1, 2, '3', '9025077725', '$2y$12$1OE.wmeEfxPOM9zzY9H2EOCgRJ/vM7uYu0YiMIRbguDCQEQYy8tJK', NULL, 0, 1, '2026-09-07 14:44:07', NULL, NULL, NULL, NULL, '2026-09-07 14:44:07', '', NULL),
+(223, 'GANESHKUMAR S', 'vh15549@velhightech.com', NULL, NULL, 'A', 'VH15549', 8, 2, 1, 1, '3', '6381233682', '$2y$12$0104XJxI3hvYJkZFF/7CtOq1Cq17dQksZQY.j9Z9nbXZmbK39bm3.', NULL, 0, 1, '2026-09-07 14:44:48', NULL, NULL, NULL, NULL, '2026-09-07 14:44:48', '', NULL),
+(224, 'LOKESH R', 'vh15514@velhightech.com', NULL, NULL, 'A', 'VH15514', 8, 2, 1, 2, '3', '6369332548', '$2y$12$UUl.6Hi8Cs97NN/OhAQHDOE0GDe2h1CeBYW8vUJ/.1kF5RVVFK3G.', NULL, 0, 1, '2026-09-07 15:06:09', NULL, NULL, NULL, NULL, '2026-09-07 15:06:09', '', NULL),
+(225, 'KARTHICK', 'karthick.s3335@gmail.com', NULL, NULL, 'A', 'VH15522', 8, 2, 1, 2, '3', '7397229335', '$2y$12$lZ3p9ac44xyBSifSiouxL.WGnCsSoKhc653yHbukRMUH4N/okJnP.', NULL, 0, 1, '2026-09-09 02:56:39', NULL, NULL, NULL, NULL, '2026-09-09 02:56:39', '', NULL),
+(226, 'AFNAL ROJAN R', 'vh15540@velhightech.com', NULL, '2008-02-02', 'A Section', 'VH15540', 8, 2, 1, 1, '3', '+916385346975', '$2y$12$QaYF6LoiPXl0c6ycskNl2.ijlerMojN4gZoItDhoMLq3RmSkDzd2q', NULL, 0, 1, '2026-09-09 03:50:10', NULL, NULL, NULL, NULL, '2026-09-09 03:51:21', '', NULL),
+(227, 'JITHESH KUMAR  P', 'vh15555@velhightech.com', NULL, NULL, 'A', 'VH15555', 8, 2, 1, 1, '3', '9342563048', '$2y$12$uldIrhxLo1JlNjZYwmecD.hMDAjJV1CLZizggHOKlGqpxoMDfuEB.', NULL, 0, 1, '2026-09-09 08:26:23', NULL, NULL, NULL, NULL, '2026-09-09 08:26:23', '', NULL),
+(228, 'FENISH FS', 'vh15542@velhightech.com', NULL, NULL, 'A', 'VH15542', 8, 2, 1, 1, '3', '8925063183', '$2y$12$JX2y4G4dmgpn0d0nQ09xbOXCGDvOG/EBFMuUb3qb/dmsqzcZrN3Ke', NULL, 0, 1, '2026-09-09 08:49:56', NULL, NULL, NULL, NULL, '2026-09-09 08:49:56', '', NULL),
+(229, 'SANTHOSH A', 'vh15567@velhightech.com', NULL, NULL, 'A', 'VH15567', 8, 2, 1, 2, '3', '8148398747', '$2y$12$fzBUkoACoTVYlSuafFfBPefY5xE0GhpVfj5PFXkIsnsijMHXw80Wa', NULL, 0, 1, '2026-09-10 03:33:36', NULL, NULL, NULL, NULL, '2026-09-10 03:33:36', '', NULL),
+(230, 'NATESH MANI', 'Vh15544@velhightech.com', NULL, NULL, 'A', 'VH15544', 8, 2, 1, 1, '3', '+91 8122731502', '$2y$12$9thqfssEBeF9PnhLvg7bye21L2sprobWYI144QZoU94Lsb6.XTkCS', NULL, 0, 1, '2026-09-10 05:14:37', NULL, NULL, NULL, NULL, '2026-09-10 05:14:37', '', NULL);
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `student_skillsil`
+--
+
+CREATE TABLE `student_skillsil` (
+  `id` int(11) NOT NULL,
+  `student_id` int(11) NOT NULL,
+  `user_type` enum('INSTITUTIONAL','SCHOOL') DEFAULT 'INSTITUTIONAL',
+  `skill_id` int(11) NOT NULL,
+  `points` int(11) DEFAULT 0,
+  `progress_percentage` int(11) DEFAULT 0,
+  `level` varchar(20) DEFAULT 'Beginner',
+  `last_updated` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `student_skillsil`
+--
+
+INSERT INTO `student_skillsil` (`id`, `student_id`, `user_type`, `skill_id`, `points`, `progress_percentage`, `level`, `last_updated`) VALUES
+(1, 69, 'INSTITUTIONAL', 1, 30, 12, 'Beginner', '2026-03-27 08:33:49');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `student_typesil`
+--
+
+CREATE TABLE `student_typesil` (
+  `id` int(11) NOT NULL,
+  `label` varchar(50) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
+
+--
+-- Dumping data for table `student_typesil`
+--
+
+INSERT INTO `student_typesil` (`id`, `label`) VALUES
+(3, 'All Students'),
+(1, 'First 30'),
+(2, 'Last 30');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `system_settingsil`
+--
+
+CREATE TABLE `system_settingsil` (
+  `setting_key` varchar(100) NOT NULL,
+  `setting_value` varchar(255) DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
+
+--
+-- Dumping data for table `system_settingsil`
+--
+
+INSERT INTO `system_settingsil` (`setting_key`, `setting_value`) VALUES
+('advanced_security', '1'),
+('attendance_security', '1');
+
+--
+-- Indexes for dumped tables
+--
+
+--
+-- Indexes for table `academic_yearsil`
+--
+ALTER TABLE `academic_yearsil`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `label` (`label`);
+
+--
+-- Indexes for table `admins`
+--
+ALTER TABLE `admins`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `hts_id` (`hts_id`),
+  ADD UNIQUE KEY `email` (`email`);
+
+--
+-- Indexes for table `attendanceil`
+--
+ALTER TABLE `attendanceil`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `unique_session_attendance` (`event_id`,`student_id`,`session_date`,`session_type`),
+  ADD KEY `student_id` (`student_id`);
+
+--
+-- Indexes for table `awards_master`
+--
+ALTER TABLE `awards_master`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `unique_award` (`award_type`,`award_name`);
+
+--
+-- Indexes for table `certificate_recordsil`
+--
+ALTER TABLE `certificate_recordsil`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `certificate_number` (`certificate_number`),
+  ADD UNIQUE KEY `unique_student_event` (`event_id`,`student_id`),
+  ADD KEY `event_id` (`event_id`),
+  ADD KEY `student_id` (`student_id`);
+
+--
+-- Indexes for table `completed_projects`
+--
+ALTER TABLE `completed_projects`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `project_submission_id` (`project_submission_id`);
+
+--
+-- Indexes for table `departmentsil`
+--
+ALTER TABLE `departmentsil`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `code` (`code`);
+
+--
+-- Indexes for table `eventsil`
+--
+ALTER TABLE `eventsil`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `fk_events_section` (`section_id`);
+
+--
+-- Indexes for table `event_awards`
+--
+ALTER TABLE `event_awards`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `idx_event` (`event_id`);
+
+--
+-- Indexes for table `event_email_logs`
+--
+ALTER TABLE `event_email_logs`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `event_student` (`event_id`,`student_id`),
+  ADD KEY `status` (`status`);
+
+--
+-- Indexes for table `event_evidenceil`
+--
+ALTER TABLE `event_evidenceil`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `event_id` (`event_id`);
+
+--
+-- Indexes for table `event_expensesil`
+--
+ALTER TABLE `event_expensesil`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `event_id` (`event_id`);
+
+--
+-- Indexes for table `event_registration_tokens`
+--
+ALTER TABLE `event_registration_tokens`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `token_hash` (`token_hash`),
+  ADD KEY `event_student` (`event_id`,`student_id`);
+
+--
+-- Indexes for table `facultiesil`
+--
+ALTER TABLE `facultiesil`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `hts_id` (`hts_id`),
+  ADD KEY `fk_faculty_dept` (`department_id`);
+
+--
+-- Indexes for table `feedbackil`
+--
+ALTER TABLE `feedbackil`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `unique_feedback` (`event_id`,`student_id`),
+  ADD KEY `student_id` (`student_id`);
+
+--
+-- Indexes for table `issued_certificatesil`
+--
+ALTER TABLE `issued_certificatesil`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `certificate_number` (`certificate_number`),
+  ADD UNIQUE KEY `unique_student_event` (`event_id`,`student_id`),
+  ADD KEY `student_id` (`student_id`);
+
+--
+-- Indexes for table `lab_access_requestsil`
+--
+ALTER TABLE `lab_access_requestsil`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `idx_user_type_lab` (`student_id`,`user_type`);
+
+--
+-- Indexes for table `lab_equipmentil`
+--
+ALTER TABLE `lab_equipmentil`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `lab_id` (`lab_id`);
+
+--
+-- Indexes for table `lab_masteril`
+--
+ALTER TABLE `lab_masteril`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `lab_name` (`lab_name`);
+
+--
+-- Indexes for table `portal_studentsil`
+--
+ALTER TABLE `portal_studentsil`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `unique_vh_number` (`vh_number`),
+  ADD KEY `department_id` (`department_id`),
+  ADD KEY `academic_year_id` (`academic_year_id`);
+
+--
+-- Indexes for table `project_submissionsil`
+--
+ALTER TABLE `project_submissionsil`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `registrationsil`
+--
+ALTER TABLE `registrationsil`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `event_id` (`event_id`),
+  ADD KEY `idx_user_type_student` (`student_id`,`user_type`);
+
+--
+-- Indexes for table `registration_otps`
+--
+ALTER TABLE `registration_otps`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `email` (`email`);
+
+--
+-- Indexes for table `reportsil`
+--
+ALTER TABLE `reportsil`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `event_id` (`event_id`);
+
+--
+-- Indexes for table `school_users`
+--
+ALTER TABLE `school_users`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `email` (`email`),
+  ADD UNIQUE KEY `aicte_id` (`aicte_id`);
+
+--
+-- Indexes for table `sectionsil`
+--
+ALTER TABLE `sectionsil`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `label` (`label`);
+
+--
+-- Indexes for table `skillsil`
+--
+ALTER TABLE `skillsil`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `name` (`name`);
+
+--
+-- Indexes for table `skill_badgesil`
+--
+ALTER TABLE `skill_badgesil`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `skill_eventsil`
+--
+ALTER TABLE `skill_eventsil`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `event_id` (`event_id`);
+
+--
+-- Indexes for table `studentsil`
+--
+ALTER TABLE `studentsil`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `vh_number` (`vh_number`),
+  ADD KEY `fk_student_section` (`section_id`),
+  ADD KEY `fk_student_type` (`student_type_id`);
+
+--
+-- Indexes for table `student_skillsil`
+--
+ALTER TABLE `student_skillsil`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `student_skill` (`student_id`,`skill_id`);
+
+--
+-- Indexes for table `student_typesil`
+--
+ALTER TABLE `student_typesil`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `label` (`label`);
+
+--
+-- Indexes for table `system_settingsil`
+--
+ALTER TABLE `system_settingsil`
+  ADD PRIMARY KEY (`setting_key`);
+
+--
+-- AUTO_INCREMENT for dumped tables
+--
+
+--
+-- AUTO_INCREMENT for table `academic_yearsil`
+--
+ALTER TABLE `academic_yearsil`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
+
+--
+-- AUTO_INCREMENT for table `admins`
+--
+ALTER TABLE `admins`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+
+--
+-- AUTO_INCREMENT for table `attendanceil`
+--
+ALTER TABLE `attendanceil`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=667;
+
+--
+-- AUTO_INCREMENT for table `awards_master`
+--
+ALTER TABLE `awards_master`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=52;
+
+--
+-- AUTO_INCREMENT for table `certificate_recordsil`
+--
+ALTER TABLE `certificate_recordsil`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=55;
+
+--
+-- AUTO_INCREMENT for table `completed_projects`
+--
+ALTER TABLE `completed_projects`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
+
+--
+-- AUTO_INCREMENT for table `departmentsil`
+--
+ALTER TABLE `departmentsil`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=10;
+
+--
+-- AUTO_INCREMENT for table `eventsil`
+--
+ALTER TABLE `eventsil`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=14;
+
+--
+-- AUTO_INCREMENT for table `event_awards`
+--
+ALTER TABLE `event_awards`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+
+--
+-- AUTO_INCREMENT for table `event_email_logs`
+--
+ALTER TABLE `event_email_logs`
+  MODIFY `id` bigint(20) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+
+--
+-- AUTO_INCREMENT for table `event_evidenceil`
+--
+ALTER TABLE `event_evidenceil`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=22;
+
+--
+-- AUTO_INCREMENT for table `event_expensesil`
+--
+ALTER TABLE `event_expensesil`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
+
+--
+-- AUTO_INCREMENT for table `event_registration_tokens`
+--
+ALTER TABLE `event_registration_tokens`
+  MODIFY `id` bigint(20) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+
+--
+-- AUTO_INCREMENT for table `facultiesil`
+--
+ALTER TABLE `facultiesil`
+  MODIFY `id` bigint(20) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+
+--
+-- AUTO_INCREMENT for table `feedbackil`
+--
+ALTER TABLE `feedbackil`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=64;
+
+--
+-- AUTO_INCREMENT for table `issued_certificatesil`
+--
+ALTER TABLE `issued_certificatesil`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=55;
+
+--
+-- AUTO_INCREMENT for table `lab_access_requestsil`
+--
+ALTER TABLE `lab_access_requestsil`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=15;
+
+--
+-- AUTO_INCREMENT for table `lab_equipmentil`
+--
+ALTER TABLE `lab_equipmentil`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `lab_masteril`
+--
+ALTER TABLE `lab_masteril`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=16;
+
+--
+-- AUTO_INCREMENT for table `portal_studentsil`
+--
+ALTER TABLE `portal_studentsil`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=131;
+
+--
+-- AUTO_INCREMENT for table `project_submissionsil`
+--
+ALTER TABLE `project_submissionsil`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=20;
+
+--
+-- AUTO_INCREMENT for table `registrationsil`
+--
+ALTER TABLE `registrationsil`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=63;
+
+--
+-- AUTO_INCREMENT for table `registration_otps`
+--
+ALTER TABLE `registration_otps`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=43;
+
+--
+-- AUTO_INCREMENT for table `reportsil`
+--
+ALTER TABLE `reportsil`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `school_users`
+--
+ALTER TABLE `school_users`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
+
+--
+-- AUTO_INCREMENT for table `sectionsil`
+--
+ALTER TABLE `sectionsil`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+
+--
+-- AUTO_INCREMENT for table `skillsil`
+--
+ALTER TABLE `skillsil`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=14;
+
+--
+-- AUTO_INCREMENT for table `skill_badgesil`
+--
+ALTER TABLE `skill_badgesil`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `skill_eventsil`
+--
+ALTER TABLE `skill_eventsil`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `studentsil`
+--
+ALTER TABLE `studentsil`
+  MODIFY `id` bigint(20) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=231;
+
+--
+-- AUTO_INCREMENT for table `student_skillsil`
+--
+ALTER TABLE `student_skillsil`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+
+--
+-- AUTO_INCREMENT for table `student_typesil`
+--
+ALTER TABLE `student_typesil`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+
+--
+-- Constraints for dumped tables
+--
+
+--
+-- Constraints for table `completed_projects`
+--
+ALTER TABLE `completed_projects`
+  ADD CONSTRAINT `completed_projects_ibfk_1` FOREIGN KEY (`project_submission_id`) REFERENCES `project_submissionsil` (`id`) ON DELETE CASCADE;
+
+--
+-- Constraints for table `eventsil`
+--
+ALTER TABLE `eventsil`
+  ADD CONSTRAINT `fk_events_section` FOREIGN KEY (`section_id`) REFERENCES `sectionsil` (`id`);
+
+--
+-- Constraints for table `event_evidenceil`
+--
+ALTER TABLE `event_evidenceil`
+  ADD CONSTRAINT `event_evidenceil_ibfk_1` FOREIGN KEY (`event_id`) REFERENCES `eventsil` (`id`);
+
+--
+-- Constraints for table `event_expensesil`
+--
+ALTER TABLE `event_expensesil`
+  ADD CONSTRAINT `event_expensesil_ibfk_1` FOREIGN KEY (`event_id`) REFERENCES `eventsil` (`id`);
+
+--
+-- Constraints for table `facultiesil`
+--
+ALTER TABLE `facultiesil`
+  ADD CONSTRAINT `fk_faculty_dept` FOREIGN KEY (`department_id`) REFERENCES `departmentsil` (`id`);
+
+--
+-- Constraints for table `feedbackil`
+--
+ALTER TABLE `feedbackil`
+  ADD CONSTRAINT `feedbackil_ibfk_1` FOREIGN KEY (`event_id`) REFERENCES `eventsil` (`id`),
+  ADD CONSTRAINT `feedbackil_ibfk_2` FOREIGN KEY (`student_id`) REFERENCES `studentsil` (`id`);
+
+--
+-- Constraints for table `issued_certificatesil`
+--
+ALTER TABLE `issued_certificatesil`
+  ADD CONSTRAINT `issued_certificatesil_ibfk_1` FOREIGN KEY (`event_id`) REFERENCES `eventsil` (`id`),
+  ADD CONSTRAINT `issued_certificatesil_ibfk_2` FOREIGN KEY (`student_id`) REFERENCES `studentsil` (`id`);
+
+--
+-- Constraints for table `lab_equipmentil`
+--
+ALTER TABLE `lab_equipmentil`
+  ADD CONSTRAINT `lab_equipmentil_ibfk_1` FOREIGN KEY (`lab_id`) REFERENCES `lab_masteril` (`id`) ON DELETE CASCADE;
+
+--
+-- Constraints for table `registrationsil`
+--
+ALTER TABLE `registrationsil`
+  ADD CONSTRAINT `registrationsil_ibfk_1` FOREIGN KEY (`event_id`) REFERENCES `eventsil` (`id`),
+  ADD CONSTRAINT `registrationsil_ibfk_2` FOREIGN KEY (`student_id`) REFERENCES `studentsil` (`id`);
+
+--
+-- Constraints for table `reportsil`
+--
+ALTER TABLE `reportsil`
+  ADD CONSTRAINT `reportsil_ibfk_1` FOREIGN KEY (`event_id`) REFERENCES `eventsil` (`id`);
+
+--
+-- Constraints for table `studentsil`
+--
+ALTER TABLE `studentsil`
+  ADD CONSTRAINT `fk_student_section` FOREIGN KEY (`section_id`) REFERENCES `sectionsil` (`id`),
+  ADD CONSTRAINT `fk_student_type` FOREIGN KEY (`student_type_id`) REFERENCES `student_typesil` (`id`);
+COMMIT;
+
+/*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
+/*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
+/*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;

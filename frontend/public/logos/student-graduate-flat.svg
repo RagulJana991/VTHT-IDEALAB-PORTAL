@@ -1,0 +1,16 @@
+<svg width="200" height="200" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background Circle (removed per report, but I'll make it transparent or a subtle face shape) -->
+  <circle cx="100" cy="80" r="50" fill="#f3f4f6" />
+  
+  <!-- Face/Avatar Body -->
+  <path d="M50 160 C50 130 70 110 100 110 C130 110 150 130 150 160 L150 180 L50 180 Z" fill="#1F2F56" />
+  <circle cx="100" cy="80" r="35" fill="#fde68a" />
+  
+  <!-- Graduation Cap -->
+  <path d="M100 35 L145 55 L100 75 L55 55 Z" fill="#1F2F56" />
+  <path d="M65 59 L65 75 C65 75 80 85 100 85 C120 85 135 75 135 75 L135 59" fill="#1F2F56" />
+  
+  <!-- Tassel -->
+  <path d="M145 55 L145 85" stroke="#FFD700" stroke-width="4" fill="none" />
+  <circle cx="145" cy="88" r="5" fill="#FFD700" />
+</svg>
