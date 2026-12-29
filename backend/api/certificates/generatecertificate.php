@@ -58,23 +58,10 @@ if ($student_id && $event_id) {
     }
 }
 
-$options = new Options();
-$options->set('isHtml5ParserEnabled', true);
-$options->set('defaultFont', 'Helvetica');
-
-$dompdf = new Dompdf($options);
-$basePath = "../../"; 
-$html = getCertificateHTML($data, $basePath);
-
-if (isset($_GET['preview'])) {
-    echo $html;
-    exit;
-}
-
-$dompdf->loadHtml($html);
-$dompdf->setPaper('A4', 'landscape');
-$dompdf->render();
-
+// Generate PDF using updated WORKSHOP.png portrait template
+$data['department_name'] = $data['department'] ?? '';
+$pdf = generateFPDFCertificate($data, "../../");
 $filename = "Certificate_" . str_replace(' ', '_', $data['name']) . ".pdf";
-$dompdf->stream($filename, ["Attachment" => false]); // Set to false for better browser viewing
+$pdf->Output('I', $filename);
+exit;
 ?>

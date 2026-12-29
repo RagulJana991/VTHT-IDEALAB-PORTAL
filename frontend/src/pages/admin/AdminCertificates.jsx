@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { UserCheck, CalendarCheck, MessageSquare, BadgeCheck, Download, Loader2 } from "lucide-react";
 import Card from "../../components/ui/Card";
 import Badge from "../../components/ui/Badge";
@@ -6,9 +6,11 @@ import Button from "../../components/ui/Button";
 import Table from "../../components/ui/Table";
 import API_BASE_URL from "../../config/api";
 import CertificateTemplate from "../../components/CertificateTemplate";
+import { captureCertificateJpeg } from "../../utils/internshipCertificateUtils";
 import { downloadEventCertificatesZip } from "../../utils/bulkZipDownload";
 
 function AdminCertificates() {
+  const certCanvasRef = useRef(null);
   const [events, setEvents] = useState([]);
   const [selectedEventId, setSelectedEventId] = useState("");
   const [certificateData, setCertificateData] = useState([]);
@@ -316,30 +318,28 @@ function AdminCertificates() {
             </div>
 
             <div style={previewContainer}>
-              <CertificateTemplate data={previewStudent} />
+              <CertificateTemplate ref={certCanvasRef} data={previewStudent} />
             </div>
 
             <div style={{ display: "flex", gap: "10px", marginTop: "20px", justifyContent: "flex-end" }}>
               <Button
                 size="sm"
                 style={{ background: "#059669", color: "white" }}
-                onClick={() => {
-                  const node = document.getElementById('certificate-to-download');
-                  if (!window.domtoimage) {
-                    alert("Image generation library still loading... please try again in a second.");
-                    return;
-                  }
-                  window.domtoimage.toJpeg(node, { quality: 0.95, bgcolor: '#ffffff' })
-                    .then(function (dataUrl) {
-                      var link = document.createElement('a');
-                      link.download = `Certificate_${previewStudent.name.replace(/\s+/g, '_')}.jpg`;
-                      link.href = dataUrl;
-                      link.click();
-                    })
-                    .catch(function (error) {
-                      console.error('oops, something went wrong!', error);
-                      alert("Failed to generate image. Try PDF download.");
+                onClick={async () => {
+                  try {
+                    const node = certCanvasRef.current || document.getElementById("certificate-to-download");
+                    const dataUrl = await captureCertificateJpeg(node, {
+                      quality: 0.96,
+                      targetWidth: 2048,
                     });
+                    const link = document.createElement("a");
+                    link.download = `Certificate_${(previewStudent.name || "Student").replace(/\s+/g, "_")}.jpg`;
+                    link.href = dataUrl;
+                    link.click();
+                  } catch (error) {
+                    console.error("Certificate JPEG export failed:", error);
+                    alert("Failed to generate image. Try PDF download.");
+                  }
                 }}
               >
                 Download JPEG
@@ -417,9 +417,9 @@ const previewContainer = {
   borderRadius: "12px",
   flex: 1,
   display: "flex",
-  alignItems: "center",
+  alignItems: "flex-start",
   justifyContent: "center",
-  padding: "40px",
+  padding: "24px",
   overflow: "auto",
   minHeight: "0" // Critical for flex-shrink/scroll
 };

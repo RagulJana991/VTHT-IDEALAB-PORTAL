@@ -322,7 +322,7 @@ if (!$cert) {
     <body>
         <div class="error-container">
             <div class="error-icon">✕</div>
-            <h2>Certificate Not Found</h2>
+            <h2>INVALID – Certificate Not Found</h2>
             <p>No verified credential matching the requested certificate ID was found in the official registry:</p>
             <div class="cert-num"><?php echo htmlspecialchars($certificate_number); ?></div>
             <div>
@@ -346,6 +346,18 @@ $program_domain = !empty($cert['event_name'])
 $institution_name = !empty($cert['institution']) ? $cert['institution'] : 'Vel Tech High Tech Dr. Rangarajan Dr. Sakunthala Engineering College';
 $department_name = !empty($cert['department_name']) ? $cert['department_name'] : 'Computer Science & Engineering';
 $issue_date = !empty($cert['issued_at']) ? date('d M Y', strtotime($cert['issued_at'])) : date('d M Y');
+$start_date_raw = trim($cert['start_date'] ?? '');
+$end_date_raw = trim($cert['end_date'] ?? '');
+$duration_label = '';
+if ($start_date_raw !== '' && $end_date_raw !== '') {
+    $duration_label = $start_date_raw . ' to ' . $end_date_raw;
+} elseif ($start_date_raw !== '') {
+    $duration_label = $start_date_raw;
+} elseif ($end_date_raw !== '') {
+    $duration_label = $end_date_raw;
+}
+$raw_status = strtolower(trim($cert['status'] ?? 'issued'));
+$is_revoked = in_array($raw_status, ['revoked', 'cancelled', 'canceled', 'invalid'], true);
 ?>
 
 <!DOCTYPE html>
@@ -628,13 +640,13 @@ $issue_date = !empty($cert['issued_at']) ? date('d M Y', strtotime($cert['issued
         </div>
 
         <!-- Verification Hero Banner -->
-        <div class="verification-hero">
-            <div class="shield-badge">
-                <span class="shield-icon">✓</span>
-                <span>AICTE IDEA LAB VERIFICATION</span>
+        <div class="verification-hero"<?php echo $is_revoked ? ' style="background: linear-gradient(135deg, #fef2f2 0%, #fee2e2 100%); border-bottom-color: #fecaca;"' : ''; ?>>
+            <div class="shield-badge"<?php echo $is_revoked ? ' style="background: #fef2f2; color: #b91c1c; border-color: #fca5a5;"' : ''; ?>>
+                <span class="shield-icon"><?php echo $is_revoked ? '✕' : '✓'; ?></span>
+                <span><?php echo $is_revoked ? 'REVOKED – CERTIFICATE CANCELLED' : 'VERIFIED – AUTHENTIC CERTIFICATE'; ?></span>
             </div>
-            <h1 class="portal-heading">Official Credential Verified</h1>
-            <p class="portal-sub">This certificate record has been verified against the official AICTE IDEA Lab registry.</p>
+            <h1 class="portal-heading"><?php echo $is_revoked ? 'Certificate Revoked' : 'Official Credential Verified'; ?></h1>
+            <p class="portal-sub"><?php echo $is_revoked ? 'This certificate has been revoked or cancelled and is no longer valid.' : 'This certificate record has been verified against the official AICTE IDEA Lab registry.'; ?></p>
         </div>
 
         <!-- Prominent Certificate ID Banner -->
@@ -652,7 +664,7 @@ $issue_date = !empty($cert['issued_at']) ? date('d M Y', strtotime($cert['issued
 
             <?php if (!empty($vh_number) && $vh_number !== 'N/A'): ?>
             <div class="detail-row">
-                <span class="detail-label">Student Roll No / ID</span>
+                <span class="detail-label">Register No / Student ID</span>
                 <span class="detail-value"><?php echo htmlspecialchars($vh_number); ?></span>
             </div>
             <?php endif; ?>
@@ -679,14 +691,25 @@ $issue_date = !empty($cert['issued_at']) ? date('d M Y', strtotime($cert['issued
                 <span class="detail-value" style="color: #1e3a8a;">AICTE IDEA LAB, Vel Tech High Tech</span>
             </div>
 
+            <?php if (!empty($duration_label)): ?>
+            <div class="detail-row">
+                <span class="detail-label">Duration</span>
+                <span class="detail-value"><?php echo htmlspecialchars($duration_label); ?></span>
+            </div>
+            <?php endif; ?>
+
             <div class="detail-row">
                 <span class="detail-label">Issue Date</span>
                 <span class="detail-value"><?php echo htmlspecialchars($issue_date); ?></span>
             </div>
 
             <div class="detail-row">
-                <span class="detail-label">Authenticity Status</span>
-                <span class="detail-value" style="color: #16a34a; font-weight: 800;">✓ Active &amp; Valid Record</span>
+                <span class="detail-label">Verification Status</span>
+                <?php if ($is_revoked): ?>
+                <span class="detail-value" style="color: #dc2626; font-weight: 800;">✕ REVOKED – Certificate cancelled</span>
+                <?php else: ?>
+                <span class="detail-value" style="color: #16a34a; font-weight: 800;">✓ VERIFIED – Authentic certificate</span>
+                <?php endif; ?>
             </div>
         </div>
 

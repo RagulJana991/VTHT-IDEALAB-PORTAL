@@ -22,6 +22,7 @@ import API_BASE_URL, { getCertificateVerificationUrl } from "../config/api";
 import {
   buildProjectInternshipHtml,
   captureCertificateJpeg,
+  captureCertificateWebp,
   downloadCertificatePdfFromNode,
   embedCertificateStyle,
   formatCertificateDate,
@@ -283,8 +284,8 @@ export default function InternshipProjectBatchSection({
 
     try {
       const dataUrl = await captureCertificateJpeg(node, {
-        quality: 0.94,
-        pixelRatio: 2.5,
+        quality: 0.97,
+        targetWidth: 2048,
       });
 
       const response = await fetch(`${API_BASE_URL}/api/certificates/mail_internship_certificate.php`, {
@@ -382,7 +383,7 @@ export default function InternshipProjectBatchSection({
     if (!node) return;
     try {
       setBusyCertId(cert.certificateNumber);
-      const dataUrl = await captureCertificateJpeg(node, { quality: 0.96, pixelRatio: 2.5 });
+      const dataUrl = await captureCertificateJpeg(node, { quality: 0.98, targetWidth: 2048 });
       const safeName = cert.studentName.replace(/[^a-zA-Z0-9_-]/g, "_") || "Candidate";
       const link = document.createElement("a");
       link.download = `Internship_Certificate_${safeName}_${cert.certificateNumber}.jpg`;
@@ -391,6 +392,25 @@ export default function InternshipProjectBatchSection({
     } catch (err) {
       console.error("JPEG download failed:", err);
       alert("Failed to export JPEG.");
+    } finally {
+      setBusyCertId(null);
+    }
+  };
+
+  const handleDownloadSingleWebp = async (cert) => {
+    const node = certRefs.current[cert.certificateNumber];
+    if (!node) return;
+    try {
+      setBusyCertId(cert.certificateNumber);
+      const dataUrl = await captureCertificateWebp(node, { quality: 0.98, targetWidth: 2048 });
+      const safeName = cert.studentName.replace(/[^a-zA-Z0-9_-]/g, "_") || "Candidate";
+      const link = document.createElement("a");
+      link.download = `Internship_Certificate_${safeName}_${cert.certificateNumber}.webp`;
+      link.href = dataUrl;
+      link.click();
+    } catch (err) {
+      console.error("WebP download failed:", err);
+      alert(err.message || "Failed to export WebP.");
     } finally {
       setBusyCertId(null);
     }
@@ -913,7 +933,7 @@ export default function InternshipProjectBatchSection({
           <div
             style={{
               display: "grid",
-              gridTemplateColumns: "repeat(auto-fit, minmax(480px, 1fr))",
+              gridTemplateColumns: "repeat(auto-fit, minmax(360px, 1fr))",
               gap: "18px",
             }}
           >
@@ -997,23 +1017,25 @@ export default function InternshipProjectBatchSection({
                 </div>
 
                 {/* Live Certificate Preview Canvas (used for verification & PDF/mail capture) */}
-                <InternshipCertificateTemplate
-                  ref={(el) => {
-                    if (el) certRefs.current[cert.certificateNumber] = el;
-                  }}
-                  onQrClick={() => window.open(cert.verificationUrl, "_blank", "noopener,noreferrer")}
-                  data={{
-                    contentHtml: cert.contentHtml,
-                    studentName: cert.studentName,
-                    certificateNumber: cert.certificateNumber,
-                    fontSizePt: cert.fontSizePt,
-                    textColor: cert.textColor,
-                    verificationUrl: cert.verificationUrl,
-                    rollNumber: cert.rollNumber,
-                    domain: cert.domain,
-                    department: cert.department,
-                  }}
-                />
+                <div style={{ display: "flex", justifyContent: "center" }}>
+                  <InternshipCertificateTemplate
+                    ref={(el) => {
+                      if (el) certRefs.current[cert.certificateNumber] = el;
+                    }}
+                    onQrClick={() => window.open(cert.verificationUrl, "_blank", "noopener,noreferrer")}
+                    data={{
+                      contentHtml: cert.contentHtml,
+                      studentName: cert.studentName,
+                      certificateNumber: cert.certificateNumber,
+                      fontSizePt: cert.fontSizePt,
+                      textColor: cert.textColor,
+                      verificationUrl: cert.verificationUrl,
+                      rollNumber: cert.rollNumber,
+                      domain: cert.domain,
+                      department: cert.department,
+                    }}
+                  />
+                </div>
 
                 {/* Card Footer Actions */}
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "8px" }}>
@@ -1056,6 +1078,27 @@ export default function InternshipProjectBatchSection({
                     >
                       <Download size={12} />
                       JPEG
+                    </button>
+                    <button
+                      type="button"
+                      disabled={busyCertId === cert.certificateNumber}
+                      onClick={() => handleDownloadSingleWebp(cert)}
+                      style={{
+                        display: "inline-flex",
+                        alignItems: "center",
+                        gap: "4px",
+                        padding: "5px 10px",
+                        borderRadius: "6px",
+                        border: "1px solid #cbd5e1",
+                        background: "#ffffff",
+                        color: "#334155",
+                        fontSize: "11.5px",
+                        fontWeight: "600",
+                        cursor: "pointer",
+                      }}
+                    >
+                      <Download size={12} />
+                      WebP
                     </button>
                     <button
                       type="button"

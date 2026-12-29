@@ -41,6 +41,7 @@ import {
   parseCertificateStyle,
   embedCertificateStyle,
   captureCertificateJpeg,
+  captureCertificateWebp,
   downloadBootcampPdfFromNode,
   fetchDepartmentOptions,
   mergeDepartmentOption,
@@ -532,8 +533,8 @@ export default function AdminBootcampCertificate() {
       if (!saved) return;
 
       const dataUrl = await captureCertificateJpeg(certCanvasRef.current, {
-        quality: 0.96,
-        pixelRatio: 2.5,
+        quality: 0.98,
+        targetWidth: 2048,
       });
       const resolvedName =
         formData.studentName ||
@@ -547,6 +548,34 @@ export default function AdminBootcampCertificate() {
     } catch (err) {
       console.error("Failed to generate JPEG image:", err);
       alert("Error generating certificate image. Please check console.");
+    } finally {
+      setIsGeneratingJpeg(false);
+    }
+  };
+
+  const handleDownloadWebp = async () => {
+    if (!certCanvasRef.current) return;
+    try {
+      setIsGeneratingJpeg(true);
+      const saved = await saveAndIssueCertificate();
+      if (!saved) return;
+
+      const dataUrl = await captureCertificateWebp(certCanvasRef.current, {
+        quality: 0.98,
+        targetWidth: 2048,
+      });
+      const resolvedName =
+        formData.studentName ||
+        extractStudentName(formData.contentHtml) ||
+        "Candidate";
+      const safeName = resolvedName.trim().replace(/[^a-zA-Z0-9_-]/g, "_");
+      const link = document.createElement("a");
+      link.download = `Bootcamp_Certificate_${safeName}_${formData.certificateNumber}.webp`;
+      link.href = dataUrl;
+      link.click();
+    } catch (err) {
+      console.error("Failed to generate WebP image:", err);
+      alert(err.message || "Error generating WebP certificate image.");
     } finally {
       setIsGeneratingJpeg(false);
     }
@@ -593,8 +622,8 @@ export default function AdminBootcampCertificate() {
       if (!saved) return;
 
       const dataUrl = await captureCertificateJpeg(certCanvasRef.current, {
-        quality: 0.94,
-        pixelRatio: 2.5,
+        quality: 0.97,
+        targetWidth: 2048,
       });
 
       const resolvedName =
@@ -745,8 +774,8 @@ export default function AdminBootcampCertificate() {
         let imageBase64 = "";
         if (zipCaptureRef.current) {
           imageBase64 = await captureCertificateJpeg(zipCaptureRef.current, {
-            quality: 0.84,
-            pixelRatio: 1.5,
+            quality: 0.92,
+            targetWidth: 1600,
           });
         }
 
@@ -1773,7 +1802,7 @@ export default function AdminBootcampCertificate() {
               <div
                 style={{
                   display: "grid",
-                  gridTemplateColumns: "1fr 1fr",
+                  gridTemplateColumns: "1fr 1fr 1fr",
                   gap: "10px",
                 }}
               >
@@ -1794,6 +1823,24 @@ export default function AdminBootcampCertificate() {
                 >
                   <Download size={16} />
                   {isGeneratingJpeg ? "Generating..." : "Download JPEG"}
+                </Button>
+                <Button
+                  type="button"
+                  variant="secondary"
+                  onClick={handleDownloadWebp}
+                  disabled={isGeneratingJpeg}
+                  style={{
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    gap: "6px",
+                    padding: "10px",
+                    fontSize: "13px",
+                    fontWeight: "600",
+                  }}
+                >
+                  <Download size={16} />
+                  WebP
                 </Button>
                 <Button
                   type="button"
@@ -2000,6 +2047,8 @@ export default function AdminBootcampCertificate() {
                   padding: "12px",
                   borderRadius: "12px",
                   border: "1px dashed #cbd5e1",
+                  display: "flex",
+                  justifyContent: "center",
                 }}
               >
                 <BootcampCertificateTemplate
@@ -2024,7 +2073,7 @@ export default function AdminBootcampCertificate() {
                 }}
               >
                 <span style={{ fontSize: "12px", color: "#64748b" }}>
-                  Resolution: <strong>1680 x 944 px</strong>
+                  Resolution: <strong>1024 x 1536 px (Portrait)</strong>
                 </span>
                 <button
                   type="button"
@@ -2354,7 +2403,7 @@ export default function AdminBootcampCertificate() {
               background: "#ffffff",
               borderRadius: "16px",
               width: "100%",
-              maxWidth: "960px",
+              maxWidth: "680px",
               padding: "24px",
               maxHeight: "95vh",
               overflowY: "auto",
@@ -2396,6 +2445,8 @@ export default function AdminBootcampCertificate() {
                 padding: "16px",
                 borderRadius: "12px",
                 border: "1px solid #e2e8f0",
+                display: "flex",
+                justifyContent: "center",
               }}
             >
               <BootcampCertificateTemplate
@@ -2583,7 +2634,7 @@ export default function AdminBootcampCertificate() {
             position: "fixed",
             left: "-99999px",
             top: 0,
-            width: "1150px",
+            width: "680px",
             pointerEvents: "none",
             zIndex: -1,
           }}

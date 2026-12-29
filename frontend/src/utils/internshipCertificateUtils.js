@@ -1,4 +1,4 @@
-import { toJpeg } from "html-to-image";
+import { toCanvas, toJpeg, toPng } from "html-to-image";
 import API_BASE_URL from "../config/api";
 
 export const STYLE_META_REGEX = /<!--\s*aicte-style:(\{[\s\S]*?\})\s*-->/i;
@@ -61,6 +61,44 @@ export const formatCertificateDate = (dateStr = "") => {
 };
 
 /**
+ * Keeps honorific titles (e.g. "Dr.", "Dr", "Prof.", "Mr.", "Mrs.", "Ms.") and
+ * single-letter initials immediately following them bound to the next word with
+ * a non-breaking space so they never split across line breaks.
+ * Safely skips HTML tags and attributes.
+ */
+export const keepTitlesWithNames = (html = "") => {
+  if (!html) return "";
+  return String(html)
+    .split(/(<[^>]*>)/g)
+    .map((part, idx, arr) => {
+      if (!part || (part.startsWith("<") && part.endsWith(">"))) return part;
+      let updated = part.replace(
+        /\b(Dr\.?|Prof\.?|Mr\.?|Mrs\.?|Ms\.?)[ \t\r\n]+(?=[A-Za-z])/gi,
+        "$1\u00A0"
+      );
+      updated = updated.replace(
+        /\b(Dr\.?|Prof\.?|Mr\.?|Mrs\.?|Ms\.?)[ \t\r\n]+$/gi,
+        (match, title) => {
+          const nextPart = arr[idx + 1] || "";
+          return /^<(?:b|strong|i|em|u|span|font)\b/i.test(nextPart)
+            ? `${title}\u00A0`
+            : match;
+        }
+      );
+      let prev;
+      do {
+        prev = updated;
+        updated = updated.replace(
+          /\u00A0([A-Za-z]\.)[ \t\r\n]+(?=[A-Za-z])/g,
+          "\u00A0$1\u00A0"
+        );
+      } while (updated !== prev);
+      return updated;
+    })
+    .join("");
+};
+
+/**
  * Builds justified internship certificate HTML for a student with domain and date range.
  * Project name is kept strictly in the database to identify team members and is NOT printed on the certificate.
  */
@@ -77,22 +115,20 @@ export const buildProjectInternshipHtml = ({
   const safeFrom = escapeHtml(formatCertificateDate(fromDate));
   const safeTo = escapeHtml(formatCertificateDate(toDate));
 
-  return `This is to certify that <b>${safeName}</b> of <b>Vel Tech High Tech Dr. Rangarajan Dr. Sakunthala Engineering College</b>, Department of <b>${safeDept}</b>, has successfully completed the internship in <span style="color: #7e22ce;"><b>${safeDomain}</b></span> from <b>${safeFrom}</b> to <b>${safeTo}</b>. During the internship, the student demonstrated dedication, enthusiasm, and professional commitment while acquiring practical knowledge and hands-on experience in the relevant domain.`;
+  return keepTitlesWithNames(
+    `This is to certify that <b>${safeName}</b> of <b>Vel Tech High Tech Dr. Rangarajan Dr. Sakunthala Engineering College</b>, Department of <b>${safeDept}</b>, has successfully completed the internship in <span style="color: #7e22ce;"><b>${safeDomain}</b></span> from <b>${safeFrom}</b> to <b>${safeTo}</b>. During the internship, the student demonstrated dedication, enthusiasm, and professional commitment while acquiring practical knowledge and hands-on experience in the relevant domain.`
+  );
 };
 
-/**
- * Captures a certificate DOM node cleanly without margin offsets, shadow clipping, or black background.
- */
-export const captureCertificateJpeg = async (node, { quality = 0.96, pixelRatio = 2 } = {}) => {
+const getCaptureOptions = (node, { pixelRatio = 2.5, targetWidth = 2048 } = {}) => {
   if (!node) throw new Error("Certificate canvas is not ready.");
-
   const rect = node.getBoundingClientRect();
-  const width = Math.round(rect.width);
-  const height = Math.round(rect.height);
+  const width = Math.max(1, Math.round(rect.width));
+  const height = Math.max(1, Math.round(rect.height));
+  const effectivePixelRatio = Math.min(6, Math.max(pixelRatio, targetWidth / width));
 
-  return toJpeg(node, {
-    quality,
-    pixelRatio,
+  return {
+    pixelRatio: effectivePixelRatio,
     width,
     height,
     backgroundColor: "#ffffff",
@@ -104,16 +140,53 @@ export const captureCertificateJpeg = async (node, { quality = 0.96, pixelRatio 
       height: `${height}px`,
       maxWidth: "none",
     },
-  });
+  };
 };
 
 /**
- * Captures a rendered certificate DOM node and triggers a real PDF download via backend FPDF.
+ * Captures a certificate DOM node as high-resolution JPEG (auto-scaled to targetWidth for crisp print quality).
+ */
+export const captureCertificateJpeg = async (
+  node,
+  { quality = 0.98, pixelRatio = 2.5, targetWidth = 2048 } = {}
+) => {
+  const opts = getCaptureOptions(node, { pixelRatio, targetWidth });
+  return toJpeg(node, { quality, ...opts });
+};
+
+/**
+ * Captures a certificate DOM node as lossless high-resolution PNG (best for PDFs & QR sharpness).
+ */
+export const captureCertificatePng = async (
+  node,
+  { pixelRatio = 2.5, targetWidth = 2048 } = {}
+) => {
+  const opts = getCaptureOptions(node, { pixelRatio, targetWidth });
+  return toPng(node, opts);
+};
+
+/**
+ * Captures a certificate DOM node as high-resolution WebP (.webp) with cleaner edges than JPEG.
+ */
+export const captureCertificateWebp = async (
+  node,
+  { quality = 0.98, pixelRatio = 2.5, targetWidth = 2048 } = {}
+) => {
+  const opts = getCaptureOptions(node, { pixelRatio, targetWidth });
+  const canvas = await toCanvas(node, opts);
+  const webpDataUrl = canvas.toDataURL("image/webp", quality);
+  if (!webpDataUrl.startsWith("data:image/webp")) {
+    throw new Error("Your browser does not support WebP export. Please use PDF or PNG/JPEG.");
+  }
+  return webpDataUrl;
+};
+
+/**
+ * Captures a rendered certificate DOM node as lossless PNG (2048px wide) and downloads a crisp PDF via backend FPDF.
  */
 export const downloadCertificatePdfFromNode = async ({ node, studentName, certificateNumber }) => {
-  const dataUrl = await captureCertificateJpeg(node, {
-    quality: 0.98,
-    pixelRatio: 2.5,
+  const dataUrl = await captureCertificatePng(node, {
+    targetWidth: 2048,
   });
 
   const resolvedName = (studentName || "Candidate").trim();

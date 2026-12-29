@@ -364,8 +364,9 @@ function renderFormattedContent($lines, $format) {
             align-items: center;
             padding: 15px;
             box-sizing: border-box;
-            background-image: url('../../../backend/assets/logos/certificate_template.jpeg');
-            background-size: cover;
+            background-image: url('../../../backend/assets/logos/WORKSHOP.png');
+            background-size: contain;
+            background-repeat: no-repeat;
             background-position: center;
         }
 

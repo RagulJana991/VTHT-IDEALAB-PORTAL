@@ -81,20 +81,23 @@ $sectionMap = [
         'label' => 'Internship',
         'prefix' => 'Internship_Certificates',
         'sheet' => 'Internship Issued',
-        'widthMm' => 297.0,
-        'heightMm' => round(297.0 / (1689.0 / 943.0), 2),
+        'orientation' => 'P',
+        'widthMm' => 210.0,
+        'heightMm' => round(210.0 / (1051.0 / 1496.0), 2),
     ],
     'bootcamp' => [
         'label' => 'Bootcamp',
         'prefix' => 'Bootcamp_Certificates',
         'sheet' => 'Bootcamp Issued',
-        'widthMm' => 297.0,
-        'heightMm' => round(297.0 / (1680.0 / 944.0), 2),
+        'orientation' => 'P',
+        'widthMm' => 210.0,
+        'heightMm' => round(210.0 / (1024.0 / 1536.0), 2),
     ],
     'project-completion' => [
         'label' => 'Project Completion',
         'prefix' => 'Project_Completion_Certificates',
         'sheet' => 'Project Completion Issued',
+        'orientation' => 'L',
         'widthMm' => 297.0,
         'heightMm' => 210.0,
     ],
@@ -104,6 +107,7 @@ $meta = $sectionMap[$sectionRaw] ?? [
     'label' => 'General',
     'prefix' => 'General_Certificates',
     'sheet' => 'Issued Certificates',
+    'orientation' => 'L',
     'widthMm' => 297.0,
     'heightMm' => 166.89,
 ];
@@ -241,7 +245,7 @@ try {
             ];
         }
 
-        // Convert captured certificate image into a landscape PDF and add to certificates/ folder
+        // Convert captured certificate image into a PDF matching section orientation and add to certificates/ folder
         $imageBase64 = $item['image_base64'] ?? '';
         if (!empty($imageBase64)) {
             if (strpos($imageBase64, ',') !== false) {
@@ -259,10 +263,11 @@ try {
                 $tempImages[] = $tempImg;
 
                 try {
-                    $pdf = new FPDF('L', 'mm', [$meta['widthMm'], $meta['heightMm']]);
+                    $orientation = $meta['orientation'] ?? 'L';
+                    $pdf = new FPDF($orientation, 'mm', [$meta['widthMm'], $meta['heightMm']]);
                     $pdf->SetMargins(0, 0, 0);
                     $pdf->SetAutoPageBreak(false);
-                    $pdf->AddPage('L', [$meta['widthMm'], $meta['heightMm']]);
+                    $pdf->AddPage($orientation, [$meta['widthMm'], $meta['heightMm']]);
                     $pdf->Image($tempImg, 0, 0, $meta['widthMm'], $meta['heightMm']);
                     $pdfBytes = $pdf->Output('S');
 

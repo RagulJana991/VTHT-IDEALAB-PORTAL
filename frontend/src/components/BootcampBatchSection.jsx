@@ -23,6 +23,7 @@ import API_BASE_URL, { getCertificateVerificationUrl } from "../config/api";
 import {
   buildBootcampCertificateHtml,
   captureCertificateJpeg,
+  captureCertificateWebp,
   downloadBootcampPdfFromNode,
   embedCertificateStyle,
   formatCertificateDate,
@@ -426,8 +427,8 @@ export default function BootcampBatchSection({
 
     try {
       const dataUrl = await captureCertificateJpeg(node, {
-        quality: 0.94,
-        pixelRatio: 2.5,
+        quality: 0.97,
+        targetWidth: 2048,
       });
 
       const response = await fetch(
@@ -534,8 +535,8 @@ export default function BootcampBatchSection({
     try {
       setBusyCertId(cert.certificateNumber);
       const dataUrl = await captureCertificateJpeg(node, {
-        quality: 0.96,
-        pixelRatio: 2.5,
+        quality: 0.98,
+        targetWidth: 2048,
       });
       const safeName =
         cert.studentName.replace(/[^a-zA-Z0-9_-]/g, "_") || "Candidate";
@@ -546,6 +547,29 @@ export default function BootcampBatchSection({
     } catch (err) {
       console.error("JPEG download failed:", err);
       alert("Failed to export JPEG.");
+    } finally {
+      setBusyCertId(null);
+    }
+  };
+
+  const handleDownloadSingleWebp = async (cert) => {
+    const node = certRefs.current[cert.certificateNumber];
+    if (!node) return;
+    try {
+      setBusyCertId(cert.certificateNumber);
+      const dataUrl = await captureCertificateWebp(node, {
+        quality: 0.98,
+        targetWidth: 2048,
+      });
+      const safeName =
+        cert.studentName.replace(/[^a-zA-Z0-9_-]/g, "_") || "Candidate";
+      const link = document.createElement("a");
+      link.download = `Bootcamp_Certificate_${safeName}_${cert.certificateNumber}.webp`;
+      link.href = dataUrl;
+      link.click();
+    } catch (err) {
+      console.error("WebP download failed:", err);
+      alert(err.message || "Failed to export WebP.");
     } finally {
       setBusyCertId(null);
     }
@@ -1330,7 +1354,7 @@ export default function BootcampBatchSection({
           <div
             style={{
               display: "grid",
-              gridTemplateColumns: "repeat(auto-fit, minmax(480px, 1fr))",
+              gridTemplateColumns: "repeat(auto-fit, minmax(360px, 1fr))",
               gap: "18px",
             }}
           >
@@ -1524,30 +1548,32 @@ export default function BootcampBatchSection({
                   </div>
 
                   {/* Live Certificate Preview Canvas */}
-                  <BootcampCertificateTemplate
-                    ref={(el) => {
-                      if (el) certRefs.current[cert.certificateNumber] = el;
-                    }}
-                    onQrClick={() =>
-                      window.open(
-                        cert.verificationUrl,
-                        "_blank",
-                        "noopener,noreferrer"
-                      )
-                    }
-                    data={{
-                      contentHtml: cert.contentHtml,
-                      studentName: cert.studentName,
-                      certificateNumber: cert.certificateNumber,
-                      fontSizePt: cert.fontSizePt,
-                      textColor: cert.textColor,
-                      verificationUrl: cert.verificationUrl,
-                      rollNumber: cert.rollNumber,
-                      domain: cert.domain,
-                      department: cert.department,
-                      bootcampTitle: cert.bootcampTitle,
-                    }}
-                  />
+                  <div style={{ display: "flex", justifyContent: "center" }}>
+                    <BootcampCertificateTemplate
+                      ref={(el) => {
+                        if (el) certRefs.current[cert.certificateNumber] = el;
+                      }}
+                      onQrClick={() =>
+                        window.open(
+                          cert.verificationUrl,
+                          "_blank",
+                          "noopener,noreferrer"
+                        )
+                      }
+                      data={{
+                        contentHtml: cert.contentHtml,
+                        studentName: cert.studentName,
+                        certificateNumber: cert.certificateNumber,
+                        fontSizePt: cert.fontSizePt,
+                        textColor: cert.textColor,
+                        verificationUrl: cert.verificationUrl,
+                        rollNumber: cert.rollNumber,
+                        domain: cert.domain,
+                        department: cert.department,
+                        bootcampTitle: cert.bootcampTitle,
+                      }}
+                    />
+                  </div>
 
                   {/* Card Footer Actions */}
                   <div
@@ -1604,6 +1630,27 @@ export default function BootcampBatchSection({
                       >
                         <Download size={12} />
                         JPEG
+                      </button>
+                      <button
+                        type="button"
+                        disabled={busyCertId === cert.certificateNumber}
+                        onClick={() => handleDownloadSingleWebp(cert)}
+                        style={{
+                          display: "inline-flex",
+                          alignItems: "center",
+                          gap: "4px",
+                          padding: "5px 10px",
+                          borderRadius: "6px",
+                          border: "1px solid #cbd5e1",
+                          background: "#ffffff",
+                          color: "#334155",
+                          fontSize: "11.5px",
+                          fontWeight: "600",
+                          cursor: "pointer",
+                        }}
+                      >
+                        <Download size={12} />
+                        WebP
                       </button>
                       <button
                         type="button"

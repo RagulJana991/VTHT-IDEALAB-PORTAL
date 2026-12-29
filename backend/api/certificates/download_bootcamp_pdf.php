@@ -55,14 +55,14 @@ if (file_put_contents($tempImgPath, $rawBinary) === false) {
 }
 
 try {
-    // Landscape PDF matching official bootcamp certificate aspect ratio (1680 x 944)
-    $widthMm = 297;
-    $heightMm = round(297 / (1680 / 944), 2); // 166.89 mm
+    // Portrait PDF matching official bootcamp certificate aspect ratio (1024 x 1536)
+    $widthMm = 210;
+    $heightMm = round(210 / (1024 / 1536), 2); // 315.00 mm
 
-    $pdf = new FPDF('L', 'mm', [$widthMm, $heightMm]);
+    $pdf = new FPDF('P', 'mm', [$widthMm, $heightMm]);
     $pdf->SetMargins(0, 0, 0);
     $pdf->SetAutoPageBreak(false);
-    $pdf->AddPage('L', [$widthMm, $heightMm]);
+    $pdf->AddPage('P', [$widthMm, $heightMm]);
     $pdf->Image($tempImgPath, 0, 0, $widthMm, $heightMm);
 
     $pdfBinary = $pdf->Output('S');

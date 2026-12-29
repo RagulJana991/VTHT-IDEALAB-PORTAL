@@ -55,6 +55,7 @@ import {
   parseCertificateStyle,
   embedCertificateStyle,
   captureCertificateJpeg,
+  captureCertificateWebp,
   downloadCertificatePdfFromNode,
 } from "../../utils/internshipCertificateUtils";
 import { downloadGeneralCertificatesZip, waitForRender } from "../../utils/bulkZipDownload";
@@ -538,8 +539,8 @@ export default function AdminInternshipCertificate() {
       if (!saved) return;
 
       const dataUrl = await captureCertificateJpeg(certCanvasRef.current, {
-        quality: 0.96,
-        pixelRatio: 2.5,
+        quality: 0.98,
+        targetWidth: 2048,
       });
       const resolvedName = formData.studentName || extractStudentName(formData.contentHtml) || "Candidate";
       const safeName = resolvedName.trim().replace(/[^a-zA-Z0-9_-]/g, "_");
@@ -550,6 +551,32 @@ export default function AdminInternshipCertificate() {
     } catch (err) {
       console.error("Failed to generate JPEG image:", err);
       alert("Error generating certificate image. Please check console.");
+    } finally {
+      setIsGeneratingJpeg(false);
+    }
+  };
+
+  // 1b. Download as high-resolution WebP (Saves to database first)
+  const handleDownloadWebp = async () => {
+    if (!certCanvasRef.current) return;
+    try {
+      setIsGeneratingJpeg(true);
+      const saved = await saveAndIssueCertificate("download_webp");
+      if (!saved) return;
+
+      const dataUrl = await captureCertificateWebp(certCanvasRef.current, {
+        quality: 0.98,
+        targetWidth: 2048,
+      });
+      const resolvedName = formData.studentName || extractStudentName(formData.contentHtml) || "Candidate";
+      const safeName = resolvedName.trim().replace(/[^a-zA-Z0-9_-]/g, "_");
+      const link = document.createElement("a");
+      link.download = `Internship_Certificate_${safeName}_${formData.certificateNumber}.webp`;
+      link.href = dataUrl;
+      link.click();
+    } catch (err) {
+      console.error("Failed to generate WebP image:", err);
+      alert(err.message || "Error generating WebP certificate image.");
     } finally {
       setIsGeneratingJpeg(false);
     }
@@ -594,8 +621,8 @@ export default function AdminInternshipCertificate() {
 
       // Generate high-resolution image dataUrl
       const dataUrl = await captureCertificateJpeg(certCanvasRef.current, {
-        quality: 0.94,
-        pixelRatio: 2.5,
+        quality: 0.97,
+        targetWidth: 2048,
       });
 
       const resolvedName = formData.studentName || extractStudentName(formData.contentHtml) || "Student";
@@ -700,8 +727,8 @@ export default function AdminInternshipCertificate() {
         let imageBase64 = "";
         if (zipCaptureRef.current) {
           imageBase64 = await captureCertificateJpeg(zipCaptureRef.current, {
-            quality: 0.84,
-            pixelRatio: 1.5,
+            quality: 0.92,
+            targetWidth: 1600,
           });
         }
 
@@ -1714,8 +1741,8 @@ export default function AdminInternshipCertificate() {
                 </div>
               </div>
 
-              {/* ACTION BUTTONS: Download JPEG, Download PDF */}
-              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "10px", marginTop: "4px" }}>
+              {/* ACTION BUTTONS: Download JPEG, WebP, PDF */}
+              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: "10px", marginTop: "4px" }}>
                 <Button
                   type="button"
                   variant="secondary"
@@ -1734,6 +1761,26 @@ export default function AdminInternshipCertificate() {
                 >
                   <Download size={16} />
                   {isGeneratingJpeg ? "Generating..." : "Download JPEG"}
+                </Button>
+
+                <Button
+                  type="button"
+                  variant="secondary"
+                  onClick={handleDownloadWebp}
+                  disabled={isGeneratingJpeg}
+                  style={{
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    gap: "6px",
+                    padding: "10px",
+                    borderRadius: "8px",
+                    fontSize: "13px",
+                    fontWeight: "600",
+                  }}
+                >
+                  <Download size={16} />
+                  WebP
                 </Button>
 
                 <Button
@@ -1954,7 +2001,7 @@ export default function AdminInternshipCertificate() {
 
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginTop: "14px", paddingTop: "12px", borderTop: "1px solid #f1f5f9" }}>
                 <span style={{ fontSize: "12px", color: "#64748b" }}>
-                  Resolution: <strong>1689 x 943 px</strong> (Official Canvas)
+                  Resolution: <strong>1051 x 1496 px (Portrait)</strong> (Official Canvas)
                 </span>
                 <div style={{ display: "flex", gap: "8px" }}>
                   <button
@@ -2263,7 +2310,7 @@ export default function AdminInternshipCertificate() {
               background: "#ffffff",
               borderRadius: "16px",
               width: "100%",
-              maxWidth: "960px",
+              maxWidth: "680px",
               padding: "24px",
               boxShadow: "0 25px 50px rgba(0,0,0,0.3)",
               maxHeight: "95vh",
@@ -2285,7 +2332,7 @@ export default function AdminInternshipCertificate() {
               </button>
             </div>
 
-            <div style={{ background: "#f8fafc", padding: "16px", borderRadius: "12px", border: "1px solid #e2e8f0" }}>
+            <div style={{ background: "#f8fafc", padding: "16px", borderRadius: "12px", border: "1px solid #e2e8f0", display: "flex", justifyContent: "center" }}>
               <InternshipCertificateTemplate
                 data={{
                   ...previewModalRecord,
@@ -2580,7 +2627,7 @@ export default function AdminInternshipCertificate() {
             position: "fixed",
             left: "-99999px",
             top: 0,
-            width: "1150px",
+            width: "680px",
             pointerEvents: "none",
             zIndex: -1,
           }}

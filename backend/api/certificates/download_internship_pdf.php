@@ -55,14 +55,14 @@ if (file_put_contents($tempImgPath, $rawBinary) === false) {
 }
 
 try {
-    // Landscape PDF matching official certificate aspect ratio (1689 x 943)
-    $widthMm = 297;
-    $heightMm = round(297 / (1689 / 943), 2); // 165.81 mm
+    // Portrait PDF matching official internship certificate aspect ratio (1051 x 1496)
+    $widthMm = 210;
+    $heightMm = round(210 / (1051 / 1496), 2); // 298.92 mm
 
-    $pdf = new FPDF('L', 'mm', [$widthMm, $heightMm]);
+    $pdf = new FPDF('P', 'mm', [$widthMm, $heightMm]);
     $pdf->SetMargins(0, 0, 0);
     $pdf->SetAutoPageBreak(false);
-    $pdf->AddPage('L', [$widthMm, $heightMm]);
+    $pdf->AddPage('P', [$widthMm, $heightMm]);
     $pdf->Image($tempImgPath, 0, 0, $widthMm, $heightMm);
 
     $pdfBinary = $pdf->Output('S');

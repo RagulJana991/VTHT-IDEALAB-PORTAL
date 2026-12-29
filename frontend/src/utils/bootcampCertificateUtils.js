@@ -5,7 +5,10 @@ import {
   embedCertificateStyle,
   escapeHtml,
   formatCertificateDate,
+  keepTitlesWithNames,
   captureCertificateJpeg,
+  captureCertificatePng,
+  captureCertificateWebp,
 } from "./internshipCertificateUtils";
 
 export {
@@ -14,7 +17,10 @@ export {
   embedCertificateStyle,
   escapeHtml,
   formatCertificateDate,
+  keepTitlesWithNames,
   captureCertificateJpeg,
+  captureCertificatePng,
+  captureCertificateWebp,
 };
 
 /**
@@ -94,7 +100,9 @@ export const buildBootcampCertificateHtml = ({
         ? ` on <b style="white-space: nowrap;">${safeFrom}</b>`
         : "";
 
-  return `This is to certify that <b>${safeName}</b> of <b>Vel Tech High Tech Dr. Rangarajan Dr. Sakunthala Engineering College</b>, Department of <b>${safeDept}</b>, has actively participated in and successfully completed the bootcamp on <span style="color: #7e22ce;"><b>${safeTitle}</b></span>${domainClause}${dateClause}, organized by the <b>AICTE IDEA Lab</b>. During the bootcamp, the participant demonstrated enthusiasm, teamwork, and hands-on technical aptitude.`;
+  return keepTitlesWithNames(
+    `This is to certify that <b>${safeName}</b> of <b>Vel Tech High Tech Dr. Rangarajan Dr. Sakunthala Engineering College</b>, Department of <b>${safeDept}</b>, has actively participated in and successfully completed the bootcamp on <span style="color: #7e22ce;"><b>${safeTitle}</b></span>${domainClause}${dateClause}, organized by the <b>AICTE IDEA Lab</b>. During the bootcamp, the participant demonstrated enthusiasm, teamwork, and hands-on technical aptitude.`
+  );
 };
 
 /**
@@ -110,12 +118,11 @@ export const updateContentWithNewDepartment = (html = "", newDepartment = "") =>
 };
 
 /**
- * Captures a rendered bootcamp certificate DOM node and downloads a landscape PDF via backend FPDF.
+ * Captures a rendered bootcamp certificate DOM node as lossless PNG (2048px wide) and downloads a portrait PDF via backend FPDF.
  */
 export const downloadBootcampPdfFromNode = async ({ node, studentName, certificateNumber }) => {
-  const dataUrl = await captureCertificateJpeg(node, {
-    quality: 0.98,
-    pixelRatio: 2.5,
+  const dataUrl = await captureCertificatePng(node, {
+    targetWidth: 2048,
   });
 
   const resolvedName = (studentName || "Candidate").trim();
